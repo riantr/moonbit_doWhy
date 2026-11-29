@@ -1973,6 +1973,39 @@ README makes, so they are tracked in the repository:
   `xfail`, and the two cases of the do sampler that fail on the scikit-learn
   without `multi_class`. It is a report and not a gate step, because the
   upstream's suite is slow and some of its cases are flaky.
+- **Every sentence of the README that describes the upstream or the port is
+  audited against the side it describes.** The script
+  `_verify/audit_readme.py` encodes the **67 claims** of the README
+  (`README.mbt.md`) and checks every one of them: a claim about the upstream
+  against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
+  against the tree of the port, a claim of a number by running
+  `_verify/check_published_counts.py`, and a claim of a snippet by reading the
+  snippet itself. It is a step of the gate, and it has a `--falsify` mode that
+  requires a failure and checks that the audit goes red. The audit found four
+  sentences that the installed upstream contradicts (the ticks of the bar
+  plot, the `OrderedSet` of the ID algorithm, the returned backdoor sets, the
+  headers of the four test files that do not name the upstream) and three
+  names or numbers that had drifted (`percent_change_of_confounder` ->
+  `percent_change_estimate`, `causal-learn` -> `ges`/`cdt`/`lingam`, `def do`
+  on the base class and not in the two estimators), and the release of 0.0.98
+  corrects them.
+  The rule for a new claim: say what the code does, cite where it does it,
+  and let the audit check the citation; a claim the audit cannot reach is a
+  claim the reader cannot check.
+- **The gate builds from a clean tree.** The build directory of a workspace
+  holds the objects of the toolchain that built them, and a toolchain that has
+  moved on does not mark the objects of the older one as stale: the test
+  binaries of such a directory are linked against a runtime that is not the one
+  of the toolchain that runs them, and they crash in `moonbit_panic` when they
+  run. MEASURED on the release of 0.0.98, with the build directory that
+  `moon 0.1.20261126` had left behind: `moon test --deny-warn` crashed on the
+  native, the wasm and the wasm-gc backends and passed on the javascript
+  backend, and every test binary of the native backend died in
+  `moonbit_panic` within about nine seconds, the small packages included. The
+  same tree after `moon clean` passes the 889 tests of each of the four
+  backends, and so does the released tree of 0.0.97, so the crash was the
+  build directory and not the source. The gate therefore runs `moon clean`
+  before it checks anything, and so do the two workflows of the repository.
 - **The tree is audited by the static analyzer of the registry, and it reports
   no actionable finding at all.** The analyzer is the package
   `riantr/moonbit_static_analysis`, and it runs on the tree without touching

@@ -27,7 +27,7 @@ pub fn identify_mediation(
   )
   let excluded : Set[String] = Set::Set([])
   for node in outcome_nodes {
-    excluded.add(node)
+    excluded.insert(node)
   }
   // The eligible variables are the descendants of the treatment without the
   // outcome.

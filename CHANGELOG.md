@@ -5,6 +5,72 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.98] - 2026-11-29
+
+### Changed
+
+- The gate builds from a clean tree. The build directory of a workspace holds
+  the objects of the toolchain that built them, and a toolchain that has moved
+  on does not mark the objects of the older one as stale, so the test binaries
+  of such a directory crash in `moonbit_panic` when they run.
+  MEASURED: with the build directory that `moon 0.1.20261126` had left behind,
+  `moon test --deny-warn` crashed on the native, the wasm and the wasm-gc
+  backends and passed on the javascript backend; after `moon clean`, every one
+  of the four backends passes its 889 tests.
+  The gate, the workflow of the check and the workflow of the publish run
+  `moon clean` before they check anything.
+- The toolchain of the machine reports `Set::add` as a deprecated alias of
+  `Set::insert`, and the gate denies every warning. The fifteen files that
+  called the old name call the core one now; the ordered set of the port is a
+  type of its own and keeps the name of its own `add`.
+  The alias is in the interface of the core library of the toolchain itself
+  (`Set::insert` is the definition and `Set::add` is its deprecated alias), so
+  the call of the core one is the one that every version of the toolchain
+  accepts.
+
+### Fixed
+
+- Four sentences of the README described the upstream in a way the installed
+  upstream contradicts, and three more state a number or a name that had
+  drifted. They are corrected against the checkout of DoWhy 0.14 that
+  `_verify/audit_readme.py` checks every claim against (see below):
+  - the bar plot does **not** make matplotlib refuse the string keys: MEASURED
+    with matplotlib 3.11.1 -- `plt.xticks(list(uncertainties.keys()),
+    xticks)` raises `ConversionError` only on an axis without a category,
+    and the bar plot draws the bars with the string keys first, which makes
+    the axis categorical. The port carries the tick labels and leaves
+    their positions to the caller;
+  - the ID algorithm of the upstream keeps its sums in
+    `dowhy.utils.ordered_set.OrderedSet`, not in a Python `set`, so the two
+    orders already agree and only the type that carries the order differs;
+  - the backdoor identifier returns the same set on the fixtures of the
+    suite, but the sentence that said "the sets it returns are the same" now
+    states exactly when the enumeration order decides the answer (several
+    minimal sets tying on both the instrument count and the size);
+  - "the test header of every file names the upstream" now names the four
+    files it did not cover: the two files of the distributions name
+    `scipy.stats`, `scipy.special` and `_verify/distributions_reference.py`,
+    and the tests of the graph primitives and of the `cm` generator are tests
+    of the port itself;
+  - `percent_change_of_confounder` is `percent_change_estimate` in the
+    upstream;
+  - the graph learners delegate to the packages `ges`, `cdt` and `lingam`,
+    not to `causal-learn`;
+  - the upstream defines `def do(` once, on `CausalEstimator`, and not in
+    the regression estimator and the doubly robust estimator.
+
+### Added
+
+- `_verify/audit_readme.py` audits **67 claims** of the README against their
+  evidence: the installed upstream source for the claims about the upstream,
+  the tree of the port for the claims about the port, the count checker
+  (`_verify/check_published_counts.py`) for the numbers, and the snippets of
+  the README themselves for the quick start and the manifest. It has a
+  `--falsify` mode that requires a failure and checks that the audit goes red,
+  and it is a step of the gate of the release.
+  It found, and this release fixes, the four wrong sentences and the three
+  names and numbers of the list above.
+
 ## [0.0.97] - 2026-11-23
 
 ### Changed

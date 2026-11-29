@@ -542,7 +542,7 @@ fn k_folds_split(
     let testing = indices_between(order, start, end)
     let held : Set[Int32] = Set::Set([])
     for index in testing {
-      held.add(index)
+      held.insert(index)
     }
     let training : Array[Int32] = []
     for index in order {

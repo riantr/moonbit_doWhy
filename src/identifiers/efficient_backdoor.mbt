@@ -215,7 +215,7 @@ fn efficient_backdoor_search(
   let observed : Set[String] = Set::Set([])
   for node in work.node_list() {
     if observed_nodes.contains(node) {
-      observed.add(node)
+      observed.insert(node)
     }
   }
   for node in conditional_node_names {
@@ -257,7 +257,7 @@ fn EfficientBackdoorSearch::ancestors_all(
 ) -> Set[String] {
   let ancestors = self.graph.ancestors_of(nodes)
   for node in nodes {
-    ancestors.add(node)
+    ancestors.insert(node)
   }
   ancestors
 }
@@ -276,7 +276,7 @@ fn EfficientBackdoorSearch::causal_vertices(
   for path in paths {
     for node in path {
       if node != self.treatment_name && !seen.contains(node) {
-        seen.add(node)
+        seen.insert(node)
         vertices.push(node)
       }
     }
@@ -293,11 +293,11 @@ fn EfficientBackdoorSearch::forbidden(
   let vertices = self.causal_vertices()
   for node in vertices {
     for descendant in self.graph.descendants(node).to_array() {
-      forbidden.add(descendant)
+      forbidden.insert(descendant)
     }
-    forbidden.add(node)
+    forbidden.insert(node)
   }
-  forbidden.add(self.treatment_name)
+  forbidden.insert(self.treatment_name)
   forbidden
 }
 
@@ -315,16 +315,16 @@ fn EfficientBackdoorSearch::ignore(
   let second : Set[String] = Set::Set([])
   for node in self.graph.node_list() {
     if !self.observed_nodes.contains(node) {
-      second.add(node)
+      second.insert(node)
     }
   }
   for node in self.forbidden().to_array() {
-    second.add(node)
+    second.insert(node)
   }
   let ignore : Set[String] = Set::Set([])
   for node in first.to_array() {
     if second.contains(node) {
-      ignore.add(node)
+      ignore.insert(node)
     }
   }
   ignore
@@ -404,13 +404,13 @@ fn connected_through(
     return true
   }
   let allowed : Set[String] = Set::Set([])
-  allowed.add(first)
-  allowed.add(second)
+  allowed.insert(first)
+  allowed.insert(second)
   for node in ignorable.to_array() {
-    allowed.add(node)
+    allowed.insert(node)
   }
   let seen : Set[String] = Set::Set([])
-  seen.add(first)
+  seen.insert(first)
   let queue : Array[String] = [first]
   while queue.length() > 0 {
     let node = queue[queue.length() - 1]
@@ -421,7 +421,7 @@ fn connected_through(
           return true
         }
         if allowed.contains(neighbour) {
-          seen.add(neighbour)
+          seen.insert(neighbour)
           queue.push(neighbour)
         }
       }
@@ -497,7 +497,7 @@ fn node_boundary(
 ) -> Array[String] {
   let inside : Set[String] = Set::Set([])
   for node in nodes {
-    inside.add(node)
+    inside.insert(node)
   }
   let boundary : Array[String] = []
   for node in nodes {
@@ -521,19 +521,19 @@ fn unblocked(
 ) -> Array[String] {
   let removed : Set[String] = Set::Set([])
   for node in nodes {
-    removed.add(node)
+    removed.insert(node)
   }
   // The connected component of the treatment in the graph without the nodes.
   let component : Set[String] = Set::Set([])
   if !removed.contains(treatment) {
-    component.add(treatment)
+    component.insert(treatment)
     let queue : Array[String] = [treatment]
     while queue.length() > 0 {
       let node = queue[queue.length() - 1]
       let _ = queue.pop()
       for neighbour in neighbours(graph, node) {
         if !removed.contains(neighbour) && !component.contains(neighbour) {
-          component.add(neighbour)
+          component.insert(neighbour)
           queue.push(neighbour)
         }
       }
@@ -798,8 +798,8 @@ fn residual_reachable(
   let source_index = network.index(source)
   let reachable : Set[String] = Set::Set([])
   let seen : Set[Int32] = Set::Set([])
-  seen.add(source_index)
-  reachable.add(network.names[source_index])
+  seen.insert(source_index)
+  reachable.insert(network.names[source_index])
   let queue : Array[Int32] = [source_index]
   while queue.length() > 0 {
     let node = queue[queue.length() - 1]
@@ -808,8 +808,8 @@ fn residual_reachable(
       if residual[edge] > 0.0 {
         let target = network.targets[edge]
         if !seen.contains(target) {
-          seen.add(target)
-          reachable.add(network.names[target])
+          seen.insert(target)
+          reachable.insert(network.names[target])
           queue.push(target)
         }
       }

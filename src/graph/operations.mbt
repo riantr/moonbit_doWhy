@@ -148,7 +148,7 @@ pub fn find_ancestor(
       let current = stack[stack.length() - 1]
       let _ = stack.pop()
       if !ancestors.contains(current) {
-        ancestors.add(current)
+        ancestors.insert(current)
         for parent in graph.predecessors(current) {
           if !ancestors.contains(parent) {
             stack.push(parent)
@@ -219,7 +219,7 @@ fn collect_component(
   visited : Set[String],
   component : Array[String],
 ) -> Unit {
-  visited.add(node)
+  visited.insert(node)
   component.push(node)
   for neighbour in adjacency.get(node).unwrap_or([]) {
     if !visited.contains(neighbour) {
@@ -262,7 +262,7 @@ pub fn is_connected(graph : DirectedGraph) -> Bool {
     let _ = stack.pop()
     for neighbour in undirected_neighbours(graph, node) {
       if !seen.contains(neighbour) {
-        seen.add(neighbour)
+        seen.insert(neighbour)
         stack.push(neighbour)
       }
     }

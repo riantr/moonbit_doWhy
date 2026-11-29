@@ -27,7 +27,7 @@ pub fn DirectedGraph::new() -> DirectedGraph {
 /// Add a node, ignoring duplicates.
 pub fn DirectedGraph::add_node(self : DirectedGraph, name : String) -> Unit {
   if !self.node_set.contains(name) {
-    self.node_set.add(name)
+    self.node_set.insert(name)
     self.nodes.push(name)
   }
 }
@@ -133,7 +133,7 @@ pub fn DirectedGraph::ancestors(
     let node = stack[stack.length() - 1]
     let _ = stack.pop()
     if !seen.contains(node) {
-      seen.add(node)
+      seen.insert(node)
       for parent in self.predecessors(node) {
         stack.push(parent)
       }
@@ -154,7 +154,7 @@ pub fn DirectedGraph::descendants(
     let node = stack[stack.length() - 1]
     let _ = stack.pop()
     if !seen.contains(node) {
-      seen.add(node)
+      seen.insert(node)
       for child in self.successors(node) {
         stack.push(child)
       }
@@ -172,7 +172,7 @@ pub fn DirectedGraph::descendants_of(
   let seen : Set[String] = Set::Set([])
   for name in names {
     for node in self.descendants(name).to_array() {
-      seen.add(node)
+      seen.insert(node)
     }
   }
   seen
@@ -187,7 +187,7 @@ pub fn DirectedGraph::ancestors_of(
   let seen : Set[String] = Set::Set([])
   for name in names {
     for node in self.ancestors(name).to_array() {
-      seen.add(node)
+      seen.insert(node)
     }
   }
   seen
@@ -212,7 +212,7 @@ pub fn DirectedGraph::has_path(
       return true
     }
     if !seen.contains(node) {
-      seen.add(node)
+      seen.insert(node)
       for child in self.successors(node) {
         stack.push(child)
       }
@@ -237,7 +237,7 @@ pub fn DirectedGraph::all_simple_paths(
   }
   let current : Array[String] = [from]
   let on_path : Set[String] = Set::Set([])
-  on_path.add(from)
+  on_path.insert(from)
   self.walk_paths(from, to, current, on_path, paths)
   paths
 }
@@ -257,7 +257,7 @@ fn DirectedGraph::walk_paths(
   }
   for child in self.successors(current) {
     if !on_path.contains(child) {
-      on_path.add(child)
+      on_path.insert(child)
       path.push(child)
       self.walk_paths(child, target, path, on_path, paths)
       let _ = path.pop()
@@ -282,7 +282,7 @@ pub fn DirectedGraph::all_simple_paths_undirected(
   }
   let current : Array[String] = [from]
   let on_path : Set[String] = Set::Set([])
-  on_path.add(from)
+  on_path.insert(from)
   self.walk_paths_undirected(from, to, current, on_path, paths)
   paths
 }
@@ -302,7 +302,7 @@ fn DirectedGraph::walk_paths_undirected(
   }
   for neighbour in self.successors(current) + self.predecessors(current) {
     if !on_path.contains(neighbour) {
-      on_path.add(neighbour)
+      on_path.insert(neighbour)
       path.push(neighbour)
       self.walk_paths_undirected(neighbour, target, path, on_path, paths)
       let _ = path.pop()

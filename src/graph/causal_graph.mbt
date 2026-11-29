@@ -266,16 +266,16 @@ pub fn CausalGraph::get_common_causes(
   let causes_1 : Set[String] = Set::Set([])
   for node in nodes1 {
     for ancestor in self.graph.ancestors(node).to_array() {
-      causes_1.add(ancestor)
+      causes_1.insert(ancestor)
     }
   }
   let causes_2 : Set[String] = Set::Set([])
   for node in nodes2 {
     for parent in self.graph.predecessors(node) {
       if !nodes1.contains(parent) {
-        causes_2.add(parent)
+        causes_2.insert(parent)
         for ancestor in self.graph.ancestors(parent).to_array() {
-          causes_2.add(ancestor)
+          causes_2.insert(ancestor)
         }
       }
     }
@@ -299,7 +299,7 @@ pub fn CausalGraph::get_effect_modifiers(
   let modifiers : Set[String] = Set::Set([])
   for node in nodes2 {
     for ancestor in self.graph.ancestors(node).to_array() {
-      modifiers.add(ancestor)
+      modifiers.insert(ancestor)
     }
   }
   for node in nodes1 {
@@ -321,7 +321,7 @@ pub fn CausalGraph::get_effect_modifiers(
     }
   }
   for node in self.effect_modifiers {
-    modifiers.add(node)
+    modifiers.insert(node)
   }
   modifiers.to_array()
 }

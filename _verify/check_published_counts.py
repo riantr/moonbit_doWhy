@@ -68,6 +68,7 @@ SUITE_VERDICTS = HERE / "upstream_suite_verdicts.json"
 LUNAFLOW = HERE / "lunaflow_qa.json"
 STATIC_ANALYSIS = HERE / "static_analysis.json"
 ANALYSER_READABLE = HERE / "analyser_readable.json"
+README_AUDIT = HERE / "readme_audit.json"
 QUANTILE_COEFFICIENTS = HERE / "quantile_coefficients.json"
 NORMAL_PPF = HERE / "normal_ppf.json"
 
@@ -283,6 +284,16 @@ def quantile_coefficients() -> dict:
             "`python _verify/check_quantile_coefficients.py`" % QUANTILE_COEFFICIENTS
         )
     return json.loads(QUANTILE_COEFFICIENTS.read_text(encoding="utf-8"))
+
+
+def readme_audit() -> dict:
+    """The measurement of the claims the README audit checks."""
+    if not README_AUDIT.exists():
+        raise SystemExit(
+            "the file %s is missing: run `python _verify/audit_readme.py`"
+            % README_AUDIT
+        )
+    return json.loads(README_AUDIT.read_text(encoding="utf-8"))
 
 
 def measurements() -> dict[str, int]:
@@ -509,6 +520,8 @@ def measurements() -> dict[str, int]:
     measured[
         "the headers of the tree of the release of 0.0.96 that the formatter split"
     ] = readable["before"]["split_headers"]
+    audit = readme_audit()
+    measured["the claims the README audit checks"] = audit["claims"]
     quantile = normal_ppf()
     coefficients = quantile_coefficients()
     measured[
@@ -1014,6 +1027,11 @@ CLAIMS: list[tuple[str, str, str]] = [
         "AGENTS.md",
         "the entry points the audit cannot enter",
         r"between \*\*\d+\*\* and \*\*(\d+)\*\* entry\s+points",
+    ),
+    (
+        "AGENTS.md",
+        "the claims the README audit checks",
+        r"encodes the \*\*(\d+) claims\*\*",
     ),
 ]
 

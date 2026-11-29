@@ -31,7 +31,7 @@
   "src/plotting/networkx.mbt:72",
   "src/plotting/networkx.mbt:119",
   "src/plotting/networkx.mbt:150",
-  "src/plotting/plotting.mbt:138",
+  "src/plotting/plotting.mbt:142",
   "src/tests/causal_model_graph_test.mbt:579",
   "src/tests/causal_model_graph_test.mbt:649",
   "src/timeseries/temporal_graph.mbt:230",

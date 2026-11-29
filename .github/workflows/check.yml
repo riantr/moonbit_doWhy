@@ -55,6 +55,15 @@ jobs:
             echo "::warning::MoonBit $installed is NEWER than the verified $MOON_VERSION. Every gate below has to pass as it is; if the formatter changed, `moon fmt --check` is where that shows up."
           fi
 
+      # The build directory of a workspace holds the objects of the toolchain
+      # that built them, and a toolchain that has moved on does not mark the
+      # objects of the older one as stale: the test binaries of such a
+      # directory are linked against a runtime that is not the one of the
+      # toolchain that runs them, and they crash when they run. The gate
+      # therefore builds from a clean tree.
+      - name: Clean the build
+        run: moon clean
+
       - name: Check package (all 4 backends, --deny-warn)
         run: |
           for target in native wasm wasm-gc js; do

@@ -119,8 +119,12 @@ pub struct BarPlot {
 /// and never writes into it.
 ///
 /// The upstream places the ticks of the x-axis at the keys of the dictionary of
-/// the uncertainties, which are strings, and `matplotlib` refuses them. The
-/// port places them at the bars, in the order of the values.
+/// the uncertainties, in the insertion order of the dictionary, and matplotlib
+/// accepts them, because the bars were drawn with the string keys of the
+/// values and the axis is therefore categorical. The port does not place the
+/// ticks on categories: it returns the labels of the ticks and leaves their
+/// positions to the caller, which sets them at the bars, in the order of the
+/// values.
 pub fn bar_plot(
   values : Array[(String, Double)],
   uncertainties : Map[String, (Double, Double)]?,

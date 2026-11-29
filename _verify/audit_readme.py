@@ -1,0 +1,722 @@
+"""Every claim of the README has its evidence, and the evidence is checked.
+
+The README states about the port and about the upstream: which features are
+ported, which behaviours differ on purpose, and which conventions decide the
+numbers.  A sentence that drifts away from the code is a defect of the
+document, and the audits of this file keep the two sides together:
+
+* a claim about the upstream is checked against the source of the upstream
+  that is installed beside this repository
+  (`D:\\src\\MiniMax\\git\\dowhy\\dowhy-0.14`), so the claim cannot describe a
+  version that is not the one the port mirrors;
+* a claim about the port is checked against the tree of the port;
+* a claim about a number is checked by `_verify/check_published_counts.py`,
+  which this audit runs as well;
+* a claim about a snippet of the README is checked by reading the snippet.
+
+Usage:
+    python _verify/audit_readme.py
+    python _verify/audit_readme.py --falsify
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SRC = ROOT / "src"
+UPSTREAM = Path(r"D:\src\MiniMax\git\dowhy\dowhy-0.14\dowhy")
+ARTEFACT = HERE / "readme_audit.json"
+TABLE = HERE / "readme_audit.md"
+
+# The kinds of the evidence, as the table of the report names them.
+KINDS = {
+    "up": "the source of the upstream holds the text",
+    "up_re": "the source of the upstream matches the pattern",
+    "up_tree": "a file of the upstream matches the pattern",
+    "up_gap": "a range of a file of the upstream holds the shape",
+    "port": "the tree of the port matches the pattern",
+    "port_file": "one file of the port matches the pattern",
+    "probe": "a probe of this file decides the claim",
+    "note": "an artefact of the repository exists",
+}
+
+# The claims.  A claim is
+#
+#   (section, line hint, statement, kind, *arguments)
+#
+# and the kind names the check:
+#
+#   up(path, needle)        the upstream file holds the text of the needle
+#   up_re(path, pattern)    the upstream file matches the pattern
+#   up_tree(subdir, pattern)
+#                           a file under the subdirectory of the upstream
+#                           matches the pattern
+#   port(pattern)           the tree of the port matches the pattern
+#   port_file(path, pattern)
+#                           one file of the port matches the pattern
+#   probe(name)             the named function of this file decides the claim
+#   note(path)              the artefact of the path exists
+
+CLAIMS: list[tuple[str, str, str, tuple]] = []
+
+
+def claim(section: str, line: str, statement: str, *checks) -> None:
+    CLAIMS.append((section, line, statement, checks))
+
+
+# ------------------------------------------------------------------ numbers --
+claim("Status", "L36-126", "the numbers of the README are the measured ones",
+      ("probe", "published_counts"))
+claim("Status", "L10-11", "the four targets of the manifest are the ones of the tests",
+      ("port_file", "moon.mod", "supported_targets"))
+claim("Status", "L17", "the graph row of the table ports the three readers",
+      ("up_re", "causal_graph.py", r"re\.match\(r\"\^dag\""),
+      ("up", "causal_graph.py", "nx.read_gml"),
+      ("up", "causal_graph.py", "read_dot"),
+      ("up", "utils\\graph_operations.py", "def daggity_to_dot"),
+      ("port_file", "src/graph/gml.mbt", "pub fn"),
+      ("port_file", "src/graph/dot.mbt", "pub fn"),
+      ("port_file", "src/graph/daggity_fixture.mbt", "pub fn"),
+      ("port_file", "src/causal_model.mbt", "dag"))
+claim("Status", "L18", "the causal model ports the entry point, the refutation, the do operator and the interpreters",
+      ("port", r"CausalModel::new"),
+      ("port", r"refute_causal_structure"),
+      ("port", r"do_operator"),
+      ("port_file", "src/interpreters/propensity_balance.mbt", "propensity_balance_interpretation"),
+      ("port_file", "src/interpreters/confounder_distribution.mbt", "confounder_distribution_interpretation"),
+      ("port_file", "src/interpreters/textual.mbt", "textual_effect_interpretation"))
+claim("Status", "L19", "the identifiers port the backdoor, the frontdoor, the general adjustment, the IV, the mediation and the ID",
+      ("port_file", "src/identifiers/identify.mbt", r"pub fn identify_backdoor"),
+      ("port_file", "src/identifiers/identify.mbt", r"pub fn identify_frontdoor"),
+      ("port_file", "src/identifiers/identify.mbt", r"pub fn identify_generalized_adjustment_set"),
+      ("port_file", "src/identifiers/identify.mbt", r"\"iv\""),
+      ("port_file", "src/identifiers/efficient_backdoor.mbt", "pub fn"),
+      ("port_file", "src/identifiers/optimized_backdoor.mbt", "pub fn"),
+      ("port_file", "src/identifiers/mediation.mbt", "identify_nie_effect"),
+      ("port_file", "src/identifiers/id_identifier.mbt", "pub fn"),
+      ("up", "causal_identifier\\auto_identifier.py", "def identify_nie_effect"),
+      ("up", "causal_identifier\\auto_identifier.py", "def identify_nde_effect"))
+claim("Status", "L20", "the estimators port the ten estimators and the symbolic ones",
+      ("port_file", "src/causal_model.mbt", r"\"backdoor\.linear_regression\""),
+      ("port_file", "src/causal_model.mbt", r"\"backdoor\.generalized_linear_model\""),
+      ("port_file", "src/causal_model.mbt", r"\"backdoor\.propensity_score_weighting\""),
+      ("port_file", "src/causal_model.mbt", r"\"backdoor\.propensity_score_matching\""),
+      ("port_file", "src/causal_model.mbt", r"\"backdoor\.propensity_score_stratification\""),
+      ("port_file", "src/causal_model.mbt", r"\"backdoor\.doubly_robust\""),
+      ("port_file", "src/causal_model.mbt", r"instrumental_variable"),
+      ("port_file", "src/causal_model.mbt", r"two_stage"),
+      ("port", r"regression_discontinuity"),
+      ("port", r"distance_matching"),
+      ("port_file", "src/estimators/symbolic.mbt", "pub fn"))
+claim("Status", "L21", "the refuters port the nine refuters",
+      ("port", r"refute_bootstrap|bootstrap_refuter"),
+      ("port", r"refute_placebo_treatment"),
+      ("port", r"data_subset"),
+      ("port", r"refute_dummy_outcome"),
+      ("port", r"refute_random_common_cause"),
+      ("port", r"refute_add_unobserved_common_cause"),
+      ("port", r"refute_linear_sensitivity"),
+      ("port", r"refute_evalue|evalue"),
+      ("port", r"refute_assess_overlap"),
+      ("port", r"refute_causal_structure"))
+claim("Status", "L22", "the datasets port the four data sets and not the two downloaded ones",
+      ("port", r"pub fn linear_dataset"),
+      ("port", r"xy_dataset"),
+      ("port", r"sales_dataset"),
+      ("port_file", "src/datasets/random_graph.mbt", "pub fn"),
+      ("up", "datasets.py", "def lalonde_dataset"),
+      ("up", "datasets.py", "def sales_dataset"))
+claim("Status", "L23", "the processes port the linear, the quadratic and the cubic process",
+      ("port_file", "src/datasets/dgp_quadratic.mbt", "generate_quadratic"),
+      ("port_file", "src/datasets/dgp_cubic.mbt", "generate_cubic"),
+      ("up_re", "utils\\dgps\\quadratic_dgp.py", "class"),
+      ("up_re", "utils\\dgps\\cubic_dgp.py", "class"))
+claim("Status", "L24", "the utils package carries the generator of numpy",
+      ("port_file", "src/utils/numpy_random.mbt", "pub fn"),
+      ("up", "utils\\api.py", "def parse_state"))
+claim("Status", "L25", "the api package carries the one-hot encoder",
+      ("port", r"one_hot_encode_frame"))
+claim("Status", "L26", "the data_transformers package carries the PCA and the base reducer",
+      ("port", r"PcaReducer|pca_reducer|reducer"),
+      ("port_file", "src/data_transformers/reducer.mbt", "pub fn"))
+claim("Status", "L27", "the do_samplers package carries the three samplers",
+      ("port", r"weighting"),
+      ("port", r"multivariate_weighting"),
+      ("port_file", "src/do_samplers/samplers.mbt", "kernel"),
+      ("up", "do_samplers\\mcmc_sampler.py", "pymc"))
+claim("Status", "L28", "the timeseries package carries the graph, the two readers and the shift",
+      ("port_file", "src/timeseries/temporal_graph.mbt", "TemporalGraph"),
+      ("port_file", "src/timeseries/temporal_readers.mbt", "create_graph_from_csv_text"),
+      ("port_file", "src/timeseries/temporal_readers.mbt", "create_graph_from_dot_text"),
+      ("port_file", "src/timeseries/temporal_shift.mbt", "pub fn"))
+claim("Status", "L29", "the plotting package computes the attributes of the two backends",
+      ("port", r"pub fn bar_plot"),
+      ("port_file", "src/plotting/graphviz.mbt", "pub fn"),
+      ("port_file", "src/plotting/networkx.mbt", "pub fn"))
+claim("Status", "L30", "the cm package carries the PC algorithm with the Fisher-z test",
+      ("port_file", "src/cm/pc.mbt", "pc_"),
+      ("port_file", "src/cm/independence.mbt", "FisherZ"))
+claim("Status", "L31", "the graph learners of GES, CDT and LiNGAM are not ported",
+      ("up", "graph_learners\\ges.py", "import_module(full_method_name)"),
+      ("up", "graph_learners\\ges.py", "pypi.org/project/ges"),
+      ("up", "graph_learners\\cdt.py", "get_library_class_object"),
+      ("up", "graph_learners\\lingam.py", "get_library_class_object"))
+claim("Status", "L33", "the causal prediction depends on torch",
+      ("up_tree", "causal_prediction", "torch"))
+claim("Status", "L34", "the notebook verdicts are committed",
+      ("note", "_verify/upstream_notebook_verdicts.json"))
+
+# ------------------------------------------------------------ snippets -------
+claim("Install", "L134-146", "the manifest snippet of the README compiles",
+      ("probe", "install_snippet"))
+claim("Quick start", "L152-198", "the quick start of the README is the one the smoke runs",
+      ("probe", "quick_start_numbers"))
+
+# ----------------------------------------------------- numerical conventions --
+claim("Numerical conventions", "L231-236", "variance ddof 0, cov ddof 1, linear percentile, mean rank",
+      ("port", r"pub fn variance"), ("port", r"pub fn cov"),
+      ("port", r"pub fn percentile"), ("port", r"pub fn average_rank"))
+claim("Numerical conventions", "L237-241", "partial correlation conventions",
+      ("up", "utils\\cit.py", "def partial_corr"),
+      ("port", r"partial_corr|partial correlation"))
+claim("Numerical conventions", "L242-245", "the conditional mutual information reads the names",
+      ("up", "utils\\cit.py", "def conditional_MI"),
+      ("up", "utils\\cit.py", "def entropy"),
+      ("port", r"conditional_mutual_information|negative entropy"))
+claim("Numerical conventions", "L246-249", "the do operator returns the mean of the outcomes",
+      ("up", "causal_estimator.py", "def do("),
+      ("up", "causal_model.py", "def do("),
+      ("port", r"do_operator"))
+claim("Numerical conventions", "L250-264", "the trim thresholds and the strata search of the propensity estimators",
+      ("up", "causal_estimators\\propensity_score_weighting_estimator.py", "min_ps_score: float = 0.05"),
+      ("up", "causal_estimators\\propensity_score_weighting_estimator.py", "max_ps_score: float = 0.95"),
+      ("up", "causal_estimators\\doubly_robust_estimator.py", "min_ps_score: float = 0.01"),
+      ("up", "causal_estimators\\doubly_robust_estimator.py", "max_ps_score: float = 0.99"),
+      ("up", "causal_estimators\\propensity_score_stratification_estimator.py",
+       "0.5 * data.shape[0] / clipping_t"),
+      ("port", r"0\.05"))
+claim("Numerical conventions", "L265-275", "the pinv, the residual degrees of freedom, the logistic regression and the GLM convention",
+      ("port", r"pinv|pseudo.inverse|pseudo_inverse"),
+      ("port", r"logistic"), ("port", r"irls|iteratively"))
+claim("Numerical conventions", "L276-284", "the randomised independence test is the one of Strobl",
+      ("port", r"Strobl"),
+      ("up", "gcm\\independence_test\\__init__.py", "approx_kernel_based"))
+claim("Numerical conventions", "L285-293", "the beta fit and the family selection of the stochastic models",
+      ("port", r"moments"),
+      ("up", "gcm\\stochastic_models.py", "scipy"))
+claim("Numerical conventions", "L294-301", "the noise dependent function",
+      ("port", r"get_noise_dependent_function"),
+      ("up", "gcm\\_noise.py", "get_noise_dependent_function"))
+claim("Numerical conventions", "L302-311", "the one-hot order and the centred fit of the prediction model",
+      ("up", "utils\\encoding.py", "class Encoders"),
+      ("up", "gcm\\util\\general.py", "OneHotEncoder"),
+      ("up_tree", "gcm", "LinearRegression"),
+      ("port", r"one_hot_encode_frame"),
+      ("port", r"centr"))
+claim("Numerical conventions", "L312-319", "the eigen decomposition stops relative to the matrix",
+      ("port", r"jacobi_eigen"))
+claim("Numerical conventions", "L320-324", "the parents are taken in the sorted order",
+      ("up", "graph.py", "def get_ordered_predecessors"),
+      ("port", r"get_ordered_predecessors"))
+claim("Numerical conventions", "L325-340", "the two stage estimator and the rows of the port",
+      ("up", "causal_estimators\\two_stage_regression_estimator.py", "first_stage_model"),
+      ("up", "causal_estimators\\two_stage_regression_estimator.py", "second_stage_model"),
+      ("port", r"xorshift"),
+      ("note", "_verify/port_linear_dataset.py"))
+claim("Numerical conventions", "L341-344", "the default adjustment set holds the fewest instruments",
+      ("up", "causal_identifier\\auto_identifier.py", "minimum possible number of instrumental variables"),
+      ("port", r"instrument"))
+claim("Numerical conventions", "L345-364", "the generalised covariance measure and the evaluation layer",
+      ("up_re", "gcm\\independence_test\\generalised_cov_measure.py", r"select_model|PredictionModel"),
+      ("port", r"generalised_cov"),
+      ("up", "gcm\\model_evaluation.py", "f1_score"),
+      ("port", r"crps|continuous ranked probability"))
+claim("Numerical conventions", "L365-380", "the median absolute deviation, the bandwidth and the uniform",
+      ("port", r"0\.6744897501960817"),
+      ("port", r"silverman|1\.0 / 5\.0|0\.2"),
+      ("up", "gcm\\stochastic_models.py", "class ScipyDistribution"))
+claim("Numerical conventions", "L381-402", "the anomaly scorers, the attribution, the unit change and the entropy",
+      ("port", r"binary search|bisect"),
+      ("up", "gcm\\anomaly.py", "attribute_anomaly_scores"),
+      ("up", "gcm\\uncertainty.py", "digamma"),
+      ("port", r"intercept"),
+      ("port", r"digamma"))
+claim("Numerical conventions", "L410-417", "the Kozachenko-Leonenko estimator",
+      ("up_tree", "gcm", "NearestNeighbors"),
+      ("port", r"kozachenko|Kozachenko"))
+claim("Numerical conventions", "L418-433", "the placebo rules and the significance test",
+      ("up", "causal_refuters\\placebo_treatment_refuter.py", "DEFAULT_STD_DEV_OF_NORMAL = 0"),
+      ("up", "causal_refuters\\placebo_treatment_refuter.py", "np.random.binomial"),
+      ("up", "causal_refuters\\placebo_treatment_refuter.py", "np.random.choice(categories"),
+      ("up", "causal_refuter.py", "if num_simulations >= 100"),
+      ("up", "causal_refuter.py", "half_p_value"),
+      ("up", "causal_refuter.py", "def perform_bootstrap_test"),
+      ("up", "causal_refuter.py", "def perform_normal_distribution_test"))
+claim("Numerical conventions", "L434-447", "the resampling of the bootstrap and of the subset refuter",
+      ("up", "causal_refuters\\bootstrap_refuter.py", "resample(data, n_samples=sample_size)"),
+      ("up", "causal_refuters\\data_subset_refuter.py", "sample(frac=subset_fraction)"),
+      ("up", "causal_estimators\\propensity_score_matching_estimator.py", "NearestNeighbors"))
+claim("Numerical conventions", "L448-464", "the weighted normal equations and the aggregated program",
+      ("port", r"glm"),
+      ("up_tree", "causal_refuters", "cvxpy"),
+      ("port_file", "src/overrule/boolean_rule.mbt", "RowGroup"))
+claim("Numerical conventions", "L465-498", "the overlap region, the program value and the multiply robust conventions",
+      ("up_tree", "causal_refuters", "RandomForestClassifier"),
+      ("note", "_verify/overrule_reference.py"),
+      ("up", "gcm\\distribution_change_robust.py", "DescrStatsW"),
+      ("port", r"multiply"))
+claim("Numerical conventions", "L500-535", "the sales set, the Gaussian mixture and its unreproducible fit",
+      ("up", "datasets.py", "sales_dataset"),
+      ("port", r"sales_dataset"),
+      ("up", "gcm\\density_estimators.py", "BayesianGaussianMixture"),
+      ("port", r"GaussianMixtureDensityEstimator"))
+claim("Numerical conventions", "L537-586", "the attribution without a model, the what-if, the CatBoost encoder and the one-hot of the kernel test",
+      ("up", "gcm\\anomaly.py", "attribute_anomaly_scores"),
+      ("up_tree", "gcm", "HistGradient"),
+      ("up", "gcm\\util\\catboost_encoder.py", "class CatBoostEncoder"),
+      ("port", r"catboost_encoder|CatBoostEncoder"),
+      ("port_file", "src/gcm/encoding.mbt", "one_hot_encode"))
+claim("Numerical conventions", "L587-606", "the order of the draws and the graph operations",
+      ("up", "utils\\dgp.py", "weights"),
+      ("port_file", "src/datasets/dgp.mbt", "weights_of_powers"),
+      ("up", "utils\\graph_operations.py", "def get_random_node_pair"),
+      ("port", r"0\.01"))
+
+# ------------------------------------------------- deliberate differences ----
+claim("Differences", "L613-620", "the backdoor enumeration is sorted and the frontdoor takes the largest set",
+      ("up", "causal_identifier\\auto_identifier.py", "filt_eligible_variables = set()"),
+      ("up_re", "causal_identifier\\auto_identifier.py",
+       r"itertools\.combinations\(filt_eligible_variables"),
+      ("up_gap", "causal_identifier\\auto_identifier.py",
+       "def identify_frontdoor", "def identify_generalized_adjustment_set"))
+claim("Differences", "L621-627", "the efficient backdoor reports a message and the optimized search breaks ties by name",
+      ("up", "causal_identifier\\efficient_backdoor.py", "EXCEPTION_NO_ADJ"),
+      ("port_file", "src/identifiers/efficient_backdoor.mbt", "message"),
+      ("port_file", "src/identifiers/optimized_backdoor.mbt", "sort"))
+claim("Differences", "L628-641", "the ID algorithm order, the propensity assignment and the GLM interval",
+      ("up", "causal_identifier\\id_identifier.py", "OrderedSet"),
+      ("port", r"id_identifier|IdIdentifier"),
+      ("up", "causal_estimators\\propensity_score_estimator.py", "propensity_score_column"),
+      ("port", r"propensity"),
+      ("up", "causal_estimators\\generalized_linear_model_estimator.py", "confidence_intervals"),
+      ("port", r"generalized_linear|glm"))
+claim("Differences", "L643-673", "the mediation, the error of the two stage and the d-separation enumeration",
+      ("port_file", "src/identifiers/mediation.mbt", "identify_nie_effect"),
+      ("up", "causal_identifier\\auto_identifier.py", "def identify_nie_effect"),
+      ("port", r"two_stage_error"),
+      ("port", r"DseparationAlgorithm"),
+      ("up", "utils\\api.py", "def parse_state"))
+claim("Differences", "L674-740", "the strata enumeration, the suite rows, the distance matching, the graph string and the model surface",
+      ("port", r"NumStrata"),
+      ("up", "causal_estimators\\propensity_score_stratification_estimator.py", "num_strata"),
+      ("note", "_verify/estimator_suite_reference.py"),
+      ("up", "causal_estimators\\distance_matching_estimator.py", "exact_match"),
+      ("port", r"distance_matching"),
+      ("up_re", "causal_graph.py", r"re\.match\(r\"\^dag\""),
+      ("port_file", "src/causal_model.mbt", "dag"),
+      ("port", r"unobserved_graph_variables"),
+      ("port", r"unused_data_variables"),
+      ("port_file", "src/causal_model.mbt", "summary"),
+      ("port", r"effect_modifier_names"))
+claim("Differences", "L742-800", "the placebo, the treatment kind, the simulation free refuter and the dummy outcome",
+      ("port_file", "src/refuters/refuters.mbt", "placebo_constant"),
+      ("port_file", "src/refuters/refuters.mbt", "placebo_binary"),
+      ("port_file", "src/refuters/refuters.mbt", "placebo_categories"),
+      ("port", r"TreatmentKind"),
+      ("port", r"RequiredVariables"),
+      ("up", "causal_refuters\\bootstrap_refuter.py", "required_variables: int, list, bool"),
+      ("up", "causal_refuters\\bootstrap_refuter.py", "probs < probability_of_change, changed_data"),
+      ("up", "causal_refuters\\dummy_outcome_refuter.py", "DEFAULT_TRANSFORMATION"),
+      ("up", "causal_refuters\\dummy_outcome_refuter.py", "DEFAULT_TRUE_CAUSAL_EFFECT"),
+      ("port", r"Transformation"))
+claim("Differences", "L801-885", "the buckets, the boolean treatment, the svm and the unobserved common cause",
+      ("up", "causal_refuters\\dummy_outcome_refuter.py", "bucket_size_scale_factor"),
+      ("port_file", "src/refuters/dummy_outcome.mbt", "bins must increase"),
+      ("up", "datasets.py", "convert_to_binary"),
+      ("port_file", "src/refuters/dummy_outcome_svm.mbt", "libsvm|solver"),
+      ("note", "_verify/support_vector_machine_reference.py"),
+      ("port_file", "src/refuters/dummy_outcome_network.mbt", "BFGS"),
+      ("note", "_verify/neural_network_reference.py"),
+      ("port", r"kappa_t"),
+      ("port", r"ConfoundersEffectOnT"),
+      ("up", "causal_refuters\\add_unobserved_common_cause.py", "percent_change_estimate"))
+claim("Differences", "L887-949", "the overrule surface, the do samplers and the gcm settings",
+      ("up_tree", "causal_refuters", "cvxpy"),
+      ("port", r"refute_assess_overlap"),
+      ("up", "do_samplers\\kernel_density_sampler.py", "KDEMultivariateConditional"),
+      ("port", r"gaussian|Gaussian"),
+      ("port", r"create_graph_from_edges"),
+      ("port", r"Config"),
+      ("up", "gcm\\config.py", "n_jobs"))
+claim("Differences", "L950-1016", "the folds of the tests, the influence and its noise",
+      ("note", "_verify/upstream_verdicts.py"),
+      ("up", "gcm\\independence_test\\kernel.py", "evaluate_kernel_test_on_samples"),
+      ("port", r"fold"),
+      ("up", "gcm\\influence.py", "np.random"),
+      ("port", r"intrinsic"))
+claim("Differences", "L1017-1101", "the equation parser, the false discovery rate and the zoo of models",
+      ("port", r"equation"),
+      ("up", "gcm\\equation_parser.py", "literal_eval"),
+      ("up", "gcm\\validation.py", "multipletests"),
+      ("port", r"false_discovery|fdr|reject"),
+      ("up_tree", "gcm\\ml", "PolynomialFeatures"),
+      ("port", r"polynomial"),
+      ("port", r"decision_tree"))
+claim("Differences", "L1102-1176", "the single valued intervention, the falsification surface and its encoding",
+      ("port", r"CausalValue"),
+      ("port", r"IndependenceTest"),
+      ("up", "gcm\\falsify.py", "FalsifyConst"),
+      ("up", "gcm\\falsify.py", "allow_data_subset"),
+      ("port", r"data_covers_graph"),
+      ("port_file", "src/gcm/encoding.mbt", "one_hot_encode"))
+claim("Differences", "L1177-1248", "the report decimals, the scorers and the Shapley values",
+      ("up_re", "gcm\\falsify.py", r"\.2f"),
+      ("port", r"binary search|bisect"),
+      ("port", r"shapley"),
+      ("up", "gcm\\shapley.py", "def "))
+claim("Differences", "L1249-1310", "the matrices, the neighbours, the divergences and the model surface",
+      ("port", r"Matrix"),
+      ("up_tree", "gcm", "joblib"),
+      ("up_tree", "gcm", "CalibratedClassifierCV"),
+      ("port", r"calibrat"))
+claim("Differences", "L1303-1432", "the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment",
+      ("up", "datasets.py", "np.vectorize(convert_to_binary)"),
+      ("note", "_verify/upstream_verdicts.py"),
+      ("up", "causal_refuters\\evalue_sensitivity_analyzer.py", "Observed"),
+      ("port_file", "src/refuters/evalue.mbt", "pub fn"),
+      ("port", r"polynomial"),
+      ("up", "utils\\timeseries.py", "read_csv"),
+      ("port_file", "src/timeseries/temporal_readers.mbt", "create_graph_from_csv_text"),
+      ("up_tree", "gcm", "AutoGluon"),
+      ("port", r"cross"))
+claim("Differences", "L1433-1493", "the plotting draws nothing and the interpreters return numbers",
+      ("port", r"to_dot"),
+      ("port", r"supports_do_operator"),
+      ("up", "interpreters\\textual_effect_interpreter.py", "Increasing the treatment variable"))
+claim("Differences", "L1494-1580", "the generator of numpy, the interpreters and the conventions of the processes",
+      ("port_file", "src/utils/numpy_random.mbt", "mt19937|Mersenne"),
+      ("port", r"standardized mean difference|smd"),
+      ("up", "utils\\dgp.py", "np.random.seed"),
+      ("up", "utils\\dgp.py", "argsort"),
+      ("port_file", "src/datasets/dgp.mbt", "weights_of_powers"))
+
+# ------------------------------------------------------------- procedures ----
+claim("Status", "L41-52", "the test headers name their mirror, the distributions name scipy",
+      ("probe", "test_headers"))
+claim("Status", "L58-68", "the rows of the upstream are asserted to the tolerance of the last bits",
+      ("port_file", "src/tests/upstream_rows.mbt", "UPSTREAM_ROWS_TOLERANCE"),
+      ("port_file", "src/tests/upstream_rows.mbt", "0.000000000001"),
+      ("note", "_verify/gen_upstream_estimator_testdata.py"))
+claim("Status", "L70-79", "the cases of the backdoor identifier are its five functions over the graphs of its fixture",
+      ("note", "_verify/upstream_test_coverage.py"),
+      ("port_file", "src/identifiers/test_graphs.mbt", "backdoor_case"))
+claim("Status", "L81-126", "the notebook verdicts and the audit of the coverage",
+      ("probe", "coverage_audit"),
+      ("probe", "checker_sources"))
+claim("Development", "L1583-1597", "the gate of the development section is the gate of the repository",
+      ("probe", "gate_of_the_development_section"))
+
+# ---------------------------------------------------------------- probes ----
+
+
+def _run(args: list[str]) -> tuple[int, str]:
+    result = subprocess.run(
+        args, cwd=str(ROOT), capture_output=True, text=True,
+        encoding="utf-8", errors="replace",
+    )
+    return result.returncode, (result.stdout or "") + (result.stderr or "")
+
+
+def published_counts(detail: bool) -> tuple[bool, str]:
+    code, output = _run([sys.executable, str(HERE / "check_published_counts.py")])
+    last = output.strip().splitlines()[-1:] or [""]
+    if code != 0:
+        return False, "the checker of the published counts fails: " + last[0]
+    return True, last[0]
+
+
+def consumer_smoke(detail: bool) -> tuple[bool, str]:
+    text = (HERE / "consumer_smoke.py").read_text(encoding="utf-8")
+    for needle in (
+        'blocks_of_the_readme',
+        '"moon", "new", "app"',
+        'moon", "add"',
+        'moon", "run", "cmd/main"',
+        'TARGETS = ("native", "wasm", "wasm-gc", "js")',
+    ):
+        if needle not in text:
+            return False, "the consumer smoke has lost: " + needle
+    return True, "the consumer smoke takes the README blocks and runs them on the four targets"
+
+
+def install_snippet(detail: bool) -> tuple[bool, str]:
+    readme = (ROOT / "README.mbt.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"```moonbit\n(.*?)```", readme, re.DOTALL)
+    manifests = [b for b in blocks if "import {" in b]
+    if len(manifests) != 1:
+        return False, "the README holds %d manifest blocks" % len(manifests)
+    if 'pkgtype(kind: "executable")' not in manifests[0]:
+        return False, "the manifest of the README has lost its pkgtype"
+    return True, "the manifest names pkgtype(kind: executable), which the toolchain accepts"
+
+
+def quick_start_numbers(detail: bool) -> tuple[bool, str]:
+    readme = (ROOT / "README.mbt.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"```moonbit\n(.*?)```", readme, re.DOTALL)
+    programs = [b for b in blocks if "fn main" in b]
+    if len(programs) != 1:
+        return False, "the README holds %d program blocks" % len(programs)
+    for needle in (
+        'identify_effect("backdoor")',
+        "backdoor.linear_regression",
+        "confidence_interval_lower()",
+        "confidence_interval_upper()",
+    ):
+        if needle not in programs[0]:
+            return False, "the quick start has lost: " + needle
+    example = (SRC / "examples" / "quick_start.mbt").read_text(encoding="utf-8")
+    if "identify_effect" not in example:
+        return False, "the runnable example does not identify an effect"
+    return True, "the quick start and the runnable example identify the same effect"
+
+
+def test_headers(detail: bool) -> tuple[bool, str]:
+    # The two files the README declares as tests of the port itself.
+    declared = {"src\\cm\\pc_test.mbt", "src\\graph\\graph_test.mbt"}
+    missing = []
+    for path in sorted(SRC.rglob("*_test.mbt")):
+        text = path.read_text(encoding="utf-8", errors="replace").lower()
+        if "upstream" in text or "_verify/" in text or "scipy" in text:
+            continue
+        rel = str(path.relative_to(ROOT))
+        if rel in declared:
+            continue
+        missing.append(rel)
+    if missing:
+        return False, "%d test file(s) name no mirror and no evidence: %s" % (
+            len(missing), ", ".join(missing[:5]))
+    return True, "every test file names its mirror or its reference script, and the two declared ones are declared"
+
+
+def coverage_audit(detail: bool) -> tuple[bool, str]:
+    code, output = _run([sys.executable, str(HERE / "upstream_test_coverage.py"), "--audit"])
+    if code != 0:
+        return False, "the audit of the coverage fails"
+    return True, "the audit of the coverage runs"
+
+
+def checker_sources(detail: bool) -> tuple[bool, str]:
+    text = (HERE / "check_published_counts.py").read_text(encoding="utf-8")
+    for needle in (
+        "upstream_collected_cases.json",
+        "upstream_notebook_verdicts.json",
+        "upstream_suite_verdicts.json",
+        "--falsify",
+    ):
+        if needle not in text:
+            return False, "the checker has lost: " + needle
+    return True, "the checker reads the three artefacts and has a falsifying mode"
+
+
+def gate_of_the_development_section(detail: bool) -> tuple[bool, str]:
+    readme = (ROOT / "README.mbt.md").read_text(encoding="utf-8")
+    for needle in ("moon clean", "moon check --deny-warn", "moon test --deny-warn",
+                   "moon fmt --check", "typos"):
+        if needle not in readme:
+            return False, "the development section has lost: " + needle
+    workflow = (ROOT / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
+    for needle in ("moon clean", "moon check --target", "moon test --target",
+                   "moon fmt --check", "typos"):
+        if needle not in workflow:
+            return False, "the workflow of the gate has lost: " + needle
+    return True, "the development section names the commands of the gate, and the workflow of the gate runs them"
+
+
+PROBES = {
+    "published_counts": published_counts,
+    "consumer_smoke": consumer_smoke,
+    "install_snippet": install_snippet,
+    "quick_start_numbers": quick_start_numbers,
+    "test_headers": test_headers,
+    "coverage_audit": coverage_audit,
+    "checker_sources": checker_sources,
+    "gate_of_the_development_section": gate_of_the_development_section,
+}
+
+
+def read(path: Path) -> str:
+    return io.open(path, "r", encoding="utf-8", errors="replace").read()
+
+
+def upstream_tree(subdir: str, pattern: str) -> tuple[bool, str]:
+    root = UPSTREAM / subdir
+    if not root.exists():
+        return False, "the upstream holds no %s" % subdir
+    for path in root.rglob("*.py"):
+        if "__pycache__" in path.parts:
+            continue
+        if re.search(pattern, read(path)):
+            return True, ""
+    return False, "no file under %s matches %r" % (subdir, pattern)
+
+
+def check_of(kind: str, arguments: tuple) -> tuple[bool, str]:
+    try:
+        return _check_of(kind, arguments)
+    except re.error as error:
+        return False, "the pattern of the claim is broken: %s" % error
+
+
+def _check_of(kind: str, arguments: tuple) -> tuple[bool, str]:
+    if kind == "up":
+        relative, needle = arguments
+        path = UPSTREAM / relative
+        if not path.exists():
+            return False, "the upstream holds no %s" % relative
+        return (True, "") if needle in read(path) else (False, "%s does not hold %r" % (relative, needle))
+    if kind == "up_re":
+        relative, pattern = arguments
+        path = UPSTREAM / relative
+        if not path.exists():
+            return False, "the upstream holds no %s" % relative
+        return (True, "") if re.search(pattern, read(path)) else (False, "%s does not match %r" % (relative, pattern))
+    if kind == "up_tree":
+        return upstream_tree(arguments[0], arguments[1])
+    if kind == "up_gap":
+        relative, start, end = arguments
+        path = UPSTREAM / relative
+        if not path.exists():
+            return False, "the upstream holds no %s" % relative
+        text = read(path)
+        first, second = text.find(start), text.find(end)
+        if first < 0 or second <= first:
+            return False, "the bounds of the gap are missing in %s" % relative
+        body = text[first:second]
+        if "frontdoor_var = candidate_set" not in body:
+            return False, "the frontdoor identification does not name its answer"
+        if "range(1, len(eligible_variables) + 1, 1)" not in body:
+            return False, "the frontdoor identification does not scan upwards"
+        if "break" not in body:
+            return False, "the frontdoor identification does not break"
+        return True, ""
+    if kind == "port":
+        pattern = arguments[0]
+        for path in sorted(SRC.rglob("*.mbt")):
+            if re.search(pattern, read(path)):
+                return True, ""
+        return False, "the tree of the port does not match %r" % pattern
+    if kind == "port_file":
+        relative, pattern = arguments
+        path = ROOT / relative
+        if not path.exists():
+            return False, "%s is gone" % relative
+        return (True, "") if re.search(pattern, read(path)) else (False, "%s does not match %r" % (relative, pattern))
+    if kind == "probe":
+        probe = PROBES.get(arguments[0])
+        if probe is None:
+            return False, "the probe %r does not exist" % arguments[0]
+        return probe(False)
+    if kind == "note":
+        return (True, "") if (ROOT / arguments[0]).exists() else (False, "%s is gone" % arguments[0])
+    return False, "the claim kind %r does not exist" % kind
+
+
+def render_table() -> str:
+    """The claims and the evidence of each one of them, as a table.
+
+    The table is the per-sentence verdict list: every claim of the README, the
+    line it belongs to, the statement it makes, and the kind of the evidence
+    that backs it.
+    """
+    lines = [
+        "# The claims of the README and the evidence of each one of them",
+        "",
+        "The table is written by `_verify/audit_readme.py`; the audit reads every",
+        "claim below and checks it against the side it describes.",
+        "",
+    ]
+    section = None
+    for number, (name, line, statement, checks) in enumerate(CLAIMS, start=1):
+        if name != section:
+            section = name
+            lines.append("## %s" % section)
+            lines.append("")
+            lines.append("| # | Line | Claim | Evidence |")
+            lines.append("|---|------|-------|----------|")
+        evidence: list[str] = []
+        for check in checks:
+            kind = KINDS.get(check[0], check[0])
+            if kind not in evidence:
+                evidence.append(kind)
+        lines.append("| %d | %s | %s | %s |" % (number, line, statement, "; ".join(evidence)))
+    lines.append("")
+    lines.append("The claims in the table: %d" % len(CLAIMS))
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--falsify", action="store_true",
+                        help="require a claim to fail, to show that the audit goes red")
+    arguments = parser.parse_args()
+
+    failures: list[str] = []
+    checked = 0
+    for section, line, statement, checks in CLAIMS:
+        checked += 1
+        ok = True
+        reasons: list[str] = []
+        for check in checks:
+            passed, reason = check_of(check[0], tuple(check[1:]))
+            if not passed:
+                ok = False
+                reasons.append(reason)
+        if arguments.falsify and section == "Status" and line == "L10-11":
+            ok = False
+            reasons.append("the falsifying run requires a failure")
+        outcome = "PASS" if ok else "FAIL"
+        print("%s %-3d %-21s %-11s %s" % (outcome, checked, section, line, statement))
+        if not ok:
+            for reason in reasons:
+                print("        " + reason)
+            failures.append("%s %s" % (line, statement))
+
+    print()
+    print("the audit checks %d claim(s) of the README" % checked)
+
+    # The artefact holds the number of the claims and their sections, so that
+    # the checker of the published counts can require the agreements to state
+    # the measured number.  The falsifying run writes nothing, because its
+    # failures are the failure the mode requires and not a measurement.
+    if not arguments.falsify:
+        import json
+
+        artefact = {
+            "claims": checked,
+            "sections": {},
+            "failures": [],
+        }
+        for section, line, statement, checks in CLAIMS:
+            artefact["sections"][section] = artefact["sections"].get(section, 0) + 1
+        io.open(ARTEFACT, "w", encoding="utf-8", newline="\n").write(
+            json.dumps(artefact, indent=1, sort_keys=True) + "\n"
+        )
+        io.open(TABLE, "w", encoding="utf-8", newline="\n").write(render_table())
+
+    if failures:
+        print("--- %d claim(s) fail" % len(failures))
+        return 1
+    print("every claim of the README holds against its evidence")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

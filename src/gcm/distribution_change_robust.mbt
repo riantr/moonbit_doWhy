@@ -1076,7 +1076,7 @@ fn lexicographical_topological_order(
       // The graph has a cycle, so there is no topological order.
       break
     }
-    placed.add(chosen)
+    placed.insert(chosen)
     order.push(chosen)
   }
   order

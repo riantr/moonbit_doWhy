@@ -35,7 +35,7 @@ pub fn OrderedSet::of(names : Array[String]) -> OrderedSet {
 /// Add a name to the set, ignoring the names it already holds.
 pub fn OrderedSet::add(self : OrderedSet, name : String) -> Unit {
   if !self.seen.contains(name) {
-    self.seen.add(name)
+    self.seen.insert(name)
     self.elements.push(name)
   }
 }

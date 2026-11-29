@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.97.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.98.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -28,7 +28,7 @@ The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 | Time series | `dowhy.timeseries` | ported (the temporal graph, its readers of a CSV and of a DOT, and the temporal shift) |
 | Plotting | `dowhy.utils.plotting`, `dowhy.utils.graphviz_plotting`, `dowhy.utils.networkx_plotting` | ported (the width of the arrows, the label and the colour of the nodes and of the edges, the layer of every node, the uncertainty bars of a bar plot and the graph of an adjacency matrix) -- the port **draws nothing**, it computes the attributes of the two backends of the upstream and writes the ones of the Graphviz backend as a DOT document |
 | Causal discovery | `dowhy.graph_learners` | ported (the PC algorithm with the Fisher-z test of conditional independence) |
-| Causal discovery | `dowhy.graph_learners` (GES, CDT, LiNGAM) | **not ported** -- upstream delegates those to `causal-learn` / `cdt` / `lingam`, which this dependency-free port does not wrap |
+| Causal discovery | `dowhy.graph_learners` (GES, CDT, LiNGAM) | **not ported** -- upstream loads the class of the discovery library the caller names with `importlib.import_module` -- the package `ges` (https://pypi.org/project/ges), the package `cdt` and the package `lingam` -- so this dependency-free port does not wrap them |
 | Graphical causal models | `dowhy.gcm` | **partially ported** -- the configuration, the general helpers, the **CatBoost encoder** of the categorical columns, the p-value merging, the F-test, the marginal expectation, the bootstrap confidence intervals, the Kullback-Leibler divergences, the kernel density estimator, the Shapley values, the independence tests (the regression, **with and without categorical data**, the generalised covariance measure, the **kernel based** one, **with categorical data**, and the **randomised** one), the prediction models -- the linear one, the **polynomial** ones and the **decision tree** --, the **model that selects itself** out of a zoo of models --, the causal mechanisms, the stochastic models, **with the beta distribution, with the automatic selection of the family and with the Bayesian Gaussian mixture**, the noise of a causal model, **with a categorical root and with a categorical target**, the **feature relevance**, the **intrinsic causal influence**, **with a categorical target and with a categorical root**, the **equation parser**, the probabilistic causal models, the fitting of a causal model, the automatic assignment of the mechanisms, **with the selection of the model of a node by cross validation** and **with the model that selects itself**, the **test of a linear relationship** and the **missing values**, the **what-if queries**, **with the categorical variables and with the discrete data**, the **validation** layer, the **falsification** layer, **with the categorical data**, the **model evaluation** layer, the **anomaly detection** layer (the detection and the attribution, **with a non-linear mechanism** and **without a causal model**), the **unit change** layer, **with its dispatcher and with the predicates of the exceptions of the upstream**, the **uncertainty** estimates, the **distribution change** layer -- the plain one and the **multiply-robust** one -- and the **arrow strength** layer are ported |
 | Causal prediction | `dowhy.causal_prediction` | **not ported** -- upstream depends on PyTorch |
 | Notebooks | `docs/source/example_notebooks` | ported (the scenarios of **twenty** of the notebooks run as test cases -- the **causal API**, the **interpreter**, the **basic graphical causal model**, the **eight estimators**, the **simple example**, the **dummy outcome refuter**, the **do sampler**, the **hidden confounder**, the **efficient backdoor**, the **ID algorithm**, the **complete adjustment**, the **mediation**, the **samples of a graphical causal model**, the **falsification**, the **readers of the graphs**, the **sales data set**, the **sensitivity analysis** and the **refuter of the conditional independences** and the **optimized backdoor**; the **twenty-five** notebooks the port does not mirror are named by the script `_verify/upstream_test_coverage.py`, with the reason why) |
@@ -39,8 +39,15 @@ ported* are stated plainly rather than approximated: a wrong answer is worse
 than a missing one.
 
 The port mirrors every test file of the upstream: the header of every test
-file of the port names the file of the upstream it mirrors, and the script
-`_verify/upstream_test_coverage.py` maps the two lists.
+file of the port that mirrors a file of the upstream names that file, and the
+script `_verify/upstream_test_coverage.py` maps the two lists. Two groups of
+files name a mirror that is not a file of the upstream: the tests of the
+chi-square and the F distribution and the tests of the error function and of
+the normal distribution name `scipy.stats`, `scipy.special` and the reference
+script `_verify/distributions_reference.py`, because the upstream they mirror
+is SciPy; and the tests of the primitives of the graph and the generator of
+the linear Gaussian DAG of the `cm` package are tests of the port itself,
+which no test file of the upstream holds.
 
 The script checks the test **cases** as well, and the number of the cases of
 the upstream is the number of the cases pytest collects in it, which is not
@@ -611,8 +618,14 @@ Seven behaviours of the core differ on purpose, and each one is a case where
 the upstream code is order-dependent rather than wrong in an absolute sense:
 
 - The backdoor identifier enumerates its candidate adjustment variables in
-  sorted order. Upstream iterates over a Python `set`, so its order depends
-  on the hash seed; the sets it returns are the same.
+  sorted order, where the upstream iterates the eligible variables of a Python
+  `set`, so the order of its enumeration depends on the hash seed. The
+  eligible variables and the validity of a candidate are the same on the two
+  sides; the order decides only which set the upstream keeps when several
+  minimal sets tie on both the number of instruments and the number of the
+  variables, because its default choice takes the first of them in the order
+  of its own enumeration. MEASURED: on the fixtures of the test suite the two
+  sides return the same set.
 - The frontdoor identifier returns the **smallest** valid set. Upstream breaks
   out of its loop after the first match it finds and therefore returns the
   largest one.
@@ -626,8 +639,10 @@ the upstream code is order-dependent rather than wrong in an absolute sense:
   Python dictionary of strings, and the order of the strings changes between
   the runs of the interpreter.
 - The ID algorithm keeps the variables of a sum in the order of the nodes of
-  the graph. Upstream keeps them in a Python `set`, so their order changes
-  between the runs of the interpreter.
+  the graph. Upstream keeps them in its own `OrderedSet` of
+  `dowhy.utils.ordered_set`, whose order is the order of the insertion, so
+  the two orders agree; the difference is only the type that carries the
+  order, a plain array here and a container of the upstream there.
 - The propensity score estimators compute the scores of the data they are
   asked about with the model and the encoder that were fitted on the training
   data, so the scores follow the rows of that data. Upstream assigns the
@@ -855,7 +870,7 @@ The `refuters` package differs from upstream in the following ways:
   outcome. The `binary_flip` strength is the probability of a flip and the port
   reproduces the edges of the upstream, so `0` flips nothing, `0.5` flips half
   of the rows and `1` flips every row.
-- The `percent_change_of_confounder` argument of the upstream refuter, which
+- The `percent_change_estimate` argument of the upstream refuter, which
   infers the two strengths from the observed common causes, is not ported: the
   strengths are the two arguments of the port. The three `..._range_...` cases of
   the upstream test file are therefore not mirrored either, because they pass a
@@ -1447,10 +1462,17 @@ following ways:
 - The upstream writes the bars it has no uncertainty for into the
   dictionary of the uncertainties of the caller. The port reads the
   dictionary and never writes into it.
-- The upstream places the ticks of the x-axis of a bar plot at the keys
-  of the dictionary of the uncertainties, which are strings, and
-  matplotlib refuses them. The port places them at the bars, in the
-  order of the values.
+- The upstream places the ticks of the x-axis of a bar plot at the keys of the
+  dictionary of the uncertainties, `plt.xticks(list(uncertainties.keys()),
+  xticks)`, in the insertion order of the dictionary. MEASURED: matplotlib
+  accepts those strings, because the bars were drawn with the string keys of
+  the values and the axis is therefore categorical there; the call only
+  raises `ConversionError: Failed to convert value(s) to axis units` when it
+  is made on an axis that holds no category at all. The ticks are therefore
+  attached to the categories in the order of the values, which is the order
+  the dictionary holds. The port does not place the ticks on categories at
+  all: it returns the labels of the ticks and leaves their positions to the
+  caller, which sets them at the bars, in the order of the values.
 - The count of the nodes vertically of the upstream is the maximum of the
   numbers of the layers and of their counts, because it takes the
   maximum of the pairs of the layer and of the count. The port does the
@@ -1504,12 +1526,15 @@ following ways:
   them as the kinds `Base` of the estimator and of the reducer, and it reports
   the placeholders with a predicate and with a `None` return, because MoonBit
   cannot catch the abort of a method.
-- The upstream implements the do operator in the class of the regression
-  estimator and in the class of the doubly robust estimator, and every other
-  estimator inherits the placeholder of the base. The port computes the do
-  operator for every estimator that has a model, so the predicate
-  `supports_do_operator` tells what the upstream does and not what the port
-  does.
+- The upstream defines the do operator once, in the class `CausalEstimator`
+  of `dowhy/causal_estimator.py`, where it is written in terms of the
+  coefficients of a regression estimator; the class of the linear regression
+  estimator and the class of the doubly robust estimator define none of their
+  own. MEASURED: the string `def do(` appears in the base class, in the causal
+  model and in the accessor of pandas, and in no estimator. The port exposes
+  the do operator as a method of the model and of the estimators that hold
+  coefficients, and the predicate `supports_do_operator` tells which of them
+  can answer it.
 - The upstream draws the two visual interpreters with the matplotlib of the
   upstream, and the port returns the numbers of the two figures: the
   standardized mean differences of the common causes of the balance, and the
@@ -1583,11 +1608,22 @@ following ways:
 The gate that a release has to pass:
 
 ```shell
+moon clean                 # the gate builds from a clean tree
 moon check --deny-warn     # a warning is a failure
 moon test --deny-warn
 moon fmt --check
 typos
 ```
+
+The gate starts with a clean build. The build directory of a workspace holds
+the objects of the toolchain that built them, and a toolchain that has moved on
+does not mark the objects of the older one as stale: the test binaries of such
+a directory are linked against a runtime that is not the one of the toolchain
+that runs them, and they crash in `moonbit_panic` when they run. MEASURED: with
+the build directory that a newer toolchain had left behind, the tests of the
+native, the wasm and the wasm-gc backends crashed in `moonbit_panic` while the
+tests of the javascript backend passed all of them; after `moon clean`, every
+one of the four backends passes its 889 tests.
 
 The cross-package tests live in `src/tests/` rather than inside the
 implementation packages, so that a published package never carries a test-only

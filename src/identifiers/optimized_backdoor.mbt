@@ -86,7 +86,7 @@ fn PathVar::update(
   self.is_blocked = is_blocked
   if !is_blocked {
     for index in (from + 1)..<(path.length() - 1) {
-      self.condition_vars.add(path[index])
+      self.condition_vars.insert(path[index])
     }
   }
 }
@@ -112,10 +112,10 @@ fn OptimizedBackdoorSearch::new(
 ) -> OptimizedBackdoorSearch {
   let nodes12 : Set[String] = Set::Set([])
   for node in action_nodes {
-    nodes12.add(node)
+    nodes12.insert(node)
   }
   for node in outcome_nodes {
-    nodes12.add(node)
+    nodes12.insert(node)
   }
   {
     graph,
@@ -208,9 +208,9 @@ fn OptimizedBackdoorSearch::path_search_util(
       self.colliders,
     )
     let variables : Set[String] = Set::Set([])
-    variables.add(node1)
+    variables.insert(node1)
     for name in hitting.find_set().to_array() {
-      variables.add(name)
+      variables.insert(name)
     }
     for index in 0..<path.length() {
       let sub_key = (path[index], node2)
@@ -220,16 +220,16 @@ fn OptimizedBackdoorSearch::path_search_util(
       let pair = self.path_dict.get(sub_key).unwrap()
       let path_variables : Set[String] = Set::Set([])
       for position in (index + 1)..<path.length() {
-        path_variables.add(path[position])
+        path_variables.insert(path[position])
       }
       for name in variables.to_array() {
-        path_variables.add(name)
+        path_variables.insert(name)
       }
       pair.add_path(path_variables)
     }
   } else {
     path.push(node1)
-    visited.add(node1)
+    visited.insert(node1)
     if node1 == node2 {
       if self.is_backdoor(path) && self.is_free_of_endpoints(path) {
         for index in 0..<(path.length() - 1) {
@@ -259,7 +259,7 @@ fn OptimizedBackdoorSearch::path_search_util(
           let next_incoming = !self.graph.has_edge(node1, neighbour)
           if next_incoming && prev_arrow_incoming {
             blocked = true
-            self.colliders.add(node1)
+            self.colliders.insert(node1)
           }
           self.path_search_util(
             neighbour,
@@ -462,7 +462,7 @@ fn HittingSetAlgorithm::find_set(self : HittingSetAlgorithm) -> Set[String] {
     if max_el is None {
       break
     }
-    var_set.add(max_el.unwrap())
+    var_set.insert(max_el.unwrap())
     let covered = self.indices_covered(max_el.unwrap(), uncovered)
     self.modify_count(covered)
     indices_covered = indices_covered + covered

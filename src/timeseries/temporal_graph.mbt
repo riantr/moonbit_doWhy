@@ -47,7 +47,7 @@ pub fn TemporalGraph::new() -> TemporalGraph {
 /// Add a node, ignoring duplicates.
 pub fn TemporalGraph::add_node(self : TemporalGraph, name : String) -> Unit {
   if !self.node_set.contains(name) {
-    self.node_set.add(name)
+    self.node_set.insert(name)
     self.nodes.push(name)
   }
 }

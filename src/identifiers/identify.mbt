@@ -266,10 +266,10 @@ fn eligible_backdoor_variables(
 ) -> Array[String] {
   let excluded : Set[String] = Set::Set([])
   for node in action_nodes {
-    excluded.add(node)
+    excluded.insert(node)
   }
   for node in outcome_nodes {
-    excluded.add(node)
+    excluded.insert(node)
   }
   // The direct effect only drops the descendants of the outcome, the total
   // effect the descendants of the treatment.
@@ -279,7 +279,7 @@ fn eligible_backdoor_variables(
     graph.descendants_of(action_nodes)
   }
   for node in descendants.to_array() {
-    excluded.add(node)
+    excluded.insert(node)
   }
   let eligible : Array[String] = []
   for node in graph.node_list() {
@@ -391,13 +391,13 @@ pub fn identify_frontdoor(
   )
   let excluded : Set[String] = Set::Set([])
   for node in action_nodes {
-    excluded.add(node)
+    excluded.insert(node)
   }
   for node in outcome_nodes {
-    excluded.add(node)
+    excluded.insert(node)
   }
   for node in graph.descendants_of(outcome_nodes).to_array() {
-    excluded.add(node)
+    excluded.insert(node)
   }
   // The eligible variables are the descendants of the treatment that are
   // observed and that are neither the treatment, the outcome nor a
@@ -487,7 +487,7 @@ pub fn identify_generalized_adjustment_set(
   // adjustment set.
   let excluded : Set[String] = pcp_nodes.copy()
   for node in graph.descendants_of(pcp_nodes.to_array()).to_array() {
-    excluded.add(node)
+    excluded.insert(node)
   }
   let restricted : Array[String] = []
   for node in graph_pbd.node_list() {
@@ -523,21 +523,21 @@ fn find_minimal_d_separator(
   // part of the graph only.
   let ancestors : Set[String] = Set::Set([])
   for node in nodeset {
-    ancestors.add(node)
+    ancestors.insert(node)
     for ancestor in graph.ancestors(node).to_array() {
-      ancestors.add(ancestor)
+      ancestors.insert(ancestor)
     }
   }
   let restricted_set : Set[String] = Set::Set([])
   for node in restricted {
-    restricted_set.add(node)
+    restricted_set.insert(node)
   }
   // The candidates are the restricted nodes that are ancestors of the two
   // node sets.
   let z_init : Set[String] = Set::Set([])
   for node in restricted_set.to_array() {
     if ancestors.contains(node) && !x.contains(node) && !y.contains(node) {
-      z_init.add(node)
+      z_init.insert(node)
     }
   }
   let x_closure = reachable(graph, x, ancestors, z_init)
@@ -549,7 +549,7 @@ fn find_minimal_d_separator(
   let z_updated : Set[String] = Set::Set([])
   for node in z_init.to_array() {
     if x_closure.contains(node) {
-      z_updated.add(node)
+      z_updated.insert(node)
     }
   }
   let y_closure = reachable(graph, y, ancestors, z_updated)
@@ -588,8 +588,8 @@ fn reachable(
     }
   }
   for state in queue {
-    processed.add(state_key(state))
-    reached.add(state.1)
+    processed.insert(state_key(state))
+    reached.insert(state.1)
   }
   let mut head = 0
   while head < queue.length() {
@@ -601,8 +601,8 @@ fn reachable(
       if !processed.contains(state_key(state)) &&
         ball_passes(e, v, false, node, ancestors, z) {
         queue.push(state)
-        processed.add(state_key(state))
-        reached.add(node)
+        processed.insert(state_key(state))
+        reached.insert(node)
       }
     }
     // The edge to a successor of `v` points out of `v`.
@@ -611,8 +611,8 @@ fn reachable(
       if !processed.contains(state_key(state)) &&
         ball_passes(e, v, true, node, ancestors, z) {
         queue.push(state)
-        processed.add(state_key(state))
-        reached.add(node)
+        processed.insert(state_key(state))
+        reached.insert(node)
       }
     }
   }
@@ -668,7 +668,7 @@ fn adjustment_registry(
 ) -> Array[(String, Array[String])] {
   let observed : Set[String] = Set::Set([])
   for node in observed_nodes {
-    observed.add(node)
+    observed.insert(node)
   }
   let usable : Array[AdjustmentSet] = []
   for set in sets {
@@ -1091,7 +1091,7 @@ fn every_node_observed(
 ) -> Bool {
   let observed : Set[String] = Set::Set([])
   for node in observed_nodes {
-    observed.add(node)
+    observed.insert(node)
   }
   let nodes = graph.node_list()
   if observed.length() != nodes.length() {

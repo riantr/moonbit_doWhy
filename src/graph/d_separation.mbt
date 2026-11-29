@@ -21,7 +21,7 @@ pub fn d_separated(
 ) -> Bool {
   let conditioned : Set[String] = Set::Set([])
   for node in z {
-    conditioned.add(node)
+    conditioned.insert(node)
   }
   // The ancestors of the conditioning set; a collider is opened when it, or
   // one of its descendants, is conditioned on.
@@ -32,7 +32,7 @@ pub fn d_separated(
     let _ = stack.pop()
     for parent in graph.predecessors(node) {
       if !ancestors.contains(parent) {
-        ancestors.add(parent)
+        ancestors.insert(parent)
         stack.push(parent)
       }
     }
@@ -45,18 +45,18 @@ pub fn d_separated(
   let queue : Array[(String, Bool)] = []
   let reachable : Set[String] = Set::Set([])
   for node in x {
-    reachable.add(node)
+    reachable.insert(node)
     for child in graph.successors(node) {
       if !visited_down.contains(child) {
-        visited_down.add(child)
-        reachable.add(child)
+        visited_down.insert(child)
+        reachable.insert(child)
         queue.push((child, true))
       }
     }
     for parent in graph.predecessors(node) {
       if !visited_up.contains(parent) {
-        visited_up.add(parent)
-        reachable.add(parent)
+        visited_up.insert(parent)
+        reachable.insert(parent)
         queue.push((parent, false))
       }
     }
@@ -70,16 +70,16 @@ pub fn d_separated(
       for child in graph.successors(node) {
         // Chain: allowed when `node` is not conditioned on.
         if !conditioned.contains(node) && !visited_down.contains(child) {
-          visited_down.add(child)
-          reachable.add(child)
+          visited_down.insert(child)
+          reachable.insert(child)
           queue.push((child, true))
         }
       }
       for parent in graph.predecessors(node) {
         // Collider: allowed when the collider is opened by the conditioning.
         if ancestors.contains(node) && !visited_up.contains(parent) {
-          visited_up.add(parent)
-          reachable.add(parent)
+          visited_up.insert(parent)
+          reachable.insert(parent)
           queue.push((parent, false))
         }
       }
@@ -88,16 +88,16 @@ pub fn d_separated(
       for child in graph.successors(node) {
         // Fork: allowed when `node` is not conditioned on.
         if !conditioned.contains(node) && !visited_down.contains(child) {
-          visited_down.add(child)
-          reachable.add(child)
+          visited_down.insert(child)
+          reachable.insert(child)
           queue.push((child, true))
         }
       }
       for parent in graph.predecessors(node) {
         // Chain: allowed when `node` is not conditioned on.
         if !conditioned.contains(node) && !visited_up.contains(parent) {
-          visited_up.add(parent)
-          reachable.add(parent)
+          visited_up.insert(parent)
+          reachable.insert(parent)
           queue.push((parent, false))
         }
       }
@@ -192,7 +192,7 @@ pub fn is_blocked(
 ) -> Bool {
   let conditioned : Set[String] = Set::Set([])
   for node in conditioned_nodes {
-    conditioned.add(node)
+    conditioned.insert(node)
   }
   let mut blocked_by_conditioning = false
   let mut has_unconditioned_collider = false
@@ -307,16 +307,16 @@ pub fn get_proper_causal_path_nodes(
   let with_sinks = do_surgery(graph, action_nodes, true, false, [], false)
   let descendants = post_intervention.descendants_of(action_nodes)
   for node in action_nodes {
-    descendants.add(node)
+    descendants.insert(node)
   }
   let ancestors = with_sinks.ancestors_of(outcome_nodes)
   for node in outcome_nodes {
-    ancestors.add(node)
+    ancestors.insert(node)
   }
   let result : Set[String] = Set::Set([])
   for node in descendants.to_array() {
     if !action_nodes.contains(node) && ancestors.contains(node) {
-      result.add(node)
+      result.insert(node)
     }
   }
   result
@@ -351,14 +351,14 @@ pub fn get_instruments(
   let parents_treatment : Set[String] = Set::Set([])
   for node in treatment_nodes {
     for parent in graph.predecessors(node) {
-      parents_treatment.add(parent)
+      parents_treatment.insert(parent)
     }
   }
   let no_parents = do_surgery(graph, treatment_nodes, false, true, [], false)
   let ancestors_outcome : Set[String] = Set::Set([])
   for node in outcome_nodes {
     for ancestor in no_parents.ancestors(node).to_array() {
-      ancestors_outcome.add(ancestor)
+      ancestors_outcome.insert(ancestor)
     }
   }
   // Exclusion restriction.
@@ -372,7 +372,7 @@ pub fn get_instruments(
   let children : Set[String] = Set::Set([])
   for node in ancestors_outcome.to_array() {
     for descendant in no_parents.descendants(node).to_array() {
-      children.add(descendant)
+      children.insert(descendant)
     }
   }
   let instruments : Array[String] = []

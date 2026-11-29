@@ -365,7 +365,7 @@ fn same_set(left : Array[String], right : Array[String]) -> Bool {
 fn to_set(names : Array[String]) -> Set[String] {
   let set : Set[String] = Set::Set([])
   for name in names {
-    set.add(name)
+    set.insert(name)
   }
   set
 }

@@ -344,12 +344,12 @@ fn whatif_affected_nodes(
 ) -> Set[String] {
   let affected : Set[String] = Set::Set([])
   for node in interventions.keys() {
-    affected.add(node)
+    affected.insert(node)
   }
   for node in causal_model.graph.topological_order() {
     for target in interventions.keys() {
       if causal_model.graph.has_path(target, node) {
-        affected.add(node)
+        affected.insert(node)
       }
     }
   }

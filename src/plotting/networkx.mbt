@@ -260,7 +260,7 @@ fn root_nodes_of_undirected(graph : @graph.DirectedGraph) -> Array[String] {
     if !seen.contains(node) {
       roots.push(node)
       for other in connected_component(graph, node) {
-        seen.add(other)
+        seen.insert(other)
       }
     }
   }
@@ -282,7 +282,7 @@ fn connected_component(
     component.push(node)
     for neighbour in neighbours_of(graph, node, false) {
       if !seen.contains(neighbour) {
-        seen.add(neighbour)
+        seen.insert(neighbour)
         queue.push(neighbour)
       }
     }
@@ -317,7 +317,7 @@ fn shortest_distance(
           return Some(distance)
         }
         if !seen.contains(neighbour) {
-          seen.add(neighbour)
+          seen.insert(neighbour)
           next.push(neighbour)
         }
       }

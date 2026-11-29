@@ -1,0 +1,12 @@
+{
+ "claims": 67,
+ "failures": [],
+ "sections": {
+  "Development": 1,
+  "Differences": 16,
+  "Install": 1,
+  "Numerical conventions": 25,
+  "Quick start": 1,
+  "Status": 23
+ }
+}
