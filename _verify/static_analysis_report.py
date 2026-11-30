@@ -328,6 +328,19 @@ def run_the_analyzer() -> str:
     return (result.stdout or "") + (result.stderr or "")
 
 
+def readable(report: str) -> bool:
+    """Whether the report holds the lines this script reads.
+
+    The tool writes its report as UTF-8, and a report that was decoded with
+    another encoding holds no line of the shape the parser knows.  The parser
+    would then measure a tree without findings, and a tree without findings is
+    not the same as a report that cannot be read: the second one has to fail,
+    because a measurement of zero that is written into the artefact of the
+    repository breaks the checker of the published counts.
+    """
+    return "SUMMARY" in report and "SCANNED" in report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -347,7 +360,23 @@ def main() -> int:
         "--version-before",
         help="the version of the tree the scan before was taken of",
     )
+    parser.add_argument(
+        "--falsify",
+        action="store_true",
+        help="require the refusal of a report that cannot be read, to show "
+        "that the script does not measure a report it cannot read",
+    )
     arguments = parser.parse_args()
+    if arguments.falsify:
+        # The report of a tool that was read with the wrong encoding holds a
+        # NUL character between every character of its lines, so it holds no
+        # line of the shape the parser knows.
+        broken = "".join(chr(0) + character for character in "SUMMARY\tfiles=248\n")
+        if readable(broken):
+            print("the falsifying run requires a failure")
+            return 1
+        print("the script refuses a report that it cannot read")
+        return 0
     if arguments.scan:
         with io.open(arguments.scan, "r", encoding="utf-8", errors="replace") as fh:
             report = fh.read()
@@ -355,6 +384,12 @@ def main() -> int:
     else:
         report = run_the_analyzer()
         version = version_of_the_tree()
+    if not readable(report):
+        print("the report of the analyzer holds no line this script reads")
+        print("the tool writes the report as UTF-8; a report that was read")
+        print("with another encoding looks empty to the parser, and a tree")
+        print("without findings is not the same as a report that cannot be read")
+        return 1
     measurements = parse(report)
     measurements["tree_version"] = version
     if arguments.scan_before:

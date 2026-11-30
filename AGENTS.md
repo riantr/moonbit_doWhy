@@ -2023,6 +2023,11 @@ README makes, so they are tracked in the repository:
   The scan of the release of 0.0.95 reported **1** actionable finding, and it
   is the dead store of `src/utils/stats.mbt` that the release of 0.0.96
   removes.
+  MEASURED on the release of 0.0.98: the scan of the tree of that release is
+  the scan of the release of 0.0.97 in every number it reports, and it holds
+  **0** findings that the scan of the release of 0.0.97 does not hold, and
+  **0** findings that the scan of the release of 0.0.97 holds and the scan of
+  the release of 0.0.98 does not hold.
   The measurements are committed with the repository, in the file
   `_verify/static_analysis.json`, and the script
   `_verify/static_analysis_report.py` writes them from a report of the
@@ -2151,6 +2156,10 @@ README makes, so they are tracked in the repository:
   is not the tree, so that the report does not land in the tree. **The CLI
   cannot exit non-zero**, so a caller has to read the report and not the exit
   code.
+  **The version of the analyzer is part of its measurement**: the numbers of a
+  scan belong to the version that produced them, and the version the registry
+  serves moves on its own, so a reader has to know the version of a scan to
+  read its numbers.
   The analyzer is **dynamic first**: it enters a function with values that it
   makes up and it follows what the function does with them, so its findings
   are about the inputs it invented and not about the inputs of a user. Its
@@ -2164,11 +2173,49 @@ README makes, so they are tracked in the repository:
   the family `TAINT-INDEX-RANGE`. The sidecar of the findings holds **44** of them, the
   three that are missing from it being the repeats of the rows of the budget.
   The scan finds no dead code, no unreachable statement and no infinite loop.
+  These are the numbers of the analyzer of that day. MEASURED: the **2**
+  versions of the analyzer that the scan could have been taken with -- the
+  version **0.1.32** and the version **0.1.33** -- report the very same
+  numbers on the tree of the release of 0.0.97, so the numbers of this
+  paragraph do not depend on which of the two it was taken with.
   The scan of the release of 0.0.95 held the **3640** functions and the
   **25958** statements it understands, and the release of 0.0.97 holds one
   function more -- the helper of the quantile function -- and the statements
   of the loops that the release rewrites, and it reports the very same
   findings as the scan of the release of 0.0.95.
+  MEASURED on the release of 0.0.98 with the version **0.1.40** of the
+  analyzer, which is the version the registry served when the release of
+  0.0.98 was audited: the scan of the
+  release of 0.0.98 reads the **228** files of the tree, holds the **3641**
+  functions of the tree and the **26030** statements it understands, enters
+  the **1946** of them it can enter, leaves the **806** functions of the
+  package `gcm` out because the budget of the steps of that package runs out,
+  and watches the **321** sinks of the taint it follows. The first level of
+  the release of 0.0.98 holds the **436** findings of its sidecar, and its
+  tables hold the **479** of them. The second level of the release of 0.0.98
+  holds the **1360** findings of its sidecar, and its tables hold the **1403**
+  of them. The scan finds no dead code, no unreachable statement and no
+  infinite loop.
+  MEASURED on the release of 0.0.98 with the version **0.1.40** of the
+  analyzer: the scan of the tree of that release reports the very same
+  findings as the scan of the release of 0.0.97, because the very same
+  version of the analyzer scanned both trees. The findings that the scan of
+  the release of 0.0.98 holds and the scan of the release of 0.0.97 does not
+  hold are **0**, and the findings that the scan of the release of 0.0.97
+  holds and the scan of the release of 0.0.98 does not hold are **0**.
+  The version **0.1.40** enters the **1946** functions of the tree where the
+  version **0.1.32** entered the **150** of its cap, and it watches the
+  **321** sinks of the taint where the version **0.1.32** watched **27**. The
+  sidecar of the version **0.1.40** holds the **1360** findings of the second
+  level where the sidecar of the version **0.1.32** held the **968** of them
+  for the release of 0.0.97, and the **392** findings that the sidecar of the
+  version 0.1.40 holds and the sidecar of the version 0.1.32 did not are all
+  of the three families of the taint and of the budget: the family
+  `TAINT-INDEX` holds **193** findings more, the family `TAINT-INDEX-RANGE`
+  holds **101** findings more and the family `BUDGET-EXCEEDED` holds **98**
+  findings more. The seven families that can hold a defect of the port hold the
+  **643** findings of the second level of the release of 0.0.98, and **0** of
+  them changed their number between the two versions of the analyzer.
   - **The five accesses that the scan watched go out of bounds are artefacts of
     the values that the analyzer made up, and not defects of the port.**
     MEASURED with the trace of the scan: the analyzer called `neighbours` with
@@ -2220,8 +2267,9 @@ README makes, so they are tracked in the repository:
     overflow of the factorial -- the other findings that moved are the ones of
     the same lines, which the fix moved down the file.
   - **The audit of the tree reaches every function of it when it scans the
-    packages one by one.** The scan of the whole tree enters the functions of
-    the cap of its entry points, so most of the tree is never interpreted. The
+    packages one by one, as far as the budget of a package holds.** The scan
+    of the whole tree enters the functions of the cap of its entry points, so
+    most of the tree is never interpreted. The
     scan of the packages one by one enters every function it can enter:
     MEASURED on the release of 0.0.97, the scan of the **19** packages of the
     tree enters the **2752** functions it can enter and skips none of them.
@@ -2231,6 +2279,14 @@ README makes, so they are tracked in the repository:
     **269** of them, the family `TAINT-INDEX-RANGE` holds the **164** of them,
     the family `BUDGET-EXCEEDED` holds the **148** of them and the family
     `INFINITE-LOOP` holds the **1** of them.
+    MEASURED on the release of 0.0.98 with the version **0.1.40** of the
+    analyzer: the scan of the packages of the release of 0.0.98 one by one
+    enters the **1908** functions of the **18** packages below the root -- the
+    scan of the root walks the whole tree with this version of the analyzer --
+    and it leaves the **806** functions of the package `gcm` out, because the
+    budget of the steps of that package runs out. The tables of the scan of
+    the packages of the release of 0.0.98 hold the **609** findings, and the
+    sidecar of that scan holds the **434** of them.
   - **The verdict of the analyzer is not evidence of a defect of the port.**
     The analyzer reports a finding of the family `TAINT-INDEX` when a tainted
     value may reach an array index, and it reports the very same verdict for a

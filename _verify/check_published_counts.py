@@ -256,6 +256,29 @@ def static_analysis() -> dict:
     return json.loads(STATIC_ANALYSIS.read_text(encoding="utf-8"))
 
 
+def stated_delta(scans: dict) -> dict:
+    """The difference between two scans that the documents state.
+
+    The documents state the difference of the release they speak of, and the
+    difference of a release is measured against the release before it.  The
+    documents name that release, so the checker reads the difference of that
+    release and not the difference of the latest one, which is measured
+    against another release.
+    """
+    text = AGENTS.read_text(encoding="utf-8")
+    found = re.search(
+        r"MEASURED on the release of (\d+\.\d+\.\d+): the scan of the static",
+        text,
+    )
+    if found and found.group(1) in scans:
+        version = found.group(1)
+    else:
+        version = max(
+            scans, key=lambda candidate: tuple(int(p) for p in candidate.split("."))
+        )
+    return scans[version].get("printed_findings_delta") or {}
+
+
 def analyser_readable() -> dict:
     """The measurement of the shape of the loops of the tree."""
     if not ANALYSER_READABLE.exists():
@@ -466,6 +489,156 @@ def measurements() -> dict[str, int]:
     measured["the entry points the audit cannot enter"] = audit["capacity"][
         "entry_points_that_trap"
     ]
+    # The numbers of the scan of the tree with the dynamic analyzer.  They are
+    # the measurement of the release of 0.0.97, made with the analyser of that
+    # day, and the documents state them; the analyser of the registry has moved
+    # on since then, so its newer numbers are not these ones.
+    measured["the files the scan of the tree reads"] = audit["level1"]["files"]
+    measured["the functions the scan holds"] = audit["level1"]["functions"]
+    measured["the statements the scan understands"] = audit["level1"][
+        "statements_understood"
+    ]
+    measured["the functions the scan enters"] = audit["level1"][
+        "functions_entered"
+    ]
+    measured["the findings of the tables of the scan"] = audit["level1"][
+        "findings_in_the_tables"
+    ]
+    measured["the findings the sidecar of the scan holds"] = audit["level1"][
+        "findings_in_the_sidecar"
+    ]
+    measured[
+        "the findings of the family TAINT-INDEX in the tables of the scan"
+    ] = audit["level1"]["by_rule_in_the_tables"].get("TAINT-INDEX", 0)
+    measured[
+        "the findings of the family BUDGET-EXCEEDED in the tables of the scan"
+    ] = audit["level1"]["by_rule_in_the_tables"].get("BUDGET-EXCEEDED", 0)
+    measured[
+        "the findings of the family TAINT-INDEX-RANGE in the tables of the scan"
+    ] = audit["level1"]["by_rule_in_the_tables"].get("TAINT-INDEX-RANGE", 0)
+    measured["the findings of the scan of the second level"] = audit["level2"][
+        "findings_in_the_sidecar"
+    ]
+    for family in (
+        "INDEX-OOB",
+        "TAINT-INDEX",
+        "UNSUPPORTED",
+        "RANGE-VIOLATION",
+        "BUDGET-EXCEEDED",
+        "INTEGER-OVERFLOW",
+        "DIVISION-BY-ZERO",
+        "INFINITE-LOOP",
+        "TAINT-INDEX-RANGE",
+        "UNREACHABLE",
+    ):
+        measured[
+            "the findings of the family %s of the scan of the second level" % family
+        ] = audit["level2"]["by_rule"].get(family, 0)
+    # The audit of the tree of the release of 0.0.98, made with the version of
+    # the analyzer that the registry serves today.  The numbers of the release
+    # of 0.0.97 are the numbers of the version of that day, and the two are
+    # kept apart: the numbers of a scan belong to the version that made it.
+    after = audit["scans"]["0.0.98"]
+    new_level1 = after["level1"]
+    new_level2 = after["level2"]
+    new_packages = after["per_package"]
+    control = after["control"]
+    # The families that can hold a defect of the port, and the families of the
+    # taint and of the budget, which are the families that the newer version of
+    # the analyzer watches more of.
+    semantic = (
+        "INDEX-OOB",
+        "UNSUPPORTED",
+        "RANGE-VIOLATION",
+        "INTEGER-OVERFLOW",
+        "DIVISION-BY-ZERO",
+        "INFINITE-LOOP",
+        "UNREACHABLE",
+    )
+    taint = ("TAINT-INDEX", "TAINT-INDEX-RANGE", "BUDGET-EXCEEDED")
+    old_rules = level2["by_rule"]
+    new_rules = new_level2["by_rule"]
+    measured[
+        "the versions of the analyzer that report the very same numbers for "
+        "the release of 0.0.97"
+    ] = len(audit["versions"])
+    measured[
+        "the files the scan of the release of 0.0.98 reads"
+    ] = new_level1["files"]
+    measured[
+        "the functions the scan of the release of 0.0.98 holds"
+    ] = new_level1["functions"]
+    measured[
+        "the statements the scan of the release of 0.0.98 understands"
+    ] = new_level1["statements_understood"]
+    measured[
+        "the functions the scan of the release of 0.0.98 enters"
+    ] = new_level1["functions_entered"]
+    measured[
+        "the functions the scan of the release of 0.0.98 leaves out"
+    ] = new_level1["functions_skipped"]
+    measured[
+        "the sinks of the taint the scan of the release of 0.0.98 watches"
+    ] = new_level1["taint_sinks"]
+    measured[
+        "the sinks of the taint the scan of the release of 0.0.97 watches"
+    ] = level1["taint_sinks"]
+    measured[
+        "the findings the sidecar of the first level of the release of 0.0.98 holds"
+    ] = new_level1["findings_in_the_sidecar"]
+    measured[
+        "the findings the tables of the first level of the release of 0.0.98 hold"
+    ] = new_level1["findings_in_the_tables"]
+    measured[
+        "the findings the sidecar of the second level of the release of 0.0.98 holds"
+    ] = new_level2["findings_in_the_sidecar"]
+    measured[
+        "the findings the tables of the second level of the release of 0.0.98 hold"
+    ] = new_level2["findings_in_the_tables"]
+    measured[
+        "the findings of the seven families that can hold a defect of the port "
+        "in the release of 0.0.98"
+    ] = sum(new_rules.get(family, 0) for family in semantic)
+    measured[
+        "the families that can hold a defect of the port whose number changed "
+        "between the two versions of the analyzer"
+    ] = sum(
+        1
+        for family in semantic
+        if new_rules.get(family, 0) != old_rules.get(family, 0)
+    )
+    measured[
+        "the findings the scan of the release of 0.0.98 holds and the scan of "
+        "the release of 0.0.97 does not, with the dynamic analyzer"
+    ] = control["level2"]["the findings that are only of the tree of 0.0.98"]
+    measured[
+        "the findings the scan of the release of 0.0.97 holds and the scan of "
+        "the release of 0.0.98 does not, with the dynamic analyzer"
+    ] = control["level2"]["the findings that are only of the tree of 0.0.97"]
+    measured[
+        "the findings the sidecar of the version 0.1.40 holds and the sidecar "
+        "of the version 0.1.32 did not"
+    ] = new_level2["findings_in_the_sidecar"] - level2["findings_in_the_sidecar"]
+    for family in taint:
+        measured[
+            "the findings the family %s of the version 0.1.40 holds and the "
+            "version 0.1.32 did not" % family
+        ] = new_rules.get(family, 0) - old_rules.get(family, 0)
+    measured[
+        "the packages the scan of the release of 0.0.98 scans one by one"
+    ] = new_packages["packages"]
+    measured[
+        "the functions the scan of the release of 0.0.98 enters when it scans "
+        "the packages one by one"
+    ] = new_packages["functions_entered"]
+    measured[
+        "the findings the tables of the scan of the packages of the release of "
+        "0.0.98 hold"
+    ] = new_packages["findings_in_the_tables"]
+    measured[
+        "the findings the sidecar of the scan of the packages of the release of "
+        "0.0.98 holds"
+    ] = new_packages["findings_in_the_sidecar"]
     analysis = static_analysis()
     scans = analysis["scans"]
     current = scans[
@@ -485,7 +658,13 @@ def measurements() -> dict[str, int]:
     measured["the files the static analyzer does not finish"] = len(
         current["files_not_finished"]
     )
-    delta = current.get("printed_findings_delta") or {}
+    # The difference that the documents state is the one of the release they
+    # speak of: the documents of a release that did not change a number keep
+    # the numbers of the release before it, and the difference they state is
+    # the one of that release against the one before it.  The difference of
+    # the latest release is measured against another release, so it is a
+    # different number.
+    delta = stated_delta(scans)
     measured[
         "the findings the scan after the change holds and the scan before does not"
     ] = delta.get("new", 0)
@@ -507,6 +686,22 @@ def measurements() -> dict[str, int]:
     measured["the printed findings of the scan after the change"] = delta.get(
         "printed_after", 0
     )
+    # The difference of the scan of the release of 0.0.98 against the scan of
+    # the release of 0.0.97: the two scans are of two trees, and the tree of
+    # the release of 0.0.98 changed the names of a few calls of the core
+    # library, so the difference is the measure of what that change did.
+    latest = scans[
+        max(scans, key=lambda version: tuple(int(p) for p in version.split(".")))
+    ]
+    latest_delta = latest.get("printed_findings_delta") or {}
+    measured[
+        "the findings the scan of the release of 0.0.98 holds and the scan of "
+        "the release of 0.0.97 does not"
+    ] = latest_delta.get("new", 0)
+    measured[
+        "the findings the scan of the release of 0.0.97 holds and the scan of "
+        "the release of 0.0.98 does not"
+    ] = latest_delta.get("gone", 0)
     readable = analyser_readable()
     measured[
         "the loops of the tree that read a tuple by its index"
@@ -880,6 +1075,108 @@ CLAIMS: list[tuple[str, str, str]] = [
     ),
     (
         "AGENTS.md",
+        "the files the scan of the tree reads",
+        r"MEASURED on the release of 0\.0\.97: the scan reads the "
+        r"\*\*(\d+)\*\* files of the tree",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan holds",
+        r"files of the tree, holds the \*\*(\d+)\*\* functions",
+    ),
+    (
+        "AGENTS.md",
+        "the statements the scan understands",
+        r"holds the \*\*\d+\*\* functions and the \*\*(\d+)\*\* statements it "
+        r"understands, enters",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan enters",
+        r"enters the \*\*(\d+)\*\* of them of the cap of its entry points",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the tables of the scan",
+        r"reports the \*\*(\d+)\*\* findings of its tables",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the sidecar of the scan holds",
+        r"[Tt]he sidecar of the findings holds \*\*(\d+)\*\* of them",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX in the tables of the scan",
+        r"of which \*\*(\d+)\*\* are of the family `TAINT-INDEX`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family BUDGET-EXCEEDED in the tables of the scan",
+        r"\*\*(\d+)\*\* are of the family `BUDGET-EXCEEDED`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX-RANGE in the tables of the scan",
+        r"\*\*(\d+)\*\* are of the family `TAINT-INDEX-RANGE`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the scan of the second level",
+        r"the run with `--level 2` holds the \*\*(\d+)\*\* findings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INDEX-OOB of the scan of the second level",
+        r"\*\*(\d+)\*\* are of the family `INDEX-OOB`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `TAINT-INDEX`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family UNSUPPORTED of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `UNSUPPORTED`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family RANGE-VIOLATION of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `RANGE-VIOLATION`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family BUDGET-EXCEEDED of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `BUDGET-EXCEEDED`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INTEGER-OVERFLOW of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `INTEGER-OVERFLOW`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `DIVISION-BY-ZERO`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `INFINITE-LOOP`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX-RANGE of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `TAINT-INDEX-RANGE`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family UNREACHABLE of the scan of the second level",
+        r"\*\*(\d+)\*\* of the family `UNREACHABLE`",
+    ),
+    (
+        "AGENTS.md",
         "the shapes the calibration of the audit reports as an error that are safe",
         r"reports an error for\s+(\w+) of the shapes that are safe code",
     ),
@@ -979,6 +1276,20 @@ CLAIMS: list[tuple[str, str, str]] = [
     ),
     (
         "AGENTS.md",
+        "the findings the scan of the release of 0.0.98 holds and the scan of "
+        "the release of 0.0.97 does not",
+        r"holds \*\*(\d+)\*\* findings that the scan of the release of "
+        r"0\.0\.97 does not hold",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the scan of the release of 0.0.97 holds and the scan of "
+        "the release of 0.0.98 does not",
+        r"\*\*(\d+)\*\* findings that the scan of the release of 0\.0\.97 holds "
+        r"and the scan of the release of 0\.0\.98 does not hold",
+    ),
+    (
+        "AGENTS.md",
         "the loops of the tree of the release of 0.0.96 whose variable is a tuple",
         r"held \*\*(\d+)\*\* loops whose\s+variable is a tuple pattern",
     ),
@@ -1032,6 +1343,175 @@ CLAIMS: list[tuple[str, str, str]] = [
         "AGENTS.md",
         "the claims the README audit checks",
         r"encodes the \*\*(\d+) claims\*\*",
+    ),
+    # The audit of the tree of the release of 0.0.98 with the version of the
+    # analyzer that the registry serves today.  The patterns name the release
+    # of 0.0.98, so that they do not read the numbers of the release of 0.0.97,
+    # which are the numbers of the version of that day.
+    (
+        "AGENTS.md",
+        "the versions of the analyzer that report the very same numbers for "
+        "the release of 0.0.97",
+        r"the \*\*(\d+)\*\* versions of the analyzer that the scan could have "
+        r"been taken with",
+    ),
+    (
+        "AGENTS.md",
+        "the files the scan of the release of 0.0.98 reads",
+        r"the scan of the release of 0\.0\.98 reads the \*\*(\d+)\*\* files of the tree",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan of the release of 0.0.98 holds",
+        r"holds the \*\*(\d+)\*\* functions of the tree and the",
+    ),
+    (
+        "AGENTS.md",
+        "the statements the scan of the release of 0.0.98 understands",
+        r"functions of the tree and the \*\*(\d+)\*\* statements it understands",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan of the release of 0.0.98 enters",
+        r"enters the \*\*(\d+)\*\* of them it can enter",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan of the release of 0.0.98 enters",
+        r"[Tt]he version \*\*0\.1\.40\*\* enters the \*\*(\d+)\*\* functions of the tree",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan enters",
+        r"the version \*\*0\.1\.32\*\* entered the \*\*(\d+)\*\* of its cap",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan of the release of 0.0.98 leaves out",
+        r"leaves the \*\*(\d+)\*\* functions of the package `gcm` out",
+    ),
+    (
+        "AGENTS.md",
+        "the sinks of the taint the scan of the release of 0.0.98 watches",
+        r"watches the \*\*(\d+)\*\* sinks of the taint",
+    ),
+    (
+        "AGENTS.md",
+        "the sinks of the taint the scan of the release of 0.0.97 watches",
+        r"the version \*\*0\.1\.32\*\* watched \*\*(\d+)\*\*",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the sidecar of the first level of the release of 0.0.98 holds",
+        r"The first level of the release of 0\.0\.98 holds the \*\*(\d+)\*\* findings "
+        r"of its sidecar",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the tables of the first level of the release of 0.0.98 hold",
+        r"The first level of the release of 0\.0\.98 holds the \*\*\d+\*\* findings "
+        r"of its sidecar, and its tables hold the \*\*(\d+)\*\* of them",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the sidecar of the second level of the release of 0.0.98 holds",
+        r"The second level of the release of 0\.0\.98 holds the \*\*(\d+)\*\* findings "
+        r"of its sidecar",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the tables of the second level of the release of 0.0.98 hold",
+        r"The second level of the release of 0\.0\.98 holds the \*\*\d+\*\* findings "
+        r"of its sidecar, and its tables hold the \*\*(\d+)\*\* of them",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the sidecar of the second level of the release of 0.0.98 holds",
+        r"[Tt]he sidecar of the version \*\*0\.1\.40\*\* holds the \*\*(\d+)\*\* findings "
+        r"of the second level",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the scan of the second level",
+        r"the sidecar of the version \*\*0\.1\.32\*\* held the \*\*(\d+)\*\* of them "
+        r"for the release of 0\.0\.97",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the seven families that can hold a defect of the port "
+        "in the release of 0.0.98",
+        r"[Tt]he seven families that can hold a defect of the port hold the "
+        r"\*\*(\d+)\*\* findings of the second level of the release of 0\.0\.98",
+    ),
+    (
+        "AGENTS.md",
+        "the families that can hold a defect of the port whose number changed "
+        "between the two versions of the analyzer",
+        r"and \*\*(\d+)\*\* of them changed their number between the two "
+        r"versions of the analyzer",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the scan of the release of 0.0.98 holds and the scan of "
+        "the release of 0.0.97 does not, with the dynamic analyzer",
+        r"[Tt]he findings that the scan of the release of 0\.0\.98 holds and the "
+        r"scan of the release of 0\.0\.97 does not hold are \*\*(\d+)\*\*",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the scan of the release of 0.0.97 holds and the scan of "
+        "the release of 0.0.98 does not, with the dynamic analyzer",
+        r"the findings that the scan of the release of 0\.0\.97 holds and the "
+        r"scan of the release of 0\.0\.98 does not hold are \*\*(\d+)\*\*",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the sidecar of the version 0.1.40 holds and the sidecar "
+        "of the version 0.1.32 did not",
+        r"the \*\*(\d+)\*\* findings that the sidecar of the version 0\.1\.40 holds "
+        r"and the sidecar of the version 0\.1\.32 did not",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the family TAINT-INDEX of the version 0.1.40 holds and the "
+        "version 0.1.32 did not",
+        r"the family `TAINT-INDEX` holds \*\*(\d+)\*\* findings more",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the family TAINT-INDEX-RANGE of the version 0.1.40 holds "
+        "and the version 0.1.32 did not",
+        r"the family `TAINT-INDEX-RANGE` holds \*\*(\d+)\*\* findings more",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the family BUDGET-EXCEEDED of the version 0.1.40 holds "
+        "and the version 0.1.32 did not",
+        r"the family `BUDGET-EXCEEDED` holds \*\*(\d+)\*\* findings more",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the scan of the release of 0.0.98 enters when it scans "
+        "the packages one by one",
+        r"one by one enters the \*\*(\d+)\*\* functions of the",
+    ),
+    (
+        "AGENTS.md",
+        "the packages the scan of the release of 0.0.98 scans one by one",
+        r"functions of the \*\*(\d+)\*\* packages below the root",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the tables of the scan of the packages of the release of "
+        "0.0.98 hold",
+        r"The tables of the scan of the packages of the release of 0\.0\.98 hold "
+        r"the \*\*(\d+)\*\* findings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the sidecar of the scan of the packages of the release of "
+        "0.0.98 holds",
+        r"the sidecar of that scan holds the \*\*(\d+)\*\* of them",
     ),
 ]
 
