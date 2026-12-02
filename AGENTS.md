@@ -753,7 +753,8 @@ statsmodels / scikit-learn conventions are deliberate:
   the replication are the same numbers, but their **sums** are not: the native
   backend of the toolchain reassociates the reduction of a loop, so a sum of
   the port and the sum of the replication differ in the last bits. The
-  estimate of the two stage regression is the same number in both, to `1e-13`.
+  estimate of the two stage regression is the same number in both, inside the
+  tolerance of `1e-12` that the test of the two stage estimator asserts.
 - The default adjustment set of the backdoor search of the `identifiers`
   package is the set with the fewest instruments, and the set with the fewest
   variables among those, the way `get_default_adjustment_set_id` of the upstream
@@ -1087,17 +1088,17 @@ statsmodels / scikit-learn conventions are deliberate:
   matrix of its test on its own: the categories of a column are in
   lexicographic order and every category becomes a column of its own. The
   matrices of the port hold numbers only, so the encoding happens at the call
-  site of the test. The p-values of the port and of the upstream differ by less than
-  `5e-12` on the categorical fixture of the test.
+  site of the test. The p-values of the port and of the upstream agree inside the
+  tolerance of `1e-10` that the kernel test of the package asserts on the
+  categorical fixture of the test.
 - The falsification layer of the `gcm` package encodes the columns that hold
   categories with the one-hot encoder before it builds the design matrix of a
   test, the way the upstream encodes every matrix of its independence test on
-  its own. The p-values of the port and of the upstream agree to `2e-12` on the
-  categorical fixture of the upstream test of the layer. The assertions of that
-  case use the tolerance of the kernel test of the package, which is `1e-10`
-  relative, and not the tolerance of the other tests of the layer, which is
-  `1e-12`: the upstream draws a random permutation of the rows and the port
-  draws them in the order of their indices.
+  its own. The p-values of the port and of the upstream agree inside the
+  tolerance of `1e-10` that the assertions of that case use on the categorical
+  fixture of the upstream test of the layer, and not the tolerance of `1e-12`
+  that the other tests of the layer use: the upstream draws a random permutation
+  of the rows and the port draws them in the order of their indices.
 - The attribution of the anomalies without a causal model of the `gcm` package
   is the port of `dowhy.gcm.anomaly.attribute_anomaly_scores`. The set function
   of the score permutes the rows of the columns that are not in the subset, so
@@ -2370,6 +2371,19 @@ README makes, so they are tracked in the repository:
   argument `--falsify` of the check requires the documents to state a wrong
   number, so that a run of it proves that the check fails when the documents
   drift.
+- **The digits of an agreement between the port and the upstream are a
+  measurement of the arithmetic of the port, and a measurement that no script
+  of the repository produces goes stale without a warning.** The release of
+  0.0.100 found four of them in the documents -- the agreement on the rows of
+  the upstream test of the frontdoor estimator, the agreement of the two
+  implementations of the two stage regression, and the two agreements of the
+  p-values on the categorical fixtures -- and replaced them with the tolerances
+  that the tests of the port assert. The numbers that the tree of the port
+  holds are read by `_verify/check_published_counts.py` out of that tree, the
+  way it already read the tolerances of the test files of the upstream, and the
+  numbers that are the output of a reference script are tied to that script by
+  the audit of the README. A number that is neither is a number of the
+  document, and a number of a document is a number that drifts.
 - `permute` of the upstream refuter writes into the array it is given, so a case
   that permutes a read-only array raises `ValueError: output array is read-only`
   on numpy 2.x, and the case of the permuted custom model raises `ValueError:

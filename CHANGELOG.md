@@ -5,6 +5,45 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.100] - 2026-12-03
+
+### Fixed
+
+- **Four numbers of the documents had no script behind them.** The agreement of
+  the estimate of the port and the estimate of the upstream on the rows of the
+  upstream test `test_frontdoor_estimator` was published as `8e-14`, the
+  agreement of the two implementations of the two stage regression on the rows
+  of the port as `1e-13`, the agreement of the p-values on the categorical
+  fixture of the falsification layer as `2e-12` and the agreement on the
+  categorical fixture of the kernel test as `5e-12`. No script of the
+  repository produces any of them, and the tests of the port assert those
+  agreements with the tolerance of `1e-12` of the integration tests and with
+  the tolerance of `1e-10` of the kernel test. The README and the working
+  agreements publish the tolerances the tests assert now.
+
+### Changed
+
+- **Fourteen of the numbers the README publishes are measured and asserted
+  now.** The checker of the published counts reads them out of the tree of the
+  port, the way it already read the tolerances of the test files of the
+  upstream: the criterion of the eigen decomposition (`3e-8`), the accuracy of
+  the eigenvalues of a nearly degenerate matrix (`1e-9`), the difference the
+  tolerance of the kernel test has to catch (`1.6e-09`), the agreement of the
+  kernel test with the upstream (`8e-12`), the agreement of the two stage
+  estimator with the upstream (`5e-14`), the tolerance of the two stage
+  integration test (`1e-12`), the tolerance of the falsification layer
+  (`1e-12`), the agreement of the digamma of the port with the upstream
+  (`2e-15`), the number of the rows of the categorical fixture (`5000`), the
+  tolerance of the attribution of the anomalies (`0.6`), the relative tolerance
+  of the kernel test (`1e-10`), the cutoff of the partial correlation (`1e-15`),
+  the argument of the digamma (`10000`) and the agreement of the two encodings
+  of the generalised covariance measure (`1e-3`).
+- The audit of the README ties the paragraphs that hold those numbers to the
+  files of the port that hold them, and to the reference scripts that produce
+  the numbers that are the output of a script: the feature relevance, the
+  divergence, the distribution change, the attribution of the anomalies and the
+  fit on the matrices of the upstream.
+
 ## [0.0.99] - 2026-12-02
 
 ### Changed

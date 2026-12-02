@@ -819,6 +819,78 @@ def measurements() -> dict[str, int]:
         HERE / "collect_port_measurements.py",
         r"RELATIVE_TOLERANCE = ([0-9.eE+-]+)",
     )
+    # The agreements of the port with the upstream and the tolerances the
+    # tests of the port assert them with.  Every one of them is a number the
+    # tree of the port holds, so the documents have to state the number of the
+    # tree and not a number of their own.
+    measured["the criterion of the eigen decomposition"] = a_number_of_a_file(
+        PORT / "utils" / "linalg.mbt",
+        r"matrix at a size of about `([0-9.eE+-]+)`",
+    )
+    measured["the accuracy of the eigenvalues of a degenerate matrix"] = a_number_of_a_file(
+        PORT / "utils" / "linalg.mbt",
+        r"only accurate to about `([0-9.eE+-]+)`",
+    )
+    measured["the difference the tolerance of the kernel test has to catch"] = (
+        a_number_of_a_file(
+            PORT / "gcm" / "kernel_test.mbt",
+            r"caught a difference of `([0-9.eE+-]+)`",
+        )
+    )
+    measured["the agreement of the kernel test with the upstream"] = a_number_of_a_file(
+        PORT / "gcm" / "kernel_test.mbt",
+        r"differ by about `([0-9.eE+-]+)`",
+    )
+    measured["the agreement of the two stage estimator with the upstream"] = (
+        a_number_of_a_file(
+            PORT / "tests" / "book_test.mbt",
+            r"two stage regression\s+/// to about `([0-9.eE+-]+)`",
+        )
+    )
+    measured["the tolerance of the two stage integration test"] = a_number_of_a_file(
+        PORT / "tests" / "two_stage_estimator.mbt",
+        r"const TWO_STAGE_TOLERANCE : Double = ([0-9.eE+-]+)",
+    )
+    measured["the tolerance of the falsification layer"] = a_number_of_a_file(
+        PORT / "gcm" / "falsify_test.mbt",
+        r"The tolerance of `([0-9.eE+-]+)` is the noise floor",
+    )
+    measured["the agreement of the digamma of the port with the upstream"] = (
+        a_number_of_a_file(
+            PORT / "utils" / "stats.mbt",
+            r"agree to about `([0-9.eE+-]+)` at",
+        )
+    )
+    measured["the rows of the categorical fixture"] = int(
+        a_number_of_a_file(
+            PORT / "gcm" / "independence_categorical_test.mbt",
+            r"const CATEGORICAL_INDEPENDENCE_NUM_SAMPLES : Int32 = ([0-9]+)",
+        )
+    )
+    measured["the tolerance of the attribution of the anomalies"] = a_number_of_a_file(
+        PORT / "gcm" / "anomaly_attribution_test.mbt",
+        r", 9\.628884479119142, ([0-9.]+),",
+    )
+    measured["the relative tolerance of the kernel test"] = a_number_of_a_file(
+        PORT / "gcm" / "kernel_test.mbt",
+        r"const KERNEL_TOLERANCE : Double = ([0-9.eE+-]+)",
+    )
+    measured["the cutoff of the partial correlation"] = a_number_of_a_file(
+        PORT / "utils" / "cit.mbt",
+        r"let tolerance = ([0-9.eE+-]+) \* largest",
+    )
+    measured["the argument of the digamma of the upstream"] = int(
+        a_number_of_a_file(
+            PORT / "utils" / "stats.mbt",
+            r"at `n = ([0-9]+)`",
+        )
+    )
+    measured[
+        "the agreement of the two encodings of the generalised covariance measure"
+    ] = a_number_of_a_file(
+        PORT / "gcm" / "independence.mbt",
+        r"agree to about `([0-9.eE+-]+)`",
+    )
     # The numbers of the upstream that the tests of the port hold as the
     # constants of their assertions.
     measured[
@@ -1688,6 +1760,105 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the tolerance of the numbers of the example",
         r"a relative tolerance of `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the criterion of the eigen decomposition",
+        r"size of about `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the accuracy of the eigenvalues of a degenerate matrix",
+        r"only accurate to about `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the difference the tolerance of the kernel test has to catch",
+        r"off by `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the kernel test with the upstream",
+        r"agrees with the upstream to `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the two stage estimator with the upstream",
+        r"the estimate of the port and the estimate of the upstream agree to "
+        r"`([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the two stage integration test",
+        r"inside the tolerance of `([0-9.eE+-]+)` that the integration tests of "
+        r"the port assert",
+    ),
+    (
+        "AGENTS.md",
+        "the tolerance of the two stage integration test",
+        r"inside the tolerance of `([0-9.eE+-]+)` that the test of the two stage "
+        r"estimator asserts",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the falsification layer",
+        r"the upstream test of the falsification layer fits a linear regressor, "
+        r"and the p-values of the port and of the upstream agree to "
+        r"`([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the digamma of the port with the upstream",
+        r"the two agree to about `([0-9.eE+-]+)` at",
+    ),
+    (
+        "README.mbt.md",
+        "the rows of the categorical fixture",
+        r"the (\d+) samples of the fixture of the upstream",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the attribution of the anomalies",
+        r"the tolerance of `([0-9.eE+-]+)` that the upstream allows",
+    ),
+    (
+        "README.mbt.md",
+        "the relative tolerance of the kernel test",
+        r"inside the tolerance of `([0-9.eE+-]+)` that the assertions of that case "
+        r"use",
+    ),
+    (
+        "AGENTS.md",
+        "the relative tolerance of the kernel test",
+        r"inside the tolerance of `([0-9.eE+-]+)` that the assertions of that case "
+        r"use",
+    ),
+    (
+        "AGENTS.md",
+        "the relative tolerance of the kernel test",
+        r"inside the tolerance of `([0-9.eE+-]+)` that the kernel test of the "
+        r"package asserts",
+    ),
+    (
+        "README.mbt.md",
+        "the relative tolerance of the kernel test",
+        r"inside the tolerance of `([0-9.eE+-]+)` that the kernel test of the "
+        r"package asserts",
+    ),
+    (
+        "README.mbt.md",
+        "the cutoff of the partial correlation",
+        r"cuts its eigenvalues off at `([0-9.eE+-]+)` of the largest",
+    ),
+    (
+        "README.mbt.md",
+        "the argument of the digamma of the upstream",
+        r"the two agree to about `[0-9.eE+-]+` at `n = ([0-9]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the two encodings of the generalised covariance measure",
+        r"agree to about `([0-9.eE+-]+)` on the fixture of the upstream test file",
     ),
     (
         "AGENTS.md",

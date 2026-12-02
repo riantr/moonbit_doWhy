@@ -286,7 +286,11 @@ claim("Numerical conventions", "L302-311", "the one-hot order and the centred fi
       ("port", r"one_hot_encode_frame"),
       ("port", r"centr"))
 claim("Numerical conventions", "L312-319", "the eigen decomposition stops relative to the matrix",
-      ("port", r"jacobi_eigen"))
+      ("port", r"jacobi_eigen"),
+      ("port_file", "src/utils/linalg.mbt", "3e-8"),
+      ("port_file", "src/utils/linalg.mbt", "1e-9"),
+      ("port_file", "src/gcm/kernel_test.mbt", "8e-12"),
+      ("port_file", "src/gcm/kernel_test.mbt", "1.6e-09"))
 claim("Numerical conventions", "L320-324", "the parents are taken in the sorted order",
       ("up", "graph.py", "def get_ordered_predecessors"),
       ("port", r"get_ordered_predecessors"))
@@ -294,6 +298,8 @@ claim("Numerical conventions", "L325-340", "the two stage estimator and the rows
       ("up", "causal_estimators\\two_stage_regression_estimator.py", "first_stage_model"),
       ("up", "causal_estimators\\two_stage_regression_estimator.py", "second_stage_model"),
       ("port", r"xorshift"),
+      ("port_file", "src/tests/book_test.mbt", "5e-14"),
+      ("port_file", "src/tests/two_stage_estimator.mbt", "TWO_STAGE_TOLERANCE"),
       ("note", "_verify/port_linear_dataset.py"))
 claim("Numerical conventions", "L341-344", "the default adjustment set holds the fewest instruments",
       ("up", "causal_identifier\\auto_identifier.py", "minimum possible number of instrumental variables"),
@@ -302,7 +308,9 @@ claim("Numerical conventions", "L345-364", "the generalised covariance measure a
       ("up_re", "gcm\\independence_test\\generalised_cov_measure.py", r"select_model|PredictionModel"),
       ("port", r"generalised_cov"),
       ("up", "gcm\\model_evaluation.py", "f1_score"),
-      ("port", r"crps|continuous ranked probability"))
+      ("port", r"crps|continuous ranked probability"),
+      ("port_file", "src/gcm/falsify_test.mbt", "1e-12"),
+      ("port_file", "src/gcm/kernel_test.mbt", "KERNEL_TOLERANCE"))
 claim("Numerical conventions", "L365-380", "the median absolute deviation, the bandwidth and the uniform",
       ("port", r"0\.6744897501960817"),
       ("port", r"silverman|1\.0 / 5\.0|0\.2"),
@@ -312,7 +320,10 @@ claim("Numerical conventions", "L381-402", "the anomaly scorers, the attribution
       ("up", "gcm\\anomaly.py", "attribute_anomaly_scores"),
       ("up", "gcm\\uncertainty.py", "digamma"),
       ("port", r"intercept"),
-      ("port", r"digamma"))
+      ("port", r"digamma"),
+      ("port_file", "src/utils/stats.mbt", "2e-15"),
+      ("note", "_verify/gcm_anomaly_attribution_reference.py"),
+      ("port_file", "src/gcm/anomaly_attribution_test.mbt", "9.628884479119142"))
 claim("Numerical conventions", "L410-417", "the Kozachenko-Leonenko estimator",
       ("up_tree", "gcm", "NearestNeighbors"),
       ("port", r"kozachenko|Kozachenko"))
@@ -425,7 +436,9 @@ claim("Differences", "L950-1016", "the folds of the tests, the influence and its
       ("up", "gcm\\independence_test\\kernel.py", "evaluate_kernel_test_on_samples"),
       ("port", r"fold"),
       ("up", "gcm\\influence.py", "np.random"),
-      ("port", r"intrinsic"))
+      ("port", r"intrinsic"),
+      ("port_file", "src/gcm/independence_categorical_test.mbt",
+       "CATEGORICAL_INDEPENDENCE_NUM_SAMPLES"))
 claim("Differences", "L1017-1101", "the equation parser, the false discovery rate and the zoo of models",
       ("port", r"equation"),
       ("up", "gcm\\equation_parser.py", "literal_eval"),
@@ -440,16 +453,19 @@ claim("Differences", "L1102-1176", "the single valued intervention, the falsific
       ("up", "gcm\\falsify.py", "FalsifyConst"),
       ("up", "gcm\\falsify.py", "allow_data_subset"),
       ("port", r"data_covers_graph"),
+      ("note", "_verify/compare_fit_on_upstream_matrices.py"),
       ("port_file", "src/gcm/encoding.mbt", "one_hot_encode"))
 claim("Differences", "L1177-1248", "the report decimals, the scorers and the Shapley values",
       ("up_re", "gcm\\falsify.py", r"\.2f"),
       ("port", r"binary search|bisect"),
       ("port", r"shapley"),
+      ("note", "_verify/gcm_feature_relevance_reference.py"),
       ("up", "gcm\\shapley.py", "def "))
 claim("Differences", "L1249-1310", "the matrices, the neighbours, the divergences and the model surface",
       ("port", r"Matrix"),
       ("up_tree", "gcm", "joblib"),
       ("up_tree", "gcm", "CalibratedClassifierCV"),
+      ("note", "_verify/gcm_divergence_reference.py"),
       ("port", r"calibrat"))
 claim("Differences", "L1303-1432", "the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment",
       ("up", "datasets.py", "np.vectorize(convert_to_binary)"),
@@ -464,6 +480,7 @@ claim("Differences", "L1303-1432", "the binary data set of the upstream, the E-v
 claim("Differences", "L1433-1493", "the plotting draws nothing and the interpreters return numbers",
       ("port", r"to_dot"),
       ("port", r"supports_do_operator"),
+      ("note", "_verify/gcm_distribution_change_reference.py"),
       ("up", "interpreters\\textual_effect_interpreter.py", "Increasing the treatment variable"))
 claim("Differences", "L1494-1580", "the generator of numpy, the interpreters and the conventions of the processes",
       ("port_file", "src/utils/numpy_random.mbt", "mt19937|Mersenne"),

@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.99.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.100.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -403,14 +403,16 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   no bootstrap for this estimator. On the data set of the upstream test
   `test_dowhy_chapter_7` the estimate of the port and the estimate of the
   upstream agree to `5e-14`, and on the rows of the upstream test
-  `test_frontdoor_estimator` they agree to `8e-14`.
+  `test_frontdoor_estimator` they agree inside the tolerance of `1e-12` that the
+  integration tests of the port assert.
 - The synthetic data of the port is drawn with a hand written xorshift64
   generator, so that the rows do not depend on the random number implementation
   of the toolchain. The rows are therefore not the rows of the upstream, which
   draws them with the generator of numpy. The tests that compare the two
   implementations run the upstream on the rows of the port: the rows are
   replicated in Python by `_verify/port_linear_dataset.py`, and the two
-  implementations agree on the estimate of the two stage regression to `1e-13`.
+  implementations agree on the estimate of the two stage regression inside the
+  tolerance of `1e-12` that the integration tests of the port assert.
 - The default adjustment set of the backdoor search is the set with the fewest
   instruments, and the set with the fewest variables among those. An instrument
   of the adjustment set lowers the variance of the treatment variable, which is
@@ -656,8 +658,9 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   `sklearn.preprocessing.OneHotEncoder`, the way the upstream encodes every
   matrix of its test on its own: the categories of a column are in
   lexicographic order and every category becomes a column of its own. The
-  p-values of the port and of the upstream differ by less than `5e-12` on the categorical
-  fixture of the test.
+  p-values of the port and of the upstream agree inside the tolerance of `1e-10`
+  that the kernel test of the package asserts on the categorical fixture of the
+  test.
 - The data generating processes of the `datasets` package are the port of
   `dowhy.utils.dgp` and of the three processes of `dowhy.utils.dgps`. The
   **order of the draws** of the upstream is a part of its numbers, and the port
@@ -1055,8 +1058,9 @@ following ways:
 - `gcm` encodes the categorical data of the kernel based independence test at
   the call site, because the matrices of the port hold numbers only. Upstream
   one-hot encodes every matrix of its test on its own, with the same encoder,
-  and the p-values of the port and of the upstream differ by less than `5e-12` on the
-  categorical fixture of the test.
+  and the p-values of the port and of the upstream agree inside the tolerance of
+  `1e-10` that the kernel test of the package asserts on the categorical fixture
+  of the test.
 - `gcm` estimates the Shapley values of the feature relevance of every sample of
   the baseline on its own, and it compares the predictions of a randomized
   subset with the predictions of the baseline repeated for every sample of the
@@ -1258,9 +1262,9 @@ following ways:
 - `gcm` falsifies the graph of a model whose data holds a categorical column:
   the falsification layer encodes the categorical columns before it builds the
   design matrix of a test. The p-values of the port and of the upstream agree
-  to `2e-12` on the categorical fixture of the upstream test of the layer, and
-  the tolerance of the assertions of that case is the tolerance of the kernel
-  test of the package, which is `1e-10` relative.
+  inside the tolerance of `1e-10` that the assertions of that case use on the
+  categorical fixture of the upstream test of the layer, which is the tolerance
+  of the kernel test of the package.
 - `gcm` writes the numbers of the report of the falsification with the text of
   the number, which is the shortest text that reads the number back. Upstream
   writes them with two decimals and with one decimal.
