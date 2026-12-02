@@ -2006,7 +2006,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **82 claims** of the README
+  `_verify/audit_readme.py` encodes the **83 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2461,8 +2461,8 @@ README makes, so they are tracked in the repository:
   has to mirror. The file of the collected cases holds the 15 deselected
   cases as well.
 - **The notebooks of the upstream do not run in this environment as they are.**
-  The upstream is 0.14 and this machine has numpy 2.5 and pandas 3, and four
-  places of the upstream are broken by them:
+  The upstream is 0.14 and it predates numpy 2 and pandas 3, and three places
+  of the upstream are broken by them:
   - `dowhy.datasets.convert_to_binary` and
     `dowhy.datasets.stochastically_convert_to_three_level_categorical` return
     the one element array of `numpy.random.choice`, and `numpy.vectorize`
@@ -2474,17 +2474,17 @@ README makes, so they are tracked in the repository:
     `IndexError: invalid index to scalar variable`.
   - The same module puts `1 - treatment` into the column of the treatment, and
     pandas 3 refuses the zeroes and the ones in a boolean column:
-    `TypeError: Invalid value '...' for dtype 'bool'`.
-  - The `astype` of pandas 3 refuses to cast an object column of zeroes and
-    ones to `bool`, which the same module needs for the column of the
-    treatment.
+    `TypeError: Invalid value '...' for dtype 'bool'`. The same module needs
+    the `astype` of pandas 3 to cast an object column of zeroes and ones to
+    `bool` for the column of the treatment, and pandas 3 refuses that too.
 - The script `_verify/upstream_notebook_verdicts.py` runs the notebooks with
   the runner of the upstream -- `nbclient.NotebookClient`, the engine of
   `jupyter nbconvert --execute` -- twice: once as they are, and once with the
-  repairs that the list above names. The file
-  `_verify/upstream_notebook_verdicts.json` holds the verdict of every one of
-  the 45 notebooks, so that the claims of the port about the notebooks are
-  checked against a run of the upstream and not against a reading of them.
+  five repairs that the list above and the isolated mode of this machine name.
+  The file `_verify/upstream_notebook_verdicts.json` holds the verdict of
+  every one of the 45 notebooks, so that the claims of the port about the
+  notebooks are checked against a run of the upstream and not against a
+  reading of them.
 - The interpreter of this machine runs in the **isolated mode** of the file
   `python313._pth`, which ignores `PYTHONPATH` and holds neither the working
   directory nor the `PYTHONPATH` on the path of a process. The upstream puts

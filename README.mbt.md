@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.100.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.101.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -148,14 +148,14 @@ causal graph with the algorithms of `causal-learn`.
 The upstream does not run its notebooks in this environment as they are: the
 upstream is 0.14 and it predates numpy 2 and pandas 3, and three places of the
 upstream are broken by them -- the two functions of `dowhy.datasets`
-of the upstream are broken by them -- the two functions of `dowhy.datasets`
 that return the one element array of `numpy.random.choice`, the `numpy.std` of
 `dowhy.causal_refuters.add_unobserved_common_cause` and the boolean columns
 of the same refuter -- and the interpreter of this machine runs in the
 isolated mode, which ignores `PYTHONPATH`. The script
 `_verify/upstream_notebook_verdicts.py` runs the 45 notebooks with the runner
 of the upstream -- `jupyter nbconvert --execute` -- twice, once as they are
-and once with the five repairs those four things need, and the file
+and once with the **five repairs** those four things need -- the boolean
+columns of the refuter need two of them --, and the file
 `_verify/upstream_notebook_verdicts.json` holds the verdict of every one of
 them. The verdicts of the 45 notebooks are: **23** of them run as they are,
 **10** run once the repairs are applied, and **12** fail for a reason of the
@@ -1017,11 +1017,11 @@ following ways:
   divergence, and `auto_estimate_kl_divergence` dispatches to it when the
   caller sets its flag `categorical`. The flag carries the information the
   dtype of the upstream would carry.
-  The `GaussianMixtureDensityEstimator` of the `gcm` package is the port of the
-  estimator of the upstream, which fits a variational Bayesian mixture; the
-  port fits the same model with the mean field variational update and draws
-  the centres of the components from the data, where the upstream draws them
-  at random. The kernel density estimator is ported exactly.
+- `gcm` fits the `GaussianMixtureDensityEstimator` with the model of the
+  upstream, which is a variational Bayesian mixture; the port fits the same
+  model with the mean field variational update and draws the centres of the
+  components from the data, where the upstream draws them at random. The
+  kernel density estimator is ported exactly.
 - `gcm` draws the folds of the regression based independence test with its
   own generator instead of numpy's shuffled `KFold`, so its p-value differs
   from the upstream's on the same rows, and it regresses on the conditioning

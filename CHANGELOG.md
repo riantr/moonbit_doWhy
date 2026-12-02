@@ -5,6 +5,48 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.101] - 2026-12-03
+
+### Fixed
+
+- **A sentence of the README repeated itself.** The paragraph that names the
+  reasons the notebooks of the upstream do not run in this environment said
+  "the two functions of `dowhy.datasets` of the upstream are broken by them --
+  the two functions of `dowhy.datasets`", and it said it twice. The
+  duplication came in with 0.0.99, which rewrote the sentence and left the old
+  clause behind. The paragraph names the three places of the upstream that
+  numpy 2 and pandas 3 break and the isolated interpreter of this machine
+  once each now.
+- **The paragraph of the repairs counted them like a contradiction.** It said
+  "the five repairs those four things need", and a reader counts five and four
+  in the same sentence. The script applies five repairs to the four causes,
+  because the boolean columns of the refuter of the unobserved common cause
+  need two of them. The paragraph says so now.
+- **A paragraph of the differences hung on the wrong bullet.** The paragraph
+  of the `GaussianMixtureDensityEstimator` was a second paragraph of the bullet
+  that names the detection of a categorical input, and the two say nothing of
+  each other. The mixture is a bullet of its own now.
+- **The two documents counted the broken places of the upstream differently.**
+  The README named three places and the working agreements named four, because
+  the working agreements count the two failures of the boolean columns of the
+  refuter as two places and the README counts them as one. Both documents
+  count three places now, and the working agreements say the same thing about
+  the versions of the libraries: the upstream predates numpy 2 and pandas 3,
+  which is a fact about the upstream, and not the version of the machine that
+  reads it, which changes with every release of the libraries.
+- **The date of the release 0.0.99 was the day before its release.** Every
+  other entry of this file carries the day of the commit of the release, and
+  the commit of 0.0.99 was made on the third of December. The entry of 0.0.99
+  said the second.
+
+### Changed
+
+- The number of the repairs of the upstream is measured now. The checker of
+  the published counts reads the list of the repairs out of
+  `_verify/upstream_notebook_verdicts.json` and requires the README to state
+  its length, and the audit of the README ties the paragraph that names them
+  to the files of the upstream that the repairs touch.
+
 ## [0.0.100] - 2026-12-03
 
 ### Fixed
@@ -44,7 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   divergence, the distribution change, the attribution of the anomalies and the
   fit on the matrices of the upstream.
 
-## [0.0.99] - 2026-12-02
+## [0.0.99] - 2026-12-03
 
 ### Changed
 

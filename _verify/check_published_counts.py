@@ -145,6 +145,17 @@ def verdicts() -> dict[str, str]:
     }
 
 
+def repairs_of_the_upstream() -> list[str]:
+    """The repairs the script of the notebooks applies to the upstream."""
+    if not VERDICTS.exists():
+        raise SystemExit(
+            f"the file {VERDICTS} is missing: run "
+            "`python _verify/upstream_notebook_verdicts.py`"
+        )
+    data = json.loads(VERDICTS.read_text(encoding="utf-8"))
+    return list(data.get("repairs_of_the_upstream", []))
+
+
 def notebooks_of_the_upstream() -> list[str]:
     """The notebooks the file of the notebooks of the upstream collects."""
     data = collected()
@@ -412,6 +423,7 @@ def measurements() -> dict[str, int]:
         "the notebooks that fail": sum(
             1 for value in verdict_of.values() if value == "failed"
         ),
+        "the repairs of the upstream": len(repairs_of_the_upstream()),
         "the graphs of the table of the backdoor identifier": rows_of_the_table_of_the_graphs(),
         "the files of the upstream that fail with the numpy-2 error": entries_of_a_table_of_the_script(
             "upstream_verdicts.py", "BINARY_TREATMENT_FILES"
@@ -1007,6 +1019,16 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the notebooks that fail",
         r"\*\*(\d+)\*\* fail for a reason of the",
+    ),
+    (
+        "README.mbt.md",
+        "the repairs of the upstream",
+        r"the \*\*(" + NUMBER + r") repairs\*\*",
+    ),
+    (
+        "AGENTS.md",
+        "the repairs of the upstream",
+        r"the (" + NUMBER + r") repairs that the list above",
     ),
     (
         "README.mbt.md",

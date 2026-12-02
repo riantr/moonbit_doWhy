@@ -237,6 +237,12 @@ claim("Status", "@| Causal prediction | `dowhy.causal_prediction` |", "the causa
       ("up_tree", "causal_prediction", "torch"))
 claim("Status", "@| Notebooks | `docs/source/example_notebooks` |", "the notebook verdicts are committed",
       ("note", "_verify/upstream_notebook_verdicts.json"))
+claim("Status", "", "the paragraph of the notebooks names the places the upstream breaks and the script that repairs them",
+      ("note", "_verify/upstream_notebook_verdicts.py"),
+      ("up", "datasets.py", "def convert_to_binary"),
+      ("up", "datasets.py", "def stochastically_convert_to_three_level_categorical"),
+      ("up", "causal_refuters\\add_unobserved_common_cause.py", "np.std(t)[0]"),
+      ("up", "causal_refuters\\add_unobserved_common_cause.py", "def _include_confounders_effect"))
 
 # ------------------------------------------------------------ snippets -------
 claim("Install", "L134-146", "the manifest snippet of the README compiles",
