@@ -188,6 +188,26 @@ and costly to debug.
   which the wasm runtime reports with the frames of the access. A native
   crash is therefore a *symptom*, and the wasm run of the same test is the
   diagnosis.
+- **A run of the suite that ends with no output at all is a condition of the
+  machine, not a defect of the tree.** Every run of `moon test` leaves one
+  test process behind: the process has exited, but its entry stays in the
+  table of the processes of the machine, its image is deleted by the next
+  `moon clean`, and it cannot be stopped afterwards -- the stop fails with
+  "Access is denied", because a process that has already exited cannot be
+  killed. MEASURED on the third of December 2026: the machine of the
+  repository carried **69** of them at that moment, one for every run of the
+  suite since the twenty seventh of November, and most of them belonged to the
+  sibling projects of the machine. A run that meets one of them can end with
+  no output at all and with a failure that says nothing: the gate of the
+  release 0.0.102 lost the native backend that way and the wasm backend
+  right after it, and the gate of the release 0.0.99 lost the wasm and the
+  wasm-gc backends the same way. The diagnosis is the run of the target on
+  its own, because the tree does not change between the two runs: the
+  native and the wasm backends of the tree of 0.0.102 pass the **889** cases
+  of the port when they are run alone -- the native backend three times and
+  the wasm backend four times --, so a gate that loses a backend with no
+  output at all has to run that backend again before it calls the tree
+  defective, and it has to count the leftovers before it starts.
 - **The gate builds the release of the four targets as well.** `moon check` and
   `moon test` build the debug profile, and the optimiser is a different
   compiler pass, so `moon build --target all --release` is a step of its own.
@@ -2006,7 +2026,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **83 claims** of the README
+  `_verify/audit_readme.py` encodes the **84 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running

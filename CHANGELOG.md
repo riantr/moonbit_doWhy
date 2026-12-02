@@ -5,6 +5,45 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.102] - 2026-12-03
+
+### Changed
+
+- **The description of the package is a summary again.** The description of
+  `moon.mod` held a list of every feature of the port, which is the list of
+  the section Status of the README: the same list in a second place, and a
+  second copy is a thing that drifts, because the table is audited and the
+  description was not. The description names the areas of the package now, the
+  way the pages of the registry of the other packages do.
+- **The description is checked against the README.** The script
+  `.github/scripts/check_readme_sync.py` requires the badge of the registry to
+  name the version of the manifest -- it did that already -- and it requires
+  now that the description names the same version of the upstream as the
+  README, that both of them make the same claim about the runtime dependency of
+  the package, and that the description stays a summary. The argument
+  `--falsify` of the script proves that every one of its seven checks is live:
+  each of them is run against a tree that disagrees, one at a time, and the
+  check has to be red every time.
+
+### Fixed
+
+- The description of the package spelled the generalised linear model the
+  American way, while the README spells it the British way. The spelling is
+  gone with the list of the features.
+- **The working agreements know now why a run of the suite can end with no
+  output at all.** Every run of `moon test` leaves one test process behind on
+  the machine: the process has exited, its entry stays in the table of the
+  processes of the machine, its image is deleted by the next `moon clean`, and
+  it cannot be stopped afterwards. The machine carried **69** of them at that
+  moment on the third of December 2026, one for every run of the suite since
+  the twenty seventh of November. The gate of 0.0.102 lost the native backend
+  that way and the wasm backend right after it, and the gate of 0.0.99 lost
+  the wasm and the wasm-gc backends the same way. The tree of 0.0.102 passes
+  the **889** cases of the port on the native and on the wasm backend when
+  they are run alone -- the native backend three times and the wasm backend
+  four times --, so a gate that loses a backend with no output at all has to
+  run that backend again before it calls the tree defective.
+
 ## [0.0.101] - 2026-12-03
 
 ### Fixed

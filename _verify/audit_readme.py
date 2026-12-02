@@ -510,6 +510,10 @@ claim("Status", "L81-126", "the notebook verdicts and the audit of the coverage"
       ("probe", "checker_sources"))
 claim("Verification", "", "the gate of the verification section is the gate of the repository",
       ("probe", "gate_of_the_development_section"))
+claim("Verification", "", "the check of the summary of the package holds the description of the manifest against the README",
+      ("port_file", ".github/scripts/check_readme_sync.py", r"the description names DoWhy"),
+      ("port_file", ".github/scripts/check_readme_sync.py", r"the description and the README disagree"),
+      ("port_file", ".github/scripts/check_readme_sync.py", r"a summary holds"))
 
 # ------------------------------------------------- the scope of the release --
 claim("Scope", "", "the causal prediction of the upstream depends on torch",
