@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.102.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.103.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -1743,9 +1743,12 @@ one of the four backends passes its 889 tests.
   name the version of the manifest, and it requires the description of the
   manifest to agree with this document: the version of the upstream the
   package is a port of, and the claim that the package has no runtime
-  dependency. The description is the summary on the page of the registry, and
-  the list of the features is the table of the section [Status](#status), so
-  the description has to stay a summary.
+  dependency. It reports every disagreement it finds and not only the first
+  one, so a document that names no version at all is reported as a document
+  that names no version *and* a description that disagrees with it. The
+  description is the summary on the page of the registry, and the list of the
+  features is the table of the section [Status](#status), so the description
+  has to stay a summary.
 
 The cross-package tests live in `src/tests/` rather than inside the
 implementation packages, so that a published package never carries a test-only

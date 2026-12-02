@@ -194,20 +194,28 @@ and costly to debug.
   table of the processes of the machine, its image is deleted by the next
   `moon clean`, and it cannot be stopped afterwards -- the stop fails with
   "Access is denied", because a process that has already exited cannot be
-  killed. MEASURED on the third of December 2026: the machine of the
-  repository carried **69** of them at that moment, one for every run of the
-  suite since the twenty seventh of November, and most of them belonged to the
-  sibling projects of the machine. A run that meets one of them can end with
-  no output at all and with a failure that says nothing: the gate of the
-  release 0.0.102 lost the native backend that way and the wasm backend
-  right after it, and the gate of the release 0.0.99 lost the wasm and the
-  wasm-gc backends the same way. The diagnosis is the run of the target on
-  its own, because the tree does not change between the two runs: the
-  native and the wasm backends of the tree of 0.0.102 pass the **889** cases
-  of the port when they are run alone -- the native backend three times and
-  the wasm backend four times --, so a gate that loses a backend with no
-  output at all has to run that backend again before it calls the tree
-  defective, and it has to count the leftovers before it starts.
+  killed. MEASURED on the third of December 2026: the number of them grows by
+  one with every run of the suite, on the machine of the repository and on the
+  machines of its sibling projects alike. A count of them is therefore a
+  snapshot of the machine and not a property of the tree, and a document that
+  publishes such a count publishes a number that is out of date by the time it
+  is read: the release of 0.0.102 published one, and the gate of that release
+  counted a different one, because the count had grown in between. The
+  working agreements state the rule and not a count, and a gate that runs on
+  such a machine has to count the leftovers before it starts and after it
+  ends, and to compare the two counts with the number of its runs. A run that
+  meets one of them can end with no output at all and with a failure that says
+  nothing: the gate of the release 0.0.102 lost the native backend and the
+  wasm backend right after it, and the gate of the release 0.0.99 lost the
+  wasm and the wasm-gc backends the same way. The leftovers and the lost
+  backends were seen in the same runs, and no run of the tree connects the
+  two, so they are two observations and not a cause. The diagnosis is the run
+  of the target on its own, because the tree does not change between the two
+  runs: the native and the wasm backends of the tree of 0.0.102 pass the
+  **889** cases of the port when they are run alone -- the native backend
+  three times and the wasm backend four times --, so a gate that loses a
+  backend with no output at all has to run that backend again before it calls
+  the tree defective.
 - **The gate builds the release of the four targets as well.** `moon check` and
   `moon test` build the debug profile, and the optimiser is a different
   compiler pass, so `moon build --target all --release` is a step of its own.
@@ -2043,6 +2051,28 @@ README makes, so they are tracked in the repository:
   The rule for a new claim: say what the code does, cite where it does it,
   and let the audit check the citation; a claim the audit cannot reach is a
   claim the reader cannot check.
+- **The description of the package is a summary, and the check of it reports
+  every disagreement.** The description of `moon.mod` is what the page of the
+  registry shows in front of a user, and the list of the features of the port
+  is the Status table of the README: a description that holds the list as
+  well is a second copy of that table, and a second copy drifts, because the
+  table is audited and the description was not. The script
+  `.github/scripts/check_readme_sync.py` is a step of the gate, and it holds
+  three things together: the badge of the registry names the version of the
+  manifest, every version of the family of the manifest that the README names
+  is the version of the manifest, and the description agrees with the README
+  -- the version of the upstream the package is a port of and the claim that
+  the package has no runtime dependency -- and stays a summary.
+  It reports every disagreement it finds and not only the first one: the
+  checks of the description do not depend on the versions of the document, so
+  a README that names no version at all is reported as a document that names
+  no version *and* a description that disagrees with it.
+  The `--falsify` mode of the script runs its eight cases against trees that
+  disagree, one at a time, and every case has to report the message it
+  expects: a tree that reports another defect is not a proof that the check
+  is live. The rule for a new check of this kind: name the message that the
+  check has to print, so that the falsifying run proves the check and not
+  the script.
 - **The gate builds from a clean tree.** The build directory of a workspace
   holds the objects of the toolchain that built them, and a toolchain that has
   moved on does not mark the objects of the older one as stale: the test

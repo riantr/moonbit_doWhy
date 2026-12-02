@@ -5,6 +5,42 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.103] - 2026-12-03
+
+### Changed
+
+- **The check of the summary of the package reports every disagreement and not
+  only the first one.** The script `.github/scripts/check_readme_sync.py`
+  stopped at the first defect of the version of the document: a README that
+  named no version at all was reported as a document that names no version,
+  and the three checks of the description of the manifest were skipped with
+  it -- the version of the upstream the package is a port of, the claim of the
+  runtime dependency and the length of the summary. None of the three depends
+  on the versions of the document, so they run in every case now, and a
+  document that names no version *and* a description that disagrees with it
+  are two defects that the script reports together. The `--falsify` mode of
+  the script proves it: its eight cases are run against trees that disagree,
+  one at a time, and every case has to report the message it expects, because
+  a tree that reports another defect is not a proof. The eighth case is the
+  document that names no version together with a description of another
+  version of the upstream.
+- **The working agreements state the rule of the leftovers of the machine and
+  not a count of them.** Every run of the suite leaves one test process behind
+  on the machine, so the number of the leftovers grows by one with every run
+  of the suite. The entry of the release 0.0.102 published such a count, and
+  the gate of that release counted a different one, because the count had
+  grown in between: a count of the machine is a snapshot and not a property
+  of the tree.
+
+### Fixed
+
+- **The working agreements named a cause that no run of the tree proves.**
+  They said that the gate of the release 0.0.102 "lost the native backend
+  that way", which reads as a cause: the leftovers of the machine and the
+  lost backends were seen in the same runs, and nothing connects the two.
+  They are two observations now, and the diagnosis stays the one that is
+  proven -- the run of the target on its own.
+
 ## [0.0.102] - 2026-12-03
 
 ### Changed

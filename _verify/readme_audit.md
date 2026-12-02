@@ -98,8 +98,8 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 68 | L1684-1761 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
-| 69 | L1684-1761 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
+| 68 | L1684-1764 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
+| 69 | L1684-1764 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
 ## Scope
 
 | # | Line | Claim | Evidence |
