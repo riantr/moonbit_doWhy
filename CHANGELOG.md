@@ -5,6 +5,121 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.99] - 2026-12-02
+
+### Changed
+
+- The README states the **scope** of the release. It names the areas that are
+  ported and the ones that are not, with the reason of every exclusion: the
+  causal prediction of PyTorch, the discovery libraries the upstream loads by
+  name, the MCMC sampler of PyMC3, the REISZ refuter of `econml`, the partial
+  linear and the non-parametric sensitivity analyzers, the natural direct
+  effect, the data sets the upstream downloads from the network, the drawing of
+  a plot and the command line helpers of the upstream. The exclusions that the
+  README did not name at all are named now: the REISZ refuter, the partial
+  linear and the non-parametric sensitivity analyzers and the command line
+  helpers.
+- The README states the **toolchain** the release needs and the version the
+  release was measured with. The floor of the gate was the version of the
+  first commit of the repository, and the source has moved on since: the
+  workflows of the repository now hold `0.1.20261126`, the version the release
+  of 0.0.98 was measured with and the version this release is measured with.
+- The README shows the **output of its quick start**, so that a reader can
+  compare the numbers of the package with the numbers of the example, and it
+  says that the example is the example of the repository and not a measurement
+  of a deployment.
+- The README names the **gate of the repository** exactly. The development
+  section of the README named `moon check --deny-warn` and `moon test
+  --deny-warn`, which is not what the workflow of the check runs: the workflow
+  runs the four targets one after the other and the two Python checkers as
+  well. The section is now the section of the verification, and it names the
+  commands of the workflow.
+- The **verification section** of the README names the two steps of the gate it
+  did not name: the run of the example and the collector of the measurements.
+  The audit of the README requires the section and the workflow of the gate to
+  name the same commands, and it requires both of them to name these two.
+- The README states **what the project does not claim**: it has not been
+  measured against a production load, it has not been deployed by a third
+  party, and it does not claim to be faster or better than the
+  implementation of the upstream.
+- The gate of the repository builds the **release of the four targets** as
+  well. The debug profile of the gate does not catch the errors that only the
+  optimiser catches.
+
+### Fixed
+
+- Four sentences of the README contradicted the port or the rest of the
+  README:
+  - the **E-value analysis** was listed as not ported, and it is ported since
+    the release of 0.0.41 (`src/refuters/evalue.mbt` is the port of
+    `dowhy.causal_refuters.evalue_sensitivity_analyzer`);
+  - the **readers of a CSV and of a DOT** were listed as not ported, and they
+    are ported: the port has no file system, so they read the text of a file
+    (`create_graph_from_csv_text` and `create_graph_from_dot_text` of the
+    `timeseries` package);
+  - the **Bayesian Gaussian mixture** was listed as not ported, and it is
+    ported as a density estimator (`GaussianMixtureDensityEstimator`). What
+    the port does not have is the mixture as a *noise distribution* of a
+    mechanism, which is what the sentence is about now;
+  - the numbers of the **attribution of the anomalies** (`6.6`, `9.6` and
+    `4.1`) were measured by hand and no script of the repository produces
+    them. They are replaced by the number the reference script prints and the
+    test of the port asserts, `9.628884479119142`.
+- The number of the **upstream** in the sentence about the trimming of the
+  propensity scores was stale, and the two numbers of the port beside it were
+  measured by hand. The sentence states the tolerances of the upstream test
+  file now, which the test file of the upstream and the test of the port both
+  hold.
+- The sentence about the **text of the interpreter** said that the number of
+  the port and the number of the upstream are the same number, and they are
+  not: they are two doubles that differ by `2.7e-15`, which is the order of
+  the epsilon of a double of that size. The sentence says so now, and both
+  numbers are measured: the number of the port by the test of the
+  interpreters and the number of the upstream by the reference script, which
+  writes it into the artefact `_verify/upstream_interpreter.json`.
+- The claim about the **numpy and the pandas** of the upstream named the
+  versions of one machine. It names the families the upstream predates now,
+  because the breakage is the one of the families and not the one of a patch
+  version.
+- The **working agreements** named the toolchain `moon 0.1.20261104` and the
+  core `v0.10.20`, and the release of 0.0.98 was measured with `moon
+  0.1.20261126` and the core `v1.0.0-rc1+3c0520448`. The paragraph names the
+  toolchain of the release now.
+- The comparison of the **numbers of the example** in the CI was an equality of
+  doubles. The estimate of the example is a least squares fit and a quantile,
+  and the last digits of a logarithm depend on the backend that computes them,
+  so the run of the runner of Linux is one unit in the last place away from the
+  run of the machine that wrote the artefact, and the gate of the publish would
+  have failed on it. The three numbers are compared with a relative tolerance of
+  `1e-9` now, and the counts of the cases and the adjustment set are still
+  compared as they are.
+- The **logs of the run** of the toolchain were written into the tree of the
+  repository, and the gate of the repository scans the tree for typos. They are
+  written into the temporary directory of the runner now.
+- The **line that counts the cases** is written on one of the two streams of the
+  toolchain, and the workflow of the check captured only the standard output.
+  Both of the streams are captured now, so that the collector of the
+  measurements finds the count on every backend.
+- The sentence about the **stratification estimator** said that the estimate of
+  the port and the estimate of the upstream are inside the tolerance of the
+  upstream test file. It says that **both** of them are inside it now.
+
+### Added
+
+- The **number of the test cases** and the **output of the example** are
+  measurements of the run of the toolchain. The workflow of the check writes
+  the output of `moon test` of every target and of `moon run src/examples`
+  into a log, the script `_verify/collect_port_measurements.py` reads those
+  logs into the artefact `_verify/port_measurements.json`, and the checker of
+  the published counts requires the README to state the measured numbers. The
+  collector has a `--falsify` mode like every other checker of the repository:
+  it forces a run that differs from the artefact and requires the check to go
+  red.
+- The **audit of the README** computes the line of every claim from the
+  README, so the claims name a text of the README or the section of a claim
+  and never a line number. The line numbers of the report were a second copy
+  of the README, and they went stale every time the document grew.
+
 ## [0.0.98] - 2026-11-29
 
 ### Changed

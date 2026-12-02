@@ -5,7 +5,7 @@ MoonBit port of [DoWhy 0.14](https://github.com/py-why/dowhy) (PyWhy).
 ## Toolchain conventions in this repository
 
 These are properties of the MoonBit toolchain this repository builds with
-(`moon 0.1.20261104`, `moonc v0.10.20+65efd5b93`); they are easy to get wrong
+(`moon 0.1.20261126`, `moonc v1.0.0-rc1+3c0520448`); they are easy to get wrong
 and costly to debug.
 
 - **A derived trait is declared with `#derive(...)` before the type, not with
@@ -188,6 +188,32 @@ and costly to debug.
   which the wasm runtime reports with the frames of the access. A native
   crash is therefore a *symptom*, and the wasm run of the same test is the
   diagnosis.
+- **The gate builds the release of the four targets as well.** `moon check` and
+  `moon test` build the debug profile, and the optimiser is a different
+  compiler pass, so `moon build --target all --release` is a step of its own.
+- **The floor of the toolchain of the gate is a single number.** The two
+  workflows of the repository hold it in the variable `MOON_VERSION`, and the
+  check refuses a toolchain that is older than it. MEASURED: the release of
+  0.0.99 was built and tested with `moon 0.1.20261126` and
+  `moonc v1.0.0-rc1+3c0520448`, so the floor is that version.
+- **The number of the test cases and the output of the example are
+  measurements of the run of the toolchain.** The workflow of the check writes
+  the output of `moon test` of every target and of `moon run src/examples`
+  into a log of the temporary directory of the runner, and the script
+  `_verify/collect_port_measurements.py` reads those logs into the artefact
+  `_verify/port_measurements.json`. The checker of the published counts reads
+  the artefact, and the workflow compares it with the run of the runner, so the
+  artefact cannot drift away from the package it describes. The artefact holds
+  no version of the toolchain: the runner installs the latest release, so an
+  artefact that held one would change on every toolchain update. The script has
+  a `--falsify` mode that forces a run that differs from the artefact and
+  checks that the check goes red.
+- **A claim of the README names a text of the README, never a line number.**
+  The audit `_verify/audit_readme.py` computes the line of every claim from
+  the README, so a hint that starts with an `@` is the text of the sentence
+  the claim is about and every other hint is the name of the section of the
+  claim. A line number written in the audit is a line number that goes stale
+  the moment the README grows.
 
 ## Aliasing hazards
 
@@ -246,7 +272,11 @@ statsmodels / scikit-learn conventions are deliberate:
   decomposition, and the product of the two is the identity.
 - The numbers that come out of a logarithm may differ by one unit in the last
   place between the backends of the toolchain, so the tests that compare such
-  numbers use a tolerance.
+  numbers use a tolerance. The CI compares the numbers of the example with the
+  artefact of the repository with a relative tolerance of `1e-9`, because the
+  run of the runner is a run of another host and not a run of the machine that
+  wrote the artefact. The script `_verify/collect_port_measurements.py` holds
+  that tolerance.
 - `variance` uses `ddof = 0` unless asked otherwise; `cov` uses `ddof = 1`
   like `numpy.cov`.
 - `percentile` uses NumPy's linear interpolation.
@@ -1975,7 +2005,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **67 claims** of the README
+  `_verify/audit_readme.py` encodes the **82 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running

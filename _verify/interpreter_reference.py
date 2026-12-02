@@ -15,12 +15,19 @@ The fixtures of this script are deterministic, so the two sides work on the
 very same rows. The fixtures hold the propensity scores of their rows, so the
 two sides build the very same strata.
 
-Run: python _verify/interpreter_reference.py
+The argument `--write` writes the estimate of the upstream into the artefact
+`_verify/upstream_interpreter.json`, which the checker of the published counts
+reads: the runner of the CI has no checkout of the upstream, so the number is
+measured here and read from the file.
+
+Run: python _verify/interpreter_reference.py [--write]
 """
 
 from __future__ import annotations
 
+import json
 import sys
+from pathlib import Path
 
 sys.path.insert(0, r"D:\src\MiniMax\git\dowhy\dowhy-0.14")
 
@@ -132,6 +139,17 @@ def distribution_of(frame):
     return estimate, frame
 
 
+def write_artefact(measured: dict) -> None:
+    """The measurement of the upstream into the artefact of the repository."""
+    path = Path(__file__).resolve().parent / "upstream_interpreter.json"
+    path.write_text(
+        json.dumps(measured, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print("  the measurement is written to {}".format(path))
+
+
 def main() -> int:
     print("=" * 78)
     print("the interpretation of the upstream")
@@ -149,6 +167,12 @@ def main() -> int:
     interpreter = TextualEffectInterpreter(estimate)
     text = interpreter.interpret(FRAME)
     print("  the text = {}".format(text))
+    if "--write" in sys.argv:
+        # The estimate of the upstream is a number the README publishes, and
+        # the file of the repository is where the measurement of it lives: the
+        # runner of the CI does not have the checkout of the upstream, so the
+        # number is measured here and read from the file.
+        write_artefact({"estimate": repr(float(estimate.value)), "text": text})
 
     print()
     print("=" * 78)

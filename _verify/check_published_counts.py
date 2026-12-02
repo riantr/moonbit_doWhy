@@ -71,6 +71,8 @@ ANALYSER_READABLE = HERE / "analyser_readable.json"
 README_AUDIT = HERE / "readme_audit.json"
 QUANTILE_COEFFICIENTS = HERE / "quantile_coefficients.json"
 NORMAL_PPF = HERE / "normal_ppf.json"
+PORT_MEASUREMENTS = HERE / "port_measurements.json"
+UPSTREAM_INTERPRETER = HERE / "upstream_interpreter.json"
 
 # The documents that publish the counts.
 DOCUMENTS = {"README.mbt.md": README, "AGENTS.md": AGENTS}
@@ -317,6 +319,69 @@ def readme_audit() -> dict:
             % README_AUDIT
         )
     return json.loads(README_AUDIT.read_text(encoding="utf-8"))
+
+
+def port_measurements() -> dict:
+    """The measurements of the port that the run of the toolchain produced."""
+    if not PORT_MEASUREMENTS.exists():
+        raise SystemExit(
+            "the file %s is missing: run `python _verify/collect_port_measurements.py`"
+            % PORT_MEASUREMENTS
+        )
+    return json.loads(PORT_MEASUREMENTS.read_text(encoding="utf-8"))
+
+
+def upstream_interpreter() -> dict:
+    """The measurement of the upstream of the textual interpreter."""
+    if not UPSTREAM_INTERPRETER.exists():
+        raise SystemExit(
+            "the file %s is missing: run `python _verify/interpreter_reference.py --write`"
+            % UPSTREAM_INTERPRETER
+        )
+    return json.loads(UPSTREAM_INTERPRETER.read_text(encoding="utf-8"))
+
+
+def packages_of_the_port() -> int:
+    """The number of the packages below the root of the port."""
+    return len([path for path in PORT.iterdir() if (path / "moon.pkg").exists()])
+
+
+def test_files_of_the_port() -> int:
+    """The number of the test files of the port."""
+    return len(list(PORT.rglob("*_test.mbt")))
+
+
+def targets_of_the_package() -> int:
+    """The number of the targets the manifest of the package supports."""
+    text = (ROOT / "moon.mod").read_text(encoding="utf-8")
+    found = re.search(r"supported_targets\s*=\s*\[([^\]]*)\]", text)
+    if found is None:
+        raise SystemExit("the manifest of the package holds no supported_targets")
+    return len(re.findall(r'"[^"]+"', found.group(1)))
+
+
+def floor_of_the_toolchain() -> str:
+    """The version of the toolchain the gate of the repository requires."""
+    text = (ROOT / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
+    found = re.search(r"MOON_VERSION:\s*([0-9.]+)", text)
+    if found is None:
+        raise SystemExit("the workflow of the gate holds no MOON_VERSION")
+    return found.group(1)
+
+
+def a_number_of_a_file(path: Path, pattern: str) -> float:
+    """The number a file of the port holds.
+
+    The number of the upstream is a constant of the test of the port, so the
+    tree of the port is where the measurement of it lives.
+    """
+    if not path.exists():
+        raise SystemExit("the file of the port is missing: %s" % path)
+    text = path.read_text(encoding="utf-8")
+    found = re.search(pattern, text)
+    if found is None:
+        raise SystemExit("the file %s holds no number of %s" % (path, pattern))
+    return float(found.group(1))
 
 
 def measurements() -> dict[str, int]:
@@ -731,6 +796,62 @@ def measurements() -> dict[str, int]:
     measured[
         "the largest relative distance of the quantile function to the upstream"
     ] = quantile["largest_relative_distance"]
+    # The measurements of the port itself: the number of the cases the
+    # toolchain collects, the output of the example, and the shape of the tree.
+    port = port_measurements()
+    measured["the test cases of the port"] = port["targets"]["native"]["total"]
+    measured["the packages below the root of the port"] = packages_of_the_port()
+    measured["the test files of the port"] = test_files_of_the_port()
+    measured["the targets of the package"] = targets_of_the_package()
+    measured["the floor of the toolchain of the gate"] = floor_of_the_toolchain()
+    measured["the estimate of the example"] = port["example"]["ate"]
+    measured["the adjustment set of the example"] = port["example"]["adjustment_set"]
+    measured[
+        "the lower limit of the interval of the example"
+    ] = port["example"]["confidence_interval_lower"]
+    measured[
+        "the upper limit of the interval of the example"
+    ] = port["example"]["confidence_interval_upper"]
+    # The tolerance of the comparison of the numbers of the example: it is
+    # the constant of the collector that compares the artefact of the
+    # repository with the run of the toolchain.
+    measured["the tolerance of the numbers of the example"] = a_number_of_a_file(
+        HERE / "collect_port_measurements.py",
+        r"RELATIVE_TOLERANCE = ([0-9.eE+-]+)",
+    )
+    # The numbers of the upstream that the tests of the port hold as the
+    # constants of their assertions.
+    measured[
+        "the contribution of the root cause of the first sample of the anomaly"
+    ] = a_number_of_a_file(
+        PORT / "gcm" / "anomaly_attribution_test.mbt",
+        r'attribution, "X0", 0, ([0-9.]+),',
+    )
+    measured[
+        "the tolerance of the upstream test file of the stratification estimator"
+    ] = a_number_of_a_file(
+        PORT / "tests" / "estimator_suites.mbt",
+        r"stratification estimator recovers the true effect with one common cause"
+        r"[\s\S]*?within_tolerance\(estimate, dataset\.average_treatment_effect\(\), ([0-9.]+)\)",
+    )
+    measured[
+        "the tolerance of the upstream test file of the weighting estimator"
+    ] = a_number_of_a_file(
+        PORT / "tests" / "estimator_suites.mbt",
+        r"weighting estimator recovers the true effect with one common cause"
+        r"[\s\S]*?within_tolerance\(estimate, dataset\.average_treatment_effect\(\), ([0-9.]+)\)",
+    )
+    # The number of the sentence of the port is the constant of the test of
+    # the interpreters, and the number of the sentence of the upstream is the
+    # one the reference script measured: the runner of the CI has no checkout
+    # of the upstream, so the artefact holds it.
+    measured["the estimate of the sentence of the port"] = a_number_of_a_file(
+        PORT / "interpreters" / "textual_test.mbt",
+        r"causes an increase of ([0-9.]+) in the expected value",
+    )
+    measured["the estimate of the sentence of the upstream"] = upstream_interpreter()[
+        "estimate"
+    ]
     return measured
 
 
@@ -1513,6 +1634,98 @@ CLAIMS: list[tuple[str, str, str]] = [
         "0.0.98 holds",
         r"the sidecar of that scan holds the \*\*(\d+)\*\* of them",
     ),
+    (
+        "README.mbt.md",
+        "the test cases of the port",
+        r"passes the (\d+) test cases of the",
+    ),
+    (
+        "README.mbt.md",
+        "the test cases of the port",
+        r"passes its (\d+) tests",
+    ),
+    (
+        "README.mbt.md",
+        "the test files of the port",
+        r"spread over \*\*(\d+)\*\* test files",
+    ),
+    (
+        "README.mbt.md",
+        "the packages below the root of the port",
+        r"The tree holds \*\*(\d+)\*\* packages below the root",
+    ),
+    (
+        "README.mbt.md",
+        "the targets of the package",
+        r"runs the program on the (\w+) targets of the package",
+    ),
+    (
+        "README.mbt.md",
+        "the floor of the toolchain of the gate",
+        r"MoonBit ([0-9.]+) or newer",
+    ),
+    (
+        "README.mbt.md",
+        "the estimate of the example",
+        r"```text adjustment set: [^ ]+ ATE: ([0-9.]+)",
+    ),
+    (
+        "README.mbt.md",
+        "the adjustment set of the example",
+        r"```text adjustment set: ([^ ]+) ATE:",
+    ),
+    (
+        "README.mbt.md",
+        "the lower limit of the interval of the example",
+        r"95% CI: \[([0-9.]+),",
+    ),
+    (
+        "README.mbt.md",
+        "the upper limit of the interval of the example",
+        r"95% CI: \[[0-9.]+, ([0-9.]+)\]",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the numbers of the example",
+        r"a relative tolerance of `([0-9.eE+-]+)`",
+    ),
+    (
+        "AGENTS.md",
+        "the tolerance of the numbers of the example",
+        r"a relative tolerance of `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the contribution of the root cause of the first sample of the anomaly",
+        r"the contribution of `X0` for the first sample of the fixture of the "
+        r"upstream is `([0-9.]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the upstream test file of the stratification estimator",
+        r"the tolerance of `([0-9.]+)` that the upstream test file allows for "
+        r"that estimator",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the upstream test file of the weighting estimator",
+        r"the tolerance of `([0-9.]+)` that the same file allows for that one",
+    ),
+    (
+        "README.mbt.md",
+        "the cases pytest collects in the upstream",
+        r"the (\d+) cases pytest collects in them",
+    ),
+    (
+        "README.mbt.md",
+        "the estimate of the sentence of the port",
+        r"the sentence of the port holds `([0-9.]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the estimate of the sentence of the upstream",
+        r"the sentence of the upstream holds\s+`([0-9.]+)`",
+    ),
 ]
 
 
@@ -1568,6 +1781,22 @@ def main() -> int:
                             "requires a wrong one"
                         )
                 elif abs(stated - expected) > tolerance:
+                    failures.append(
+                        f"{name}: the document states {value} for {key}, and "
+                        f"the measurement is {expected}"
+                    )
+                continue
+            if isinstance(expected, str):
+                # A measurement that is a text, like the version of the
+                # toolchain the gate requires, is compared as it is.
+                if arguments.falsify:
+                    if value == expected:
+                        failures.append(
+                            f"{name}: the document states the measured text "
+                            f"{expected} for {key}, and the falsifying run "
+                            "requires a wrong one"
+                        )
+                elif value != expected:
                     failures.append(
                         f"{name}: the document states {value} for {key}, and "
                         f"the measurement is {expected}"

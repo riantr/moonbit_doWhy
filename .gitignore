@@ -12,6 +12,12 @@ _build/
 __pycache__/
 *.pyc
 
+# The logs of a run of the toolchain. The gate of the CI writes them into
+# the temporary directory of the runner, and a local run may leave them
+# here.
+test-*.log
+example.log
+
 # The auto-generated package interfaces. They are refreshed with `moon info`
 # and are written into the published archive by the toolchain itself.
 pkg.generated.mbti

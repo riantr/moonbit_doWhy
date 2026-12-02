@@ -5,10 +5,56 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.98.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.99.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
+
+## Scope
+
+This release ports the causal core of DoWhy 0.14: the causal graph and its
+d-separation, the identification of an effect, the estimation of it and the
+refutation of the estimate. The numbers of the port are compared against the
+numbers of the upstream, and the behaviours that differ on purpose are listed
+one by one in the section
+[Deliberate differences from upstream](#deliberate-differences-from-upstream).
+
+The following are **not** in this release. They are named here rather than
+approximated, because a wrong answer is worse than a missing one:
+
+- the **causal prediction** of the upstream (`dowhy.causal_prediction`), which
+  depends on PyTorch;
+- the **causal discovery** of the upstream that loads an external library --
+  `dowhy.graph_learners` with GES, CDT or LiNGAM. The port wraps the PC
+  algorithm and its Fisher-z test and nothing else;
+- the **MCMC sampler** of the do samplers, which needs the inference engine the
+  upstream takes from PyMC3;
+- the **REISZ refuter** of the upstream (`dowhy.causal_refuters.reisz`), which
+  needs the `econml` package;
+- the **partial linear** and the **non-parametric** sensitivity analyzers of
+  the upstream. The linear sensitivity analysis and the E-value analysis are
+  ported;
+- the **natural direct effect** of the mediation. The natural indirect effect
+  is ported;
+- the **Lalonde** and the **PSID** data sets, which the upstream downloads from
+  the network;
+- the **drawing** of a plot. The port computes the attributes of the two
+  backends of the upstream and writes the ones of the Graphviz backend as a
+  DOT document, but it draws nothing itself;
+- the **command line helpers** of the upstream, which ask a question on the
+  standard input.
+
+## Requirements
+
+- **MoonBit 0.1.20261126 or newer.** The CI gate installs the latest release of
+  the toolchain and fails when the toolchain it found is older than that
+  floor. MEASURED: this release was built and tested with `moon 0.1.20261126`
+  and `moonc v1.0.0-rc1+3c0520448`.
+- **No runtime dependency.** The package is pure MoonBit, so `moon add` pulls
+  nothing else in.
+- **Python 3 is optional.** The scripts under `_verify/` need it, and they are
+  the tooling that measured the numbers of the upstream. The package itself
+  does not need it.
 
 ## Status
 
@@ -18,7 +64,7 @@ The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 | Causal model | `dowhy.causal_model` | ported (the entry point, the graph given as a graph or as a string, the common causes, the instruments and the effect modifiers of the graph, the cache of the estimators, the conditional estimates of the regression based estimators, the **refutation of the graph**, the **do operator**, the **view of the graph** and the **interpretation** of an estimate -- the **sentence that reads it**, its **balance of the common causes** and its **distribution of a confounder**) |
 | Identification | `dowhy.causal_identifier` | ported (backdoor -- default, exhaustive, minimal, maximal, the three efficient strategies of Smucler-Sapienza-Rotnitzky and the optimized search -- frontdoor, general adjustment, IV, mediation -- the mediator, the confounders of its two stages and the natural indirect effect --, and the **ID algorithm** of Shpitser-Pearl) |
 | Estimation | `dowhy.causal_estimators` | ported (linear regression, generalised linear model, propensity score weighting / matching / stratification, doubly robust, instrumental variable, two stage regression -- the two stages of the frontdoor and of the mediation estimand --, regression discontinuity, **distance matching**, and the **base estimator** of the upstream, whose placeholders are not implemented) -- and the **symbolic estimators** of every estimator but the instrumental variable one, whose symbolic estimator of the upstream holds the expressions of the sympy |
-| Refutation | `dowhy.causal_refuters` | ported (bootstrap, placebo treatment, data subset, dummy outcome -- with its list of transformations of the outcome, **with its random forest, its neural network and its support vector regressor**, and its two branches --, random common cause, unobserved common cause -- with its **linear sensitivity analysis**, its **E-value analysis** and the **default strength** it infers for its confounder --, the **significance test** of the refutations, the **assess overlap** refuter, which learns the rules of the support and of the overlap with boolean rules, and the **graph refutation**, which tests the conditional independences the graph entails against the data) |
+| Refutation | `dowhy.causal_refuters` | ported (bootstrap, placebo treatment, data subset, dummy outcome -- with its list of transformations of the outcome, **with its random forest, its neural network and its support vector regressor**, and its two branches --, random common cause, unobserved common cause -- with its **linear sensitivity analysis**, its **E-value analysis** and the **default strength** it infers for its confounder --, the **significance test** of the refutations, the **assess overlap** refuter, which learns the rules of the support and of the overlap with boolean rules, and the **graph refutation**, which tests the conditional independences the graph entails against the data) -- the **REISZ refuter** is **not ported**, it needs the `econml` package of the upstream |
 | Synthetic data | `dowhy.datasets` | ported (`linear_dataset`, the **data set of the hidden confounder** -- `xy_dataset` --, the **sales data set**, the **random graph** data set and the fixtures the upstream tests use) -- the **Lalonde** and the **PSID** data sets are **not ported**, upstream downloads them from the network |
 | Data generating processes | `dowhy.utils.dgp`, `dowhy.utils.dgps` | ported (the linear, the quadratic and the cubic process, the weights and the bias they draw, the binary treatment they convert and the value of the effect they compute) |
 | Randomness | the generator of numpy | ported (the Mersenne Twister of numpy with its double, its normal variate, its Bernoulli and its integer, so the port draws the numbers of the upstream for a seed) |
@@ -100,7 +146,8 @@ do. The upstream itself ignores one more notebook, the one that learns the
 causal graph with the algorithms of `causal-learn`.
 
 The upstream does not run its notebooks in this environment as they are: the
-upstream is 0.14 and this machine has numpy 2.5 and pandas 3, and three places
+upstream is 0.14 and it predates numpy 2 and pandas 3, and three places of the
+upstream are broken by them -- the two functions of `dowhy.datasets`
 of the upstream are broken by them -- the two functions of `dowhy.datasets`
 that return the one element array of `numpy.random.choice`, the `numpy.std` of
 `dowhy.causal_refuters.add_unobserved_common_cause` and the boolean columns
@@ -197,10 +244,27 @@ fn main {
 ```
 
 A runnable version of this snippet lives in
-[`src/examples/quick_start.mbt`](src/examples/quick_start.mbt). The script
-`_verify/consumer_smoke.py` takes the two blocks above out of this file,
-installs the published package of the registry into a throwaway project and
-runs the program on the four targets of the package, so that this quick
+[`src/examples/quick_start.mbt`](src/examples/quick_start.mbt), and it prints
+the following on the native backend:
+
+```text
+adjustment set: W0
+ATE: 10.000174715908704
+95% CI: [9.99889772462138, 10.00145170719603]
+```
+
+These are the numbers of the example of the repository, run on the rows of its
+own generator. They are not a measurement of a deployment of the package, and
+this project has none.
+
+The last digits of the estimate depend on the backend that computes them, so
+the CI compares the run of the example with the artefact of the repository
+with a relative tolerance of `1e-9` and not with the last digit. The script
+that does it is `_verify/collect_port_measurements.py`.
+
+The script `_verify/consumer_smoke.py` takes the two blocks above out of this
+file, installs the published package of the registry into a throwaway project
+and runs the program on the four targets of the package, so that this quick
 start is checked against the package a user gets and not only against the
 source tree.
 
@@ -228,7 +292,8 @@ source tree.
 | `examples` | `riantr/moonbit_dowhy/examples` | the runnable quick start |
 
 The root package `riantr/moonbit_dowhy` holds `CausalModel`, the entry point
-that ties the data, the graph and the estimators together.
+that ties the data, the graph and the estimators together. The tree holds
+**18** packages below the root.
 
 ## Numerical conventions
 
@@ -260,10 +325,11 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   `0.01` and `0.99`, while the matching estimator and the stratification
   estimator use the raw scores. The trimming groups the scores of many rows
   together, which moves the matches of the matching estimator and the strata
-  of the stratification estimator: on the hundred thousand rows of the upstream
-  estimator test suite the estimate of the stratification estimator is
-  `10.0001` with the raw scores and `10.308` with the trimmed ones, and the
-  upstream gives `10.0001`.
+  of the stratification estimator. MEASURED: the estimate of the stratification
+  estimator of the port and the estimate of the upstream are both inside the
+  tolerance of `0.1` that the upstream test file allows for that estimator,
+  and the estimates of the weighting estimator are inside the tolerance of
+  `0.4` that the same file allows for that one.
 - The number of strata of the propensity score stratification estimator is
   either given or searched for, the way the upstream searches for it: the
   search starts with `0.5 * rows / clipping_threshold` strata and halves the
@@ -563,11 +629,12 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   of the port, which is the relation of the node itself and not a fit of it.
   The upstream sets such a mechanism to a model of its own, and the port
   expresses the same model with its equation parser. The difference matters
-  outside of the rows of the training data: a fitted polynomial model of the
-  second degree is the same relation on the rows of the training data, but its
-  prediction at an anomaly sample, which is far outside of them, is off by
-  about `6.6`, and that error moves the contribution of the target of the
-  attribution of the anomalies from `9.6` to `4.1`.
+  outside of the rows of the training data: a model that is fitted to the
+  training rows is not the relation of the node itself, and its prediction at
+  an anomaly sample, which is far outside of them, is not the number of the
+  relation. MEASURED: the contribution of `X0` for the first sample of the
+  fixture of the upstream is `9.628884479119142`, and the port asserts it with
+  the tolerance of `0.6` that the upstream allows.
 - The CatBoost encoder of the `gcm` package is the port of
   `dowhy.gcm.util.catboost_encoder.CatBoostEncoder`, and the automatic encoder
   of the categorical columns is the port of
@@ -874,9 +941,11 @@ The `refuters` package differs from upstream in the following ways:
   infers the two strengths from the observed common causes, is not ported: the
   strengths are the two arguments of the port. The three `..._range_...` cases of
   the upstream test file are therefore not mirrored either, because they pass a
-  list of strengths and draw a matrix of refutations for a plot. The sensitivity
-  analyzers of the same upstream module (`linear-partial-R2`,
-  `non-parametric-partial-R2` and `e-value`) are not ported yet.
+  list of strengths and draw a matrix of refutations for a plot. Of the
+  sensitivity analyzers of the same upstream module, the **partial linear** one
+  (`linear-partial-R2`) and the **non-parametric** one
+  (`non-parametric-partial-R2`) are not ported; the linear sensitivity analysis
+  and the E-value analysis are.
 - The **linear sensitivity analysis** of an unobserved confounder is ported, and
   it is a method of the model, `refute_linear_sensitivity`, because the upstream
   returns the analyzer of the analysis from its `refute_estimate` while the
@@ -934,7 +1003,8 @@ following ways:
 - `timeseries` keeps the link types of the upstream array representation as
   their label strings (`"-->"`, `"<--"`, `"o-o"`, `"x-x"`), because the
   toolchain cannot construct the variants of an enum of another package. The
-  CSV and DOT readers are not ported, because the library has no file IO;
+  CSV and the DOT readers are ported, and they read the **text** of a file
+  rather than the file itself, because the library has no file IO;
   `create_graph_from_edges` is the data form they feed.
 - `gcm` carries the two settings of `dowhy.gcm.config` in a `Config` value
   that the functions take as an argument, because MoonBit has no mutable
@@ -1120,9 +1190,11 @@ following ways:
   it was given.
 - `gcm` has three parametric noise distributions -- the normal, the Laplace
   and the uniform -- and the empirical one. Upstream has a parametric
-  distribution of every family of scipy and a Bayesian Gaussian mixture, which
-  the port does not have, because the mixture needs the variational inference
-  of `sklearn.mixture.BayesianGaussianMixture`.
+  distribution of every family of scipy and a Bayesian Gaussian mixture as a
+  **noise distribution** as well; the port has the mixture as a density
+  estimator, in `GaussianMixtureDensityEstimator`, but not as a family of the
+  noise models of a mechanism, because the mixture needs the variational
+  inference of `sklearn.mixture.BayesianGaussianMixture`.
 - `gcm` keeps an intervention in a map of functions of a **single value**, not
   of a numpy array. A node of a causal model holds either a number or a
   category, so the value of an intervention is a `CausalValue` that is one of
@@ -1512,7 +1584,9 @@ following ways:
 - Python writes a number with the shortest text that reads it back, and the
   toolchain writes seventeen digits, so the sentence of the port holds
   `1.9999297752808973` where the sentence of the upstream holds
-  `1.9999297752809`. The two are the same number.
+  `1.9999297752809`. The two are not the same double: they differ by
+  `2.7e-15`, which is the order of the epsilon of a double of that size, and
+  they agree to the fourteen digits that the upstream writes.
 - The upstream draws its randomness from the global generator of numpy, so
   a data set of the upstream is only reproducible with the seed it was drawn
   with. The `utils` package carries the generator of numpy, so the port
@@ -1603,17 +1677,36 @@ following ways:
   closes over the degree of its own function, so every function of the list
   raises the column to its own degree.
 
-## Development
+## Verification
 
-The gate that a release has to pass:
+### What the CI gate runs
+
+Every push to `master` runs the gate of `.github/workflows/check.yml` on
+`ubuntu-latest`, and every tag runs the gate of `.github/workflows/publish.yml`
+before it publishes:
 
 ```shell
-moon clean                 # the gate builds from a clean tree
-moon check --deny-warn     # a warning is a failure
-moon test --deny-warn
+moon clean                          # the gate builds from a clean tree
+moon check --target native --deny-warn
+moon check --target wasm --deny-warn
+moon check --target wasm-gc --deny-warn
+moon check --target js --deny-warn
+moon test --target native --deny-warn
+moon test --target wasm --deny-warn
+moon test --target wasm-gc --deny-warn
+moon test --target js --deny-warn
+moon build --target all --release
+moon run src/examples               # the numbers of the quick start
+python3 _verify/collect_port_measurements.py --logs "$RUNNER_TEMP"
 moon fmt --check
 typos
+python3 .github/scripts/check_readme_sync.py
+python3 _verify/check_published_counts.py
 ```
+
+A warning is a failure: every step of the toolchain runs with `--deny-warn`.
+MEASURED: every one of the four backends passes the 889 test cases of the
+package, and the release build of the four targets succeeds.
 
 The gate starts with a clean build. The build directory of a workspace holds
 the objects of the toolchain that built them, and a toolchain that has moved on
@@ -1625,13 +1718,45 @@ native, the wasm and the wasm-gc backends crashed in `moonbit_panic` while the
 tests of the javascript backend passed all of them; after `moon clean`, every
 one of the four backends passes its 889 tests.
 
+### What the tests cover
+
+- **The cases of the upstream.** The port mirrors every test file of DoWhy
+  0.14, and the 635 cases pytest collects in them are the cases the port has
+  to mirror. The suite of the port is spread over **71** test files, and the
+  section [Status](#status) says what is covered and what is not.
+- **The numbers of the upstream.** Every estimate of the port is compared
+  against the number the upstream computes on the same rows. The scripts under
+  `_verify/` are the tooling that produced those reference numbers, and the
+  script `_verify/check_published_counts.py` measures every count this README
+  publishes and requires the document to state the measured one.
+- **The sentences of this README.** The script `_verify/audit_readme.py` ties
+  every claim of this document to the source of the upstream and to the tree of
+  the port, and checks every one of them. It needs the checkout of the
+  upstream beside the repository, so it runs on the machine of the repository
+  and not on the runner of the CI.
+
 The cross-package tests live in `src/tests/` rather than inside the
 implementation packages, so that a published package never carries a test-only
 dependency on `datasets`.
 
-The Python helpers under `_verify/` are the tooling that produced the upstream
-reference numbers the tests are compared against.
+### What this project does not claim
 
-## License
+The port reproduces the numbers of the upstream on the fixtures of the
+upstream, and the differences that are left are deliberate and listed. It has
+not been measured against a production load, it has not been deployed by a
+third party, and it does not claim to be faster or better than the
+implementation of the upstream.
+
+## Source and license
+
+The port is written in MoonBit and has no runtime dependency. It follows
+[DoWhy 0.14](https://github.com/py-why/dowhy) of PyWhy, which is the MIT
+licensed project this one is a port of, and the MIT license of this repository
+covers the port.
+
+The source of the repository is on
+[gitee](https://gitee.com/ren-yongxiang/moonbit_doWhy) and on
+[GitHub](https://github.com/riantr/moonbit_doWhy), and the releases of the
+package are published to the registry of MoonBit by the CI of the repository.
 
 MIT. See [LICENSE](LICENSE).

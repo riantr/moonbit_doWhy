@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SRC = ROOT / "src"
 UPSTREAM = Path(r"D:\src\MiniMax\git\dowhy\dowhy-0.14\dowhy")
+UPSTREAM_TESTS = Path(r"D:\src\MiniMax\git\dowhy\dowhy-0.14\tests")
 ARTEFACT = HERE / "readme_audit.json"
 TABLE = HERE / "readme_audit.md"
 
@@ -41,7 +42,9 @@ KINDS = {
     "up_re": "the source of the upstream matches the pattern",
     "up_tree": "a file of the upstream matches the pattern",
     "up_gap": "a range of a file of the upstream holds the shape",
+    "up_test": "a test file of the upstream holds the text",
     "port": "the tree of the port matches the pattern",
+    "port_absent": "the tree of the port holds no match of the pattern",
     "port_file": "one file of the port matches the pattern",
     "probe": "a probe of this file decides the claim",
     "note": "an artefact of the repository exists",
@@ -58,7 +61,10 @@ KINDS = {
 #   up_tree(subdir, pattern)
 #                           a file under the subdirectory of the upstream
 #                           matches the pattern
+#   up_test(relative, needle)
+#                           a test file of the upstream holds the text
 #   port(pattern)           the tree of the port matches the pattern
+#   port_absent(pattern)    the tree of the port holds no match of it
 #   port_file(path, pattern)
 #                           one file of the port matches the pattern
 #   probe(name)             the named function of this file decides the claim
@@ -66,9 +72,68 @@ KINDS = {
 
 CLAIMS: list[tuple[str, str, str, tuple]] = []
 
+# The heading of the README that the section of a claim belongs to.  The
+# section of a claim is the name it has in the report of the audit, and the
+# heading is the one of the document.
+SECTIONS = {
+    "Status": "Status",
+    "Install": "Install",
+    "Quick start": "Quick start",
+    "Package layout": "Package layout",
+    "Numerical conventions": "Numerical conventions",
+    "Differences": "Deliberate differences from upstream",
+    "Verification": "Verification",
+    "Scope": "Scope",
+    "Requirements": "Requirements",
+    "Source and license": "Source and license",
+}
+
 
 def claim(section: str, line: str, statement: str, *checks) -> None:
     CLAIMS.append((section, line, statement, checks))
+
+
+def readme_lines() -> list[str]:
+    """The lines of the README."""
+    return (ROOT / "README.mbt.md").read_text(encoding="utf-8").split("\n")
+
+
+def range_of_the_section(heading: str) -> str:
+    """The lines of a section of the README, from its heading to the next one."""
+    lines = readme_lines()
+    start = None
+    for number, line in enumerate(lines, start=1):
+        if line.strip() == "## " + heading:
+            start = number
+            break
+    if start is None:
+        return ""
+    end = len(lines)
+    for number in range(start + 1, len(lines) + 1):
+        if lines[number - 1].startswith("## "):
+            end = number - 1
+            break
+    return "L%d-%d" % (start, end)
+
+
+def line_hint(section: str, hint: str) -> str:
+    """The line of the README a claim belongs to.
+
+    A hint that starts with an `@` is the text of the README the claim is
+    about, and the line of its first occurrence is the answer.  Every other
+    hint is the name of the section of the claim, and the range of that
+    section is the answer.  The line number is computed from the README, so
+    that a document that grows does not move the claims away from the
+    sentences they describe.
+    """
+    if hint.startswith("@"):
+        needle = hint[1:]
+        for number, line in enumerate(readme_lines(), start=1):
+            if needle in line:
+                return "L%d" % number
+        return needle
+    heading = SECTIONS.get(section, section)
+    return range_of_the_section(heading) or hint
 
 
 # ------------------------------------------------------------------ numbers --
@@ -76,7 +141,7 @@ claim("Status", "L36-126", "the numbers of the README are the measured ones",
       ("probe", "published_counts"))
 claim("Status", "L10-11", "the four targets of the manifest are the ones of the tests",
       ("port_file", "moon.mod", "supported_targets"))
-claim("Status", "L17", "the graph row of the table ports the three readers",
+claim("Status", "@| Causal graph, d-separation | `dowhy.graph`, `dowhy.causal_graph` |", "the graph row of the table ports the three readers",
       ("up_re", "causal_graph.py", r"re\.match\(r\"\^dag\""),
       ("up", "causal_graph.py", "nx.read_gml"),
       ("up", "causal_graph.py", "read_dot"),
@@ -85,14 +150,14 @@ claim("Status", "L17", "the graph row of the table ports the three readers",
       ("port_file", "src/graph/dot.mbt", "pub fn"),
       ("port_file", "src/graph/daggity_fixture.mbt", "pub fn"),
       ("port_file", "src/causal_model.mbt", "dag"))
-claim("Status", "L18", "the causal model ports the entry point, the refutation, the do operator and the interpreters",
+claim("Status", "@| Causal model | `dowhy.causal_model` |", "the causal model ports the entry point, the refutation, the do operator and the interpreters",
       ("port", r"CausalModel::new"),
       ("port", r"refute_causal_structure"),
       ("port", r"do_operator"),
       ("port_file", "src/interpreters/propensity_balance.mbt", "propensity_balance_interpretation"),
       ("port_file", "src/interpreters/confounder_distribution.mbt", "confounder_distribution_interpretation"),
       ("port_file", "src/interpreters/textual.mbt", "textual_effect_interpretation"))
-claim("Status", "L19", "the identifiers port the backdoor, the frontdoor, the general adjustment, the IV, the mediation and the ID",
+claim("Status", "@| Identification | `dowhy.causal_identifier` |", "the identifiers port the backdoor, the frontdoor, the general adjustment, the IV, the mediation and the ID",
       ("port_file", "src/identifiers/identify.mbt", r"pub fn identify_backdoor"),
       ("port_file", "src/identifiers/identify.mbt", r"pub fn identify_frontdoor"),
       ("port_file", "src/identifiers/identify.mbt", r"pub fn identify_generalized_adjustment_set"),
@@ -103,7 +168,7 @@ claim("Status", "L19", "the identifiers port the backdoor, the frontdoor, the ge
       ("port_file", "src/identifiers/id_identifier.mbt", "pub fn"),
       ("up", "causal_identifier\\auto_identifier.py", "def identify_nie_effect"),
       ("up", "causal_identifier\\auto_identifier.py", "def identify_nde_effect"))
-claim("Status", "L20", "the estimators port the ten estimators and the symbolic ones",
+claim("Status", "@| Estimation | `dowhy.causal_estimators` |", "the estimators port the ten estimators and the symbolic ones",
       ("port_file", "src/causal_model.mbt", r"\"backdoor\.linear_regression\""),
       ("port_file", "src/causal_model.mbt", r"\"backdoor\.generalized_linear_model\""),
       ("port_file", "src/causal_model.mbt", r"\"backdoor\.propensity_score_weighting\""),
@@ -115,7 +180,7 @@ claim("Status", "L20", "the estimators port the ten estimators and the symbolic 
       ("port", r"regression_discontinuity"),
       ("port", r"distance_matching"),
       ("port_file", "src/estimators/symbolic.mbt", "pub fn"))
-claim("Status", "L21", "the refuters port the nine refuters",
+claim("Status", "@| Refutation | `dowhy.causal_refuters` |", "the refuters port the nine refuters",
       ("port", r"refute_bootstrap|bootstrap_refuter"),
       ("port", r"refute_placebo_treatment"),
       ("port", r"data_subset"),
@@ -126,51 +191,51 @@ claim("Status", "L21", "the refuters port the nine refuters",
       ("port", r"refute_evalue|evalue"),
       ("port", r"refute_assess_overlap"),
       ("port", r"refute_causal_structure"))
-claim("Status", "L22", "the datasets port the four data sets and not the two downloaded ones",
+claim("Status", "@| Synthetic data | `dowhy.datasets` |", "the datasets port the four data sets and not the two downloaded ones",
       ("port", r"pub fn linear_dataset"),
       ("port", r"xy_dataset"),
       ("port", r"sales_dataset"),
       ("port_file", "src/datasets/random_graph.mbt", "pub fn"),
       ("up", "datasets.py", "def lalonde_dataset"),
       ("up", "datasets.py", "def sales_dataset"))
-claim("Status", "L23", "the processes port the linear, the quadratic and the cubic process",
+claim("Status", "@| Data generating processes | `dowhy.utils.dgp`", "the processes port the linear, the quadratic and the cubic process",
       ("port_file", "src/datasets/dgp_quadratic.mbt", "generate_quadratic"),
       ("port_file", "src/datasets/dgp_cubic.mbt", "generate_cubic"),
       ("up_re", "utils\\dgps\\quadratic_dgp.py", "class"),
       ("up_re", "utils\\dgps\\cubic_dgp.py", "class"))
-claim("Status", "L24", "the utils package carries the generator of numpy",
+claim("Status", "@| Randomness | the generator of numpy |", "the utils package carries the generator of numpy",
       ("port_file", "src/utils/numpy_random.mbt", "pub fn"),
       ("up", "utils\\api.py", "def parse_state"))
-claim("Status", "L25", "the api package carries the one-hot encoder",
+claim("Status", "@| Categorical encoding | `dowhy.utils.encoding` |", "the api package carries the one-hot encoder",
       ("port", r"one_hot_encode_frame"))
-claim("Status", "L26", "the data_transformers package carries the PCA and the base reducer",
+claim("Status", "@| Dimensionality reduction | `dowhy.data_transformers` |", "the data_transformers package carries the PCA and the base reducer",
       ("port", r"PcaReducer|pca_reducer|reducer"),
       ("port_file", "src/data_transformers/reducer.mbt", "pub fn"))
-claim("Status", "L27", "the do_samplers package carries the three samplers",
+claim("Status", "@| Intervention sampling | `dowhy.do_sampler`", "the do_samplers package carries the three samplers",
       ("port", r"weighting"),
       ("port", r"multivariate_weighting"),
       ("port_file", "src/do_samplers/samplers.mbt", "kernel"),
       ("up", "do_samplers\\mcmc_sampler.py", "pymc"))
-claim("Status", "L28", "the timeseries package carries the graph, the two readers and the shift",
+claim("Status", "@| Time series | `dowhy.timeseries` |", "the timeseries package carries the graph, the two readers and the shift",
       ("port_file", "src/timeseries/temporal_graph.mbt", "TemporalGraph"),
       ("port_file", "src/timeseries/temporal_readers.mbt", "create_graph_from_csv_text"),
       ("port_file", "src/timeseries/temporal_readers.mbt", "create_graph_from_dot_text"),
       ("port_file", "src/timeseries/temporal_shift.mbt", "pub fn"))
-claim("Status", "L29", "the plotting package computes the attributes of the two backends",
+claim("Status", "@| Plotting | `dowhy.utils.plotting`", "the plotting package computes the attributes of the two backends",
       ("port", r"pub fn bar_plot"),
       ("port_file", "src/plotting/graphviz.mbt", "pub fn"),
       ("port_file", "src/plotting/networkx.mbt", "pub fn"))
-claim("Status", "L30", "the cm package carries the PC algorithm with the Fisher-z test",
+claim("Status", "@| Causal discovery | `dowhy.graph_learners` |", "the cm package carries the PC algorithm with the Fisher-z test",
       ("port_file", "src/cm/pc.mbt", "pc_"),
       ("port_file", "src/cm/independence.mbt", "FisherZ"))
-claim("Status", "L31", "the graph learners of GES, CDT and LiNGAM are not ported",
+claim("Status", "@| Causal discovery | `dowhy.graph_learners` (GES, CDT, LiNGAM) |", "the graph learners of GES, CDT and LiNGAM are not ported",
       ("up", "graph_learners\\ges.py", "import_module(full_method_name)"),
       ("up", "graph_learners\\ges.py", "pypi.org/project/ges"),
       ("up", "graph_learners\\cdt.py", "get_library_class_object"),
       ("up", "graph_learners\\lingam.py", "get_library_class_object"))
-claim("Status", "L33", "the causal prediction depends on torch",
+claim("Status", "@| Causal prediction | `dowhy.causal_prediction` |", "the causal prediction depends on torch",
       ("up_tree", "causal_prediction", "torch"))
-claim("Status", "L34", "the notebook verdicts are committed",
+claim("Status", "@| Notebooks | `docs/source/example_notebooks` |", "the notebook verdicts are committed",
       ("note", "_verify/upstream_notebook_verdicts.json"))
 
 # ------------------------------------------------------------ snippets -------
@@ -420,8 +485,47 @@ claim("Status", "L70-79", "the cases of the backdoor identifier are its five fun
 claim("Status", "L81-126", "the notebook verdicts and the audit of the coverage",
       ("probe", "coverage_audit"),
       ("probe", "checker_sources"))
-claim("Development", "L1583-1597", "the gate of the development section is the gate of the repository",
+claim("Verification", "", "the gate of the verification section is the gate of the repository",
       ("probe", "gate_of_the_development_section"))
+
+# ------------------------------------------------- the scope of the release --
+claim("Scope", "", "the causal prediction of the upstream depends on torch",
+      ("up_tree", "causal_prediction", "torch"))
+claim("Scope", "", "the REISZ refuter of the upstream needs the econml package",
+      ("up", "causal_refuters/reisz.py", "from econml.grf._base_grf import BaseGRF"))
+claim("Scope", "", "the discovery libraries of the upstream are loaded by name",
+      ("up", "graph_learners/__init__.py", "import_module"))
+claim("Scope", "", "the command line helpers of the upstream ask a question",
+      ("up", "utils/cli_helpers.py", "def query_yes_no"))
+claim("Scope", "", "the partial linear sensitivity analyzer of the upstream is not ported",
+      ("up", "causal_refuters/partial_linear_sensitivity_analyzer.py", "class"),
+      ("port_absent", r"partial_linear_sensitivity"))
+claim("Scope", "", "the non-parametric sensitivity analyzer of the upstream is not ported",
+      ("up", "causal_refuters/non_parametric_sensitivity_analyzer.py", "class"),
+      ("port_absent", r"non_parametric_sensitivity"))
+claim("Scope", "", "the E-value analysis of the upstream is ported",
+      ("up", "causal_refuters/evalue_sensitivity_analyzer.py", "class EValueSensitivityAnalyzer"),
+      ("port_file", "src/refuters/evalue.mbt", "evalue_sensitivity_analyzer"))
+claim("Scope", "", "the natural direct effect of the upstream is not ported",
+      ("port_absent", r"natural_direct_effect"))
+claim("Scope", "", "the readers of a CSV and of a DOT of the upstream are ported",
+      ("port_file", "src/timeseries/temporal_readers.mbt", "fn create_graph_from_csv_text"),
+      ("port_file", "src/timeseries/temporal_readers.mbt", "fn create_graph_from_dot_text"))
+claim("Scope", "", "the Bayesian Gaussian mixture of the upstream is ported as a density estimator",
+      ("up", "gcm/stochastic_models.py", "BayesianGaussianMixture"),
+      ("port_file", "src/gcm/density_estimators.mbt", "pub struct GaussianMixtureDensityEstimator"))
+claim("Scope", "", "the upstream test file allows the tolerance of the stratification estimator",
+      ("up_test", "causal_estimators/test_propensity_score_stratification_estimator.py", "0.1"),
+      ("port_file", "src/tests/estimator_suites.mbt", "0.1"))
+claim("Scope", "", "the contribution of the root cause of the first sample is the number of the upstream",
+      ("port_file", "src/gcm/anomaly_attribution_test.mbt", "9.628884479119142"))
+claim("Requirements", "", "the floor of the toolchain is the one the workflow of the gate holds",
+      ("port_file", ".github/workflows/check.yml", "MOON_VERSION"))
+claim("Quick start", "", "the example of the README is the one the package ships",
+      ("port_file", "src/examples/quick_start.mbt", "fn main"))
+claim("Quick start", "@the CI compares the run of the example",
+      "the README states the tolerance of the numbers of the example",
+      ("port_file", "_verify/collect_port_measurements.py", "RELATIVE_TOLERANCE"))
 
 # ---------------------------------------------------------------- probes ----
 
@@ -527,16 +631,25 @@ def checker_sources(detail: bool) -> tuple[bool, str]:
 
 def gate_of_the_development_section(detail: bool) -> tuple[bool, str]:
     readme = (ROOT / "README.mbt.md").read_text(encoding="utf-8")
-    for needle in ("moon clean", "moon check --deny-warn", "moon test --deny-warn",
-                   "moon fmt --check", "typos"):
-        if needle not in readme:
-            return False, "the development section has lost: " + needle
     workflow = (ROOT / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
+    # The commands of the gate are the ones the workflow of the check runs, and
+    # the verification section of the README names the same ones. A command
+    # that the workflow runs and the README does not name is a claim the
+    # document does not make; a command the README names and the workflow
+    # does not run is a claim the gate does not keep.
     for needle in ("moon clean", "moon check --target", "moon test --target",
-                   "moon fmt --check", "typos"):
+                   "moon build --target all --release", "moon fmt --check",
+                   "typos", "moon run src/examples",
+                   "collect_port_measurements.py"):
+        if needle not in readme:
+            return False, "the verification section has lost: " + needle
         if needle not in workflow:
             return False, "the workflow of the gate has lost: " + needle
-    return True, "the development section names the commands of the gate, and the workflow of the gate runs them"
+    for needle in ("moon check --target native", "moon check --target wasm-gc",
+                   "moon test --target native", "moon test --target js"):
+        if needle not in readme:
+            return False, "the verification section does not name: " + needle
+    return True, "the verification section names the commands of the gate, and the workflow of the gate runs them"
 
 
 PROBES = {
@@ -606,12 +719,24 @@ def _check_of(kind: str, arguments: tuple) -> tuple[bool, str]:
         if "break" not in body:
             return False, "the frontdoor identification does not break"
         return True, ""
+    if kind == "up_test":
+        relative, needle = arguments
+        path = UPSTREAM_TESTS / relative
+        if not path.exists():
+            return False, "the upstream holds no test file %s" % relative
+        return (True, "") if needle in read(path) else (False, "%s does not hold %r" % (relative, needle))
     if kind == "port":
         pattern = arguments[0]
         for path in sorted(SRC.rglob("*.mbt")):
             if re.search(pattern, read(path)):
                 return True, ""
         return False, "the tree of the port does not match %r" % pattern
+    if kind == "port_absent":
+        pattern = arguments[0]
+        for path in sorted(SRC.rglob("*.mbt")):
+            if re.search(pattern, read(path)):
+                return False, "the tree of the port matches %r in %s" % (pattern, path)
+        return True, ""
     if kind == "port_file":
         relative, pattern = arguments
         path = ROOT / relative
@@ -655,7 +780,10 @@ def render_table() -> str:
             kind = KINDS.get(check[0], check[0])
             if kind not in evidence:
                 evidence.append(kind)
-        lines.append("| %d | %s | %s | %s |" % (number, line, statement, "; ".join(evidence)))
+        lines.append(
+            "| %d | %s | %s | %s |"
+            % (number, line_hint(name, line), statement, "; ".join(evidence))
+        )
     lines.append("")
     lines.append("The claims in the table: %d" % len(CLAIMS))
     lines.append("")
@@ -679,11 +807,14 @@ def main() -> int:
             if not passed:
                 ok = False
                 reasons.append(reason)
-        if arguments.falsify and section == "Status" and line == "L10-11":
+        if arguments.falsify and section == "Status" and "four targets" in statement:
             ok = False
             reasons.append("the falsifying run requires a failure")
         outcome = "PASS" if ok else "FAIL"
-        print("%s %-3d %-21s %-11s %s" % (outcome, checked, section, line, statement))
+        print(
+            "%s %-3d %-21s %-11s %s"
+            % (outcome, checked, section, line_hint(section, line), statement)
+        )
         if not ok:
             for reason in reasons:
                 print("        " + reason)

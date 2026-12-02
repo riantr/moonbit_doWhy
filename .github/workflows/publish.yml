@@ -29,7 +29,7 @@ jobs:
       # sensitive to the formatter of the version, so the gate has to run the
       # pinned one: installing "latest" would make the release depend on
       # whatever the toolchain does that week.
-      MOON_VERSION: 0.1.20261028
+      MOON_VERSION: 0.1.20261126
 
     steps:
       - uses: actions/checkout@v4
@@ -115,11 +115,35 @@ jobs:
 
       - name: Test package (all 4 backends, --deny-warn)
         run: |
+          set -o pipefail
+          # The line that counts the cases is written on one of the two
+          # streams of the toolchain, and which one it is depends on the
+          # backend, so both of them are captured.  The logs are written into
+          # the temporary directory of the runner and not into the tree,
+          # because the gate scans the tree for typos.
           for target in native wasm wasm-gc js; do
             echo "::group::moon test --target $target --deny-warn"
-            moon test --target "$target" --deny-warn
+            moon test --target "$target" --deny-warn 2>&1 | tee "$RUNNER_TEMP/test-$target.log"
             echo "::endgroup::"
           done
+
+      # The release build of the four targets: the debug build of the gate
+      # does not catch the errors that only the optimiser catches.
+      - name: Build package (all 4 backends, --release)
+        run: moon build --target all --release
+
+      # The output of the example is a number the README publishes, and the
+      # log of the run of the example is where the measurement of it lives.
+      - name: Run the example
+        run: |
+          set -o pipefail
+          moon run src/examples 2>&1 | tee "$RUNNER_TEMP/example.log"
+
+      # The number of the test cases is a number the README publishes too.
+      # The logs of the run of the toolchain are the measurement of it, and
+      # the artefact of the repository has to agree with them.
+      - name: Check the measurements of the port against the run
+        run: python3 _verify/collect_port_measurements.py --logs "$RUNNER_TEMP"
 
       - name: Check formatting
         run: moon fmt --check

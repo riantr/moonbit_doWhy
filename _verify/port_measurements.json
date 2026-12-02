@@ -1,0 +1,30 @@
+{
+  "example": {
+    "adjustment_set": "W0",
+    "ate": 10.000174715908704,
+    "confidence_interval_lower": 9.99889772462138,
+    "confidence_interval_upper": 10.00145170719603
+  },
+  "targets": {
+    "js": {
+      "failed": 0,
+      "passed": 889,
+      "total": 889
+    },
+    "native": {
+      "failed": 0,
+      "passed": 889,
+      "total": 889
+    },
+    "wasm": {
+      "failed": 0,
+      "passed": 889,
+      "total": 889
+    },
+    "wasm-gc": {
+      "failed": 0,
+      "passed": 889,
+      "total": 889
+    }
+  }
+}

@@ -12,6 +12,12 @@ The check therefore does two things:
    them to be that version.
 
 It exits 1 and prints the offending lines when they disagree.
+
+The README names the version of the toolchain it is written against and the
+version of the upstream it is a port of, and those are not releases of this
+package. So the check requires two things: the badge of the registry names the
+version of the manifest, and every version of the family of the manifest that
+the README names is the version of the manifest.
 """
 
 from __future__ import annotations
@@ -45,6 +51,21 @@ def readme_versions(text: str) -> list[tuple[int, str, str]]:
     return found
 
 
+def family(version: str) -> str:
+    """The family of a version: its major and its minor part.
+
+    The README names the version of the toolchain it is written against and
+    the version of the upstream it is a port of, and those are not releases
+    of this package. A release of this package is a version of the family of
+    the manifest, and every one of them has to be the version of the
+    manifest.
+    """
+    parts = version.split(".")
+    if len(parts) < 2:
+        return version
+    return ".".join(parts[:2])
+
+
 def main() -> int:
     version = manifest_version()
     text = README.read_text(encoding="utf-8")
@@ -54,7 +75,19 @@ def main() -> int:
         print(f"README does not mention any version; expected v{version}.")
         return 1
 
-    stale = [item for item in mentions if item[2] != version]
+    # The badge is the link that points at the release of the registry, so it
+    # has to name the version of the manifest whatever the rest of the
+    # document says.
+    badge = [item for item in mentions if "mooncakes.io/assets/badge" in text.splitlines()[item[0] - 1]]
+    if not badge:
+        print("README holds no badge of the registry; the version is not linked.")
+        return 1
+    for number, token, found in badge:
+        if found != version:
+            print(f"README.mbt.md:{number}: the badge names {token}, expected v{version}")
+            return 1
+
+    stale = [item for item in mentions if family(item[2]) == family(version) and item[2] != version]
     if stale:
         print(f"moon.mod is at {version}, the README disagrees:")
         for number, token, found in stale:
