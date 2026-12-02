@@ -516,6 +516,9 @@ claim("Verification", "", "the check of the summary of the package holds the des
       ("port_file", ".github/scripts/check_readme_sync.py", r"a summary holds"),
       ("port_file", ".github/scripts/check_readme_sync.py",
        r"a README without a version and a description of another version of the upstream"))
+claim("Verification", "", "every number of the README is bound to a measurement or named with the reason why it is not one",
+      ("port_file", "_verify/check_number_coverage.py", r"neither a measurement nor named"),
+      ("port_file", "_verify/check_number_coverage.py", r"names nothing of the README any more"))
 
 # ------------------------------------------------- the scope of the release --
 claim("Scope", "", "the causal prediction of the upstream depends on torch",

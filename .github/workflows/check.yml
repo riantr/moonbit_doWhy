@@ -124,3 +124,11 @@ jobs:
       # artefact that holds it, and requires the documents to state it.
       - name: Check the published counts against the measurements
         run: python3 _verify/check_published_counts.py
+
+      # Every number of the README is either a measurement or a property of
+      # somebody else. The script requires the numbers that are measurements to
+      # be bound to a claim of the checker above, and the numbers that are not
+      # to be named in a table with the reason why they are not measurements.
+      # A number that is neither is a number that drifts without a warning.
+      - name: Check every number of the README is bound or named
+        run: python3 _verify/check_number_coverage.py

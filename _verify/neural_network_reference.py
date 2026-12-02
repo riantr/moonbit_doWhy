@@ -20,8 +20,22 @@ the other, which moves the last bits of the result.
 Run: python _verify/neural_network_reference.py
 """
 
+import os
+import sys
+
 import numpy as np
 from sklearn.neural_network import MLPRegressor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from agreement import report  # noqa: E402
+
+# The published forms of the agreement of the port with scikit-learn. The
+# README states them, the checker of the published counts reads them from this
+# file, and every run of this script compares them with the measurement of the
+# run.
+PUBLISHED_LOSS_AGREEMENT = "3.6e-15"
+PUBLISHED_GRADIENT_AGREEMENT = "1.8e-15"
 
 # The fixture of the port: the sizes of the layers, the covariates, the outcome,
 # the penalty of the weights and the parameters.
@@ -167,9 +181,15 @@ def main():
     print("the difference between scikit-learn and the port")
     print("=" * 78)
     print("loss: sklearn {!r} port {!r}".format(loss, PORT_LOSS))
-    print("loss difference = {!r}".format(abs(loss - PORT_LOSS)))
-    difference = np.max(np.abs(np.asarray(gradient) - np.asarray(PORT_GRADIENT)))
-    print("gradient difference = {!r}".format(difference))
+    loss_difference = abs(loss - PORT_LOSS)
+    difference = float(np.max(np.abs(np.asarray(gradient) - np.asarray(PORT_GRADIENT))))
+    if not report(
+        "difference of the loss", loss_difference, PUBLISHED_LOSS_AGREEMENT
+    ) or not report(
+        "difference of the gradient", difference, PUBLISHED_GRADIENT_AGREEMENT
+    ):
+        print("THE MEASUREMENT AND THE PUBLISHED NUMBER DIFFER")
+        return 1
     print("the loss of the fixture of the script = {!r}".format(SKLEARN_LOSS))
     if abs(loss - SKLEARN_LOSS) > TOLERANCE:
         print("THE SCRIPT AND SCIKIT-LEARN DISAGREE")

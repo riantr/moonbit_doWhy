@@ -53,9 +53,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from agreement import digits  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -206,6 +211,24 @@ def rows_of_the_table_of_the_graphs() -> int:
     if inner.strip() and not inner.strip().endswith(","):
         rows += 1
     return rows
+
+
+def the_functions_of_the_upstream_of_the_identifier() -> int:
+    """The number of the test functions of the upstream the port loops over.
+
+    The table `LOOPED` of the script of the coverage holds, for every file of
+    the upstream whose cases pytest collects out of a parametrized fixture, the
+    number of the test functions of the upstream that the loops of the port
+    mirror.
+    """
+    path = HERE / "upstream_test_coverage.py"
+    if not path.exists():
+        raise SystemExit("the file %s is missing" % path)
+    text = path.read_text(encoding="utf-8")
+    found = re.search(r'"backdoor_cases",\s*(\d+)', text)
+    if found is None:
+        raise SystemExit("the file %s holds no table of the loops" % path)
+    return int(found.group(1))
 
 
 def entries_of_a_table_of_the_script(script: str, table: str) -> int:
@@ -936,6 +959,93 @@ def measurements() -> dict[str, int]:
     measured["the estimate of the sentence of the upstream"] = upstream_interpreter()[
         "estimate"
     ]
+    # The difference of the two numbers of the sentence is the difference of
+    # the two measurements, so it is measured and not typed. The document
+    # publishes it with the digits of the published form of a number.
+    measured["the difference of the two numbers of the sentence"] = float(
+        digits(
+            abs(
+                float(measured["the estimate of the sentence of the port"])
+                - float(measured["the estimate of the sentence of the upstream"])
+            ),
+            2,
+        )
+    )
+    # The number of the cases the file of the backdoor identifier of the
+    # upstream holds is the product of the number of its test functions and the
+    # number of the graphs of its fixture, which is the table of the port.
+    measured["the cases of the file of the backdoor identifier of the upstream"] = (
+        the_functions_of_the_upstream_of_the_identifier()
+        * measured["the graphs of the table of the backdoor identifier"]
+    )
+    # The tolerances the tests of the port assert with, and the constants of
+    # the port that the documents publish.
+    measured["the tolerance of the rows of the upstream"] = a_number_of_a_file(
+        PORT / "tests" / "upstream_rows.mbt",
+        r"UPSTREAM_ROWS_TOLERANCE : Double = ([0-9.eE+-]+)",
+    )
+    measured["the normalisation of the median absolute deviation"] = a_number_of_a_file(
+        PORT / "gcm" / "anomaly.mbt",
+        r"ANOMALY_MAD_NORMALISATION : Double = ([0-9.]+)",
+    )
+    measured["the error of the overlap objective of the upstream"] = a_number_of_a_file(
+        PORT / "overrule" / "overrule_test.mbt",
+        r"overlap_objective\(\) - ([0-9.]+)\)",
+    )
+    measured["the cutoff of the distribution of the sales set"] = a_number_of_a_file(
+        PORT / "datasets" / "sales.mbt",
+        r"probability of the distribution is below ([0-9.eE+-]+)",
+    )
+    measured["the relative error of the kernel test"] = a_number_of_a_file(
+        PORT / "gcm" / "kernel.mbt",
+        r"conditional test is off by `([0-9.eE+-]+)`",
+    )
+    # The agreements the reference scripts measure on the fixtures of the port.
+    # The scripts carry the published form of their measurement as a constant
+    # and compare it with the measurement of their run, so the constant is the
+    # measurement as far as the checker of the counts is concerned.
+    measured["the agreement of the support vector machine with scikit-learn"] = (
+        a_number_of_a_file(
+            HERE / "support_vector_machine_reference.py",
+            r'PUBLISHED_AGREEMENT = "([0-9.eE+-]+)"',
+        )
+    )
+    measured["the agreement of the loss of the network with scikit-learn"] = (
+        a_number_of_a_file(
+            HERE / "neural_network_reference.py",
+            r'PUBLISHED_LOSS_AGREEMENT = "([0-9.eE+-]+)"',
+        )
+    )
+    measured["the agreement of the gradient of the network with scikit-learn"] = (
+        a_number_of_a_file(
+            HERE / "neural_network_reference.py",
+            r'PUBLISHED_GRADIENT_AGREEMENT = "([0-9.eE+-]+)"',
+        )
+    )
+    measured["the variance of the target of the intrinsic causal influence"] = (
+        a_number_of_a_file(
+            HERE / "gcm_intrinsic_influence_reference.py",
+            r'PUBLISHED_VARIANCE = "([0-9.]+)"',
+        )
+    )
+    measured["the contribution of the upstream to X0"] = a_number_of_a_file(
+        HERE / "gcm_intrinsic_influence_reference.py",
+        r'PUBLISHED_X0 = "([0-9.]+)"',
+    )
+    measured["the contribution of the upstream to X2"] = a_number_of_a_file(
+        HERE / "gcm_intrinsic_influence_reference.py",
+        r'PUBLISHED_X2 = "([0-9.]+)"',
+    )
+    # The contributions of the port are the constants of the assertions of its
+    # test: the test fails when the port computes another number.
+    measured["the contribution of the port to X0"] = a_number_of_a_file(
+        PORT / "gcm" / "intrinsic_influence_test.mbt",
+        r"\(of_x0 - ([0-9.]+)\)\.abs\(\) <= 0\.001",
+    )
+    measured["the contribution of the port to X2"] = a_number_of_a_file(
+        PORT / "gcm" / "intrinsic_influence_test.mbt",
+        r"\(of_x2 - ([0-9.]+)\)\.abs\(\) <= 0\.001",
+    )
     return measured
 
 
@@ -1918,6 +2028,96 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the estimate of the sentence of the upstream",
         r"the sentence of the upstream holds\s+`([0-9.]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the difference of the two numbers of the sentence",
+        r"they differ by `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the floor of the toolchain of the gate",
+        r"built and tested with `moon ([0-9.]+)`",
+    ),
+    (
+        "AGENTS.md",
+        "the floor of the toolchain of the gate",
+        r"built and tested with `moon ([0-9.]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the cases pytest collects in the upstream",
+        r"so the (\d+) are the cases the port has to mirror",
+    ),
+    (
+        "README.mbt.md",
+        "the tolerance of the rows of the upstream",
+        r"they differ by less than `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the cases of the file of the backdoor identifier of the upstream",
+        r"pytest collects (\d+) times",
+    ),
+    (
+        "README.mbt.md",
+        "the normalisation of the median absolute deviation",
+        r"The divisor is `([0-9.]+)`, so the deviation of the port",
+    ),
+    (
+        "README.mbt.md",
+        "the error of the overlap objective of the upstream",
+        r"the upstream: `([0-9.]+)` on the fixture of the upstream test file",
+    ),
+    (
+        "README.mbt.md",
+        "the cutoff of the distribution of the sales set",
+        r"the probability of the distribution is below `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the relative error of the kernel test",
+        r"a relative error of `([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the support vector machine with scikit-learn",
+        r"agree to `([0-9.eE+-]+)` on the fixture of the reference script",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the loss of the network with scikit-learn",
+        r"they agree to `([0-9.eE+-]+)` and to",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the gradient of the network with scikit-learn",
+        r"and to `([0-9.eE+-]+)` on the fixture",
+    ),
+    (
+        "README.mbt.md",
+        "the variance of the target of the intrinsic causal influence",
+        r"the variance of the target is `([0-9.]+)` in both",
+    ),
+    (
+        "README.mbt.md",
+        "the contribution of the upstream to X0",
+        r"the upstream contributes `([0-9.]+)` to `X0`",
+    ),
+    (
+        "README.mbt.md",
+        "the contribution of the upstream to X2",
+        r"and `([0-9.]+)` to `X2`",
+    ),
+    (
+        "README.mbt.md",
+        "the contribution of the port to X0",
+        r"the port `([0-9.]+)` and",
+    ),
+    (
+        "README.mbt.md",
+        "the contribution of the port to X2",
+        r"the port `[0-9.]+` and `([0-9.]+)`",
     ),
 ]
 

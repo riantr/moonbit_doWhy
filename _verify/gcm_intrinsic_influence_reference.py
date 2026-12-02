@@ -31,9 +31,17 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import upstream_gcm  # noqa: E402
+from agreement import report_with_decimals  # noqa: E402
 from upstream_gcm import load, upstream_root  # noqa: E402
 
 MASK64 = (1 << 64) - 1
+
+# The published forms of the numbers of the upstream on this fixture. The README
+# states them, the checker of the published counts reads them from this file,
+# and every run of this script compares them with the measurement of the run.
+PUBLISHED_VARIANCE = "5.7182810415575"
+PUBLISHED_X0 = "0.772"
+PUBLISHED_X2 = "3.948"
 
 
 def stub_causal_model() -> None:
@@ -260,7 +268,27 @@ def main() -> None:
     for key in ("X0", "X1", "X2", "X3"):
         print(f"  {key} = {contributions[key]:.12f}")
     print(f"  sum = {sum(contributions[key] for key in contributions):.12f}")
-    print(f"  variance = {np.var(data['X3'].to_numpy()):.12f}")
+    variance = float(np.var(data["X3"].to_numpy()))
+    print(f"  variance = {variance:.12f}")
+    if (
+        not report_with_decimals(
+            "variance of the target", variance, PUBLISHED_VARIANCE, 13
+        )
+        or not report_with_decimals(
+            "contribution of the upstream to X0",
+            float(contributions["X0"]),
+            PUBLISHED_X0,
+            3,
+        )
+        or not report_with_decimals(
+            "contribution of the upstream to X2",
+            float(contributions["X2"]),
+            PUBLISHED_X2,
+            3,
+        )
+    ):
+        print("THE MEASUREMENT AND THE PUBLISHED NUMBER DIFFER")
+        raise SystemExit(1)
 
     np.random.seed(SEED)
     contributions_approx = influence.intrinsic_causal_influence(

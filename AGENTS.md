@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **84 claims** of the README
+  `_verify/audit_readme.py` encodes the **85 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2421,6 +2421,34 @@ README makes, so they are tracked in the repository:
   argument `--falsify` of the check requires the documents to state a wrong
   number, so that a run of it proves that the check fails when the documents
   drift.
+- **Every number of a document is bound to a measurement or named with the reason
+  why it is not one.** The README publishes a number of numbers, and every one
+  of them is either a **measurement** -- a number that the checker of the
+  published counts reads from the tree of the port or from an artefact of the
+  repository -- or a **property of somebody else**, like the version of the
+  upstream, the convention of numpy or the year of a paper. The script
+  `_verify/check_number_coverage.py` reads every number of the README and
+  requires the numbers of the first kind to be covered by a claim of the
+  checker and the numbers of the second kind to be named in its table of the
+  exemptions, with the reason why they are not measurements. A number that is
+  neither is a number that drifts without a warning. It is a step of the gate,
+  and its `--falsify` mode adds a number that no claim covers and removes an
+  exemption, and the check has to go red both times.
+  The rule for a new number of the README: bind it to the tree or to an
+  artefact of the repository, or name it in the table of the exemptions with
+  the reason why it is not a measurement. A number that is neither is a defect.
+- **The digits of an agreement the reference scripts measure are constants of the
+  scripts.** The port and the upstream do not agree exactly on every number --
+  the dual of a loss that is not strictly convex, the order of the summations
+  of a gradient and the folds of a cross validation all move the last digits of
+  a result -- and the documents publish the digits of the difference. The
+  reference script that measures the agreement carries the published form of
+  its measurement as a constant and compares it with the measurement of every
+  run, so the constant is verified by the script and the checker of the
+  published counts reads the constant and requires the document to state it.
+  The form of the digits is the one of the module `_verify/agreement.py`: the
+  number with the significant digits the document publishes and the exponent of
+  one digit, so `6.9e-8` and not `6.9e-08`.
 - **The digits of an agreement between the port and the upstream are a
   measurement of the arithmetic of the port, and a measurement that no script
   of the repository produces goes stale without a warning.** The release of

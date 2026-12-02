@@ -10,14 +10,21 @@ the ones of the port.
 The two do not agree exactly: the dual of the epsilon insensitive loss is not
 strictly convex, so two solvers of the same tolerance reach a nearby but not
 identical point of the tube. The tolerance of the solver of scikit-learn is
-one thousandth, and the two solvers land within about `7e-8` of each other on
+one thousandth, and the two solvers land within about `6.9e-8` of each other on
 the fixture below, which is the order of the last bits of the double.
 
 Run: python _verify/support_vector_machine_reference.py
 """
 
+import os
+import sys
+
 import numpy as np
 from sklearn.svm import SVR
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from agreement import report  # noqa: E402
 
 # The fixture of the port: forty rows, two features and the outcome.
 N = 40
@@ -31,6 +38,11 @@ Y = np.array([2.0 * x0 - 1.5 * x1 + 0.1 * (i % 3) for i, (x0, x1) in enumerate(X
 
 C = 1.0
 EPSILON = 0.2
+
+# The published form of the agreement of the port with scikit-learn. The README
+# states it, the checker of the published counts reads it from this file, and
+# every run of this script compares it with the measurement of the run.
+PUBLISHED_AGREEMENT = "6.9e-8"
 
 # The predictions and the bias the port produces for the fixture above.
 PORT_PREDICTION = [
@@ -103,7 +115,12 @@ def main() -> int:
     port = np.asarray(PORT_PREDICTION)
     print("the bias: scikit-learn {!r} port {!r}".format(model.intercept_[0], PORT_BIAS))
     print("the bias difference = {!r}".format(abs(model.intercept_[0] - PORT_BIAS)))
-    print("the largest difference of the predictions = {!r}".format(np.max(np.abs(prediction - port))))
+    difference = float(np.max(np.abs(prediction - port)))
+    if not report(
+        "largest difference of the predictions", difference, PUBLISHED_AGREEMENT
+    ):
+        print("THE MEASUREMENT AND THE PUBLISHED NUMBER DIFFER")
+        return 1
     print("the rmse of scikit-learn = {!r}".format(np.sqrt(np.mean((prediction - Y) ** 2))))
     print("the rmse of the port = {!r}".format(np.sqrt(np.mean((port - Y) ** 2))))
     return 0

@@ -5,6 +5,59 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.104] - 2026-12-03
+
+### Added
+
+- **Every number of the README is bound to a measurement or named with the
+  reason why it is not one.** The script `_verify/check_number_coverage.py`
+  reads every number of the README and requires it to be one of two things: a
+  **measurement**, which the checker of the published counts reads from the
+  tree of the port or from an artefact of the repository, or a **property of
+  somebody else** -- the version of the upstream, the convention of numpy, the
+  year of a paper -- which the script names in a table with the reason why it
+  is not a measurement of the port. A number that is neither is a number that
+  drifts without a warning. The numbers of a fenced code block are the code of
+  the port and not numbers the document publishes, so they are skipped. The
+  script is a step of the gate of both workflows, and its `--falsify` mode
+  adds a number that no claim covers and removes an exemption, and the check
+  goes red both times.
+
+### Changed
+
+- **Eighteen numbers of the README are bound to the tree or to a script now.**
+  The checker of the published counts reads them again: the version of the
+  toolchain of the gate, the 635 cases of the upstream and the 95 cases the
+  file of the backdoor identifier of the upstream holds, the tolerance of the
+  rows of the upstream, the divisor of the median absolute deviation, the
+  error of the overlap objective of the upstream, the cutoff of the
+  distribution of the sales set, the relative error of the kernel test, the
+  agreement of the support vector machine with scikit-learn, the agreement of
+  the loss and of the gradient of the network with scikit-learn, the variance
+  of the target and the contributions of the intrinsic causal influence, and
+  the difference of the two numbers of the sentence of the port.
+- **The digits of an agreement the reference scripts measure are constants of
+  the scripts.** The reference script of the support vector machine, the one of
+  the neural network and the one of the intrinsic causal influence carry the
+  published form of their measurement as a constant and compare it with the
+  measurement of every run, so the constant is verified by the script and the
+  checker of the published counts reads the constant and requires the document
+  to state it. The form of the digits is the one of the new module
+  `_verify/agreement.py`: the number with the significant digits the document
+  publishes and the exponent of one digit, so `6.9e-8` and not `6.9e-08`.
+
+### Fixed
+
+- **The docstring of the reference script of the support vector machine held a
+  stale digit.** It said that the two solvers land within about `7e-8` of each
+  other, and the measurement of the script is `6.88112580249367e-08`, which the
+  document publishes as `6.9e-8`. The docstring states the published form now.
+- **The test of the intrinsic causal influence did not assert the
+  contributions the README publishes.** The README publishes the contributions
+  of the port on its fixture -- `0.856` for `X0` and `4.176` for `X2` -- and
+  nothing in the tree held them, so they could drift without a warning. The
+  test asserts them now, with the tolerance of the rounding of the digits.
+
 ## [0.0.103] - 2026-12-03
 
 ### Changed

@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.103.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.104.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -1706,6 +1706,7 @@ moon fmt --check
 typos
 python3 .github/scripts/check_readme_sync.py
 python3 _verify/check_published_counts.py
+python3 _verify/check_number_coverage.py
 ```
 
 A warning is a failure: every step of the toolchain runs with `--deny-warn`.
@@ -1749,6 +1750,15 @@ one of the four backends passes its 889 tests.
   description is the summary on the page of the registry, and the list of the
   features is the table of the section [Status](#status), so the description
   has to stay a summary.
+- **The numbers of this document.** The script
+  `_verify/check_number_coverage.py` reads every number of this document and
+  requires it to be one of two things: a **measurement**, which the checker of
+  the published counts binds to the tree of the port or to an artefact of the
+  repository, or a **property of somebody else** -- the version of the
+  upstream, the convention of numpy, the year of a paper -- which the script
+  names in a table with the reason why it is not a measurement of the port. A
+  number that is neither is a number that drifts without a warning, and the
+  script is red about it.
 
 The cross-package tests live in `src/tests/` rather than inside the
 implementation packages, so that a published package never carries a test-only

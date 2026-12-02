@@ -275,6 +275,12 @@ test "the intrinsic causal influence of a chain is the variance of the noise of 
   assert_true(of_x1.abs() <= 0.05)
   assert_true((of_x2 - 4.0).abs() <= 0.5)
   assert_true((of_x3 - 1.0).abs() <= 0.25)
+  // The contributions of the port on its own fixture. The README publishes
+  // them next to the ones of the upstream, which are different numbers, because
+  // the two draw their noise with different generators. The checker of the
+  // published counts reads them from this file, so that they cannot drift.
+  assert_true((of_x0 - 0.856).abs() <= 0.001)
+  assert_true((of_x2 - 4.176).abs() <= 0.001)
   // The contributions add up to the variance of the target.
   let variance = @utils.var_pop(data.numeric("X3"))
   assert_true((of_x0 + of_x1 + of_x2 + of_x3 - variance).abs() <= 0.5)

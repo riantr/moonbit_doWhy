@@ -1,5 +1,5 @@
 {
- "claims": 84,
+ "claims": 85,
  "failures": [],
  "sections": {
   "Differences": 16,
@@ -9,6 +9,6 @@
   "Requirements": 1,
   "Scope": 12,
   "Status": 24,
-  "Verification": 2
+  "Verification": 3
  }
 }
