@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.117] - 2026-12-03
+
+### Changed
+
+- **The blind spot of the audit of the README is a number the document
+  publishes.** The sentences of the README that no claim of the audit names
+  and that hold no bound number are the blind spot of the audit: no check of
+  the repository goes red when the upstream or the tree moves away from them.
+  The release measures the blind spot and publishes it. The script
+  `_verify/readme_sentences.py` splits the document into sentences and counts
+  the ones a claim names, the ones a number binds and the ones that are bound
+  by neither; the script `_verify/check_readme_sentences.py` measures the
+  coverage again and requires the artefact `_verify/readme_sentences.json` to
+  hold the measurement, so a sentence that nobody binds is a diff of the
+  artefact and not a silent change. MEASURED: 425 of the 656 sentences of the
+  document are bound by neither a claim of the audit nor a number of the
+  checker of the counts, and the checker of the published counts requires the
+  document to state that number, so the blind spot cannot grow without the
+  document saying so.
+- **The gate runs the new check.** The two workflows of the repository gained
+  the step, the verification section of the README names it, and the claim of
+  the audit that holds the commands of the gate holds it as well.
+- **The audit holds 128 claims instead of 125.** The three new claims name the
+  three sentences of the new paragraph of the verification section.
+
 ## [0.0.116] - 2026-12-03
 
 ### Changed

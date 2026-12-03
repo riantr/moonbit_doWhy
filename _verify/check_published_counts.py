@@ -1317,6 +1317,16 @@ def measurements() -> dict[str, int]:
         PORT / "gcm" / "intrinsic_influence_test.mbt",
         r"\(of_x2 - ([0-9.]+)\)\.abs\(\) <= 0\.001",
     )
+    # The blind spot of the audit of the document: the sentences that no claim
+    # of the audit names and that hold no number of the checker of the counts.
+    # The measurement is the one of `_verify/readme_sentences.py`, and the
+    # import is a local one, because the module of the sentences imports the
+    # module of the numbers, which imports this one.
+    from readme_sentences import coverage
+
+    measured["the sentences of the README that no claim names"] = coverage()[
+        "bound_by_neither"
+    ]
     return measured
 
 
@@ -2497,6 +2507,11 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the simulations of the estimator suite",
         r"(?:with |and )([a-z]+) (?:bootstrap )?simulations",
+    ),
+    (
+        "README.mbt.md",
+        "the sentences of the README that no claim names",
+        r"(\d+) of the sentences of this document are bound by neither",
     ),
 ]
 

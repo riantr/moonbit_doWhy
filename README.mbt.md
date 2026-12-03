@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.116.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.117.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -1788,6 +1788,7 @@ typos
 python3 .github/scripts/check_readme_sync.py
 python3 _verify/check_published_counts.py
 python3 _verify/check_number_coverage.py
+python3 _verify/check_readme_sentences.py
 ```
 
 A warning is a failure: the check and the test of every backend run with
@@ -1836,6 +1837,17 @@ one of the four backends passes its 890 tests.
   checkout to hold every one of them, so a module of an older version of the
   upstream is reported. It reads the upstream out of an absolute path, so it
   runs on the machine of the repository and not on the runner of the CI.
+- **The blind spot of the audit.** The script `_verify/readme_sentences.py`
+  splits this document into sentences and counts the ones that a claim of the
+  audit names, the ones that a number of the checker of the counts binds and
+  the ones that are bound by neither. The script
+  `_verify/check_readme_sentences.py` measures the coverage again and requires
+  the artefact of the repository to hold the measurement, so a sentence that
+  nobody binds is a diff of the artefact and not a silent change. MEASURED: 425
+  of the sentences of this document are bound by neither a claim of the audit
+  nor a number of the checker of the counts, and the checker of the published
+  counts requires this document to state that number, so the blind spot cannot
+  grow without a number of the document that says so.
 - **The reference numbers of the upstream.** The scripts under `_verify/` that
   run the upstream need its checkout beside the repository, so they run on the
   machine of the repository and not on the runner of the CI. The CI reads the

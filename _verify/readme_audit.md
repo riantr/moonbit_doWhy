@@ -102,107 +102,110 @@ claim below and checks it against the side it describes.
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
 | 71 | L1768 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
-| 72 | L1844 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
-| 73 | L1839 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
-| 74 | L1855 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
-| 75 | L1867 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
+| 72 | L1856 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
+| 73 | L1841 | the coverage of the sentences of the document is measured | one file of the port matches the pattern |
+| 74 | L1844 | the artefact of the repository holds the measurement of the coverage | one file of the port matches the pattern |
+| 75 | L1847 | the blind spot of the audit is a number the document publishes | one file of the port matches the pattern |
+| 76 | L1851 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
+| 77 | L1867 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
+| 78 | L1879 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
 ## Scope
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 76 | L30 | the causal prediction of the upstream depends on torch | a file of the upstream matches the pattern |
-| 77 | L38 | the REISZ refuter of the upstream needs the econml package | the source of the upstream holds the text |
-| 78 | L32 | the discovery libraries of the upstream are loaded by name | the source of the upstream holds the text |
-| 79 | L50 | the command line helpers of the upstream ask a question | the source of the upstream holds the text |
-| 80 | L40 | the partial linear sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
-| 81 | L40 | the non-parametric sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
-| 82 | L41 | the E-value analysis of the upstream is ported | the source of the upstream holds the text; one file of the port matches the pattern |
-| 83 | L43 | the natural direct effect of the upstream is not ported | the tree of the port holds no match of the pattern |
-| 84 | L80 | the readers of a CSV and of a DOT of the upstream are ported | one file of the port matches the pattern |
-| 85 | L640 | the Bayesian Gaussian mixture of the upstream is ported as a density estimator | the source of the upstream holds the text; one file of the port matches the pattern |
-| 86 | L363 | the upstream test file allows the tolerance of the stratification estimator | a test file of the upstream holds the text; one file of the port matches the pattern |
-| 87 | L675 | the contribution of the root cause of the first sample is the number of the upstream | one file of the port matches the pattern |
+| 79 | L30 | the causal prediction of the upstream depends on torch | a file of the upstream matches the pattern |
+| 80 | L38 | the REISZ refuter of the upstream needs the econml package | the source of the upstream holds the text |
+| 81 | L32 | the discovery libraries of the upstream are loaded by name | the source of the upstream holds the text |
+| 82 | L50 | the command line helpers of the upstream ask a question | the source of the upstream holds the text |
+| 83 | L40 | the partial linear sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
+| 84 | L40 | the non-parametric sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
+| 85 | L41 | the E-value analysis of the upstream is ported | the source of the upstream holds the text; one file of the port matches the pattern |
+| 86 | L43 | the natural direct effect of the upstream is not ported | the tree of the port holds no match of the pattern |
+| 87 | L80 | the readers of a CSV and of a DOT of the upstream are ported | one file of the port matches the pattern |
+| 88 | L640 | the Bayesian Gaussian mixture of the upstream is ported as a density estimator | the source of the upstream holds the text; one file of the port matches the pattern |
+| 89 | L363 | the upstream test file allows the tolerance of the stratification estimator | a test file of the upstream holds the text; one file of the port matches the pattern |
+| 90 | L675 | the contribution of the root cause of the first sample is the number of the upstream | one file of the port matches the pattern |
 ## Requirements
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 88 | L55 | the floor of the toolchain is the one the workflow of the gate holds | one file of the port matches the pattern |
+| 91 | L55 | the floor of the toolchain is the one the workflow of the gate holds | one file of the port matches the pattern |
 ## Quick start
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 89 | L275 | the program of the README is compiled by the tree | a probe of this file decides the claim |
-| 90 | L259 | the example of the README is the one the package ships | one file of the port matches the pattern |
-| 91 | L278 | the example of the repository begins with the program of the README | a probe of this file decides the claim |
-| 92 | L283 | the README states the tolerance of the numbers of the example | one file of the port matches the pattern |
+| 92 | L275 | the program of the README is compiled by the tree | a probe of this file decides the claim |
+| 93 | L259 | the example of the README is the one the package ships | one file of the port matches the pattern |
+| 94 | L278 | the example of the repository begins with the program of the README | a probe of this file decides the claim |
+| 95 | L283 | the README states the tolerance of the numbers of the example | one file of the port matches the pattern |
 ## Package layout
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 93 | L313 | the base class of the upstream and the PC algorithm with its Fisher-z test are in the cm package of the port | the source of the upstream holds the text; one file of the port matches the pattern |
-| 94 | L297 | every module of the upstream that the table of the layout names is a module of the upstream | a probe of this file decides the claim |
+| 96 | L313 | the base class of the upstream and the PC algorithm with its Fisher-z test are in the cm package of the port | the source of the upstream holds the text; one file of the port matches the pattern |
+| 97 | L297 | every module of the upstream that the table of the layout names is a module of the upstream | a probe of this file decides the claim |
 ## Install
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 95 | L185 | the registry of the toolchain is a git checkout, so git has to be on the PATH | a probe of this file decides the claim |
+| 98 | L185 | the registry of the toolchain is a git checkout, so git has to be on the PATH | a probe of this file decides the claim |
 ## Package layout
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 96 | L322 | every public symbol of the port carries its documentation | a probe of this file decides the claim |
+| 99 | L322 | every public symbol of the port carries its documentation | a probe of this file decides the claim |
 ## Source and license
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 97 | L14 | the changelog of the repository records what every release changed | an artefact of the repository exists; one file of the port matches the pattern |
+| 100 | L14 | the changelog of the repository records what every release changed | an artefact of the repository exists; one file of the port matches the pattern |
 ## Status
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 98 | L95 | the test files that mirror no file of the upstream name none of them | one file of the port matches the pattern |
+| 101 | L95 | the test files that mirror no file of the upstream name none of them | one file of the port matches the pattern |
 ## Numerical conventions
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 99 | L361 | the trimming moves neither the matches nor the strata | the source of the upstream holds the text; one file of the port matches the pattern |
-| 100 | L407 | the approximate branch of the upstream fails on an unfitted distribution | the source of the upstream holds the text; one file of the port matches the pattern |
+| 102 | L361 | the trimming moves neither the matches nor the strata | the source of the upstream holds the text; one file of the port matches the pattern |
+| 103 | L407 | the approximate branch of the upstream fails on an unfitted distribution | the source of the upstream holds the text; one file of the port matches the pattern |
 ## Differences
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 101 | L776 | the upstream has no check for more than one outcome variable | the source of the upstream holds the text; one file of the port matches the pattern |
-| 102 | L862 | the upstream prints the summary only on request | the source of the upstream holds the text; one file of the port matches the pattern |
-| 103 | L1182 | the automatic assignment selects its model by cross validation | the source of the upstream holds the text; one file of the port matches the pattern |
-| 104 | L1253 | the port has four parametric noise families and two empirical ones | one file of the port matches the pattern; the source of the upstream holds the text |
-| 105 | L1248 | the upstream keeps the first family below the threshold of its divergence | the source of the upstream holds the text |
-| 106 | L1170 | the port knows the procedure of Benjamini and Hochberg and the Bonferroni | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 107 | L1190 | the F-test fits its models with an intercept it computes from the offsets | one file of the port matches the pattern; the source of the upstream holds the text |
-| 108 | L1160 | the round of the port and the round of numpy differ on a half | one file of the port matches the pattern; the source of the upstream holds the text |
-| 109 | L1356 | the port has the scorer that scores several variables at once | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 110 | L1319 | the kernel test of the upstream draws from the global generator of numpy | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 111 | L1292 | the plotting of the upstream is not ported because the toolchain has none | the source of the upstream holds the text; one file of the port matches the pattern |
-| 112 | L1272 | the falsification layer takes two tests of one type in the port and two callables of two signatures in the upstream | one file of the port matches the pattern; the source of the upstream holds the text |
-| 113 | L1369 | the port picks the linear branch when its mechanism is fitted and is not the nearest neighbour | one file of the port matches the pattern; the source of the upstream holds the text |
+| 104 | L776 | the upstream has no check for more than one outcome variable | the source of the upstream holds the text; one file of the port matches the pattern |
+| 105 | L862 | the upstream prints the summary only on request | the source of the upstream holds the text; one file of the port matches the pattern |
+| 106 | L1182 | the automatic assignment selects its model by cross validation | the source of the upstream holds the text; one file of the port matches the pattern |
+| 107 | L1253 | the port has four parametric noise families and two empirical ones | one file of the port matches the pattern; the source of the upstream holds the text |
+| 108 | L1248 | the upstream keeps the first family below the threshold of its divergence | the source of the upstream holds the text |
+| 109 | L1170 | the port knows the procedure of Benjamini and Hochberg and the Bonferroni | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 110 | L1190 | the F-test fits its models with an intercept it computes from the offsets | one file of the port matches the pattern; the source of the upstream holds the text |
+| 111 | L1160 | the round of the port and the round of numpy differ on a half | one file of the port matches the pattern; the source of the upstream holds the text |
+| 112 | L1356 | the port has the scorer that scores several variables at once | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 113 | L1319 | the kernel test of the upstream draws from the global generator of numpy | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 114 | L1292 | the plotting of the upstream is not ported because the toolchain has none | the source of the upstream holds the text; one file of the port matches the pattern |
+| 115 | L1272 | the falsification layer takes two tests of one type in the port and two callables of two signatures in the upstream | one file of the port matches the pattern; the source of the upstream holds the text |
+| 116 | L1369 | the port picks the linear branch when its mechanism is fitted and is not the nearest neighbour | one file of the port matches the pattern; the source of the upstream holds the text |
 ## Verification
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 114 | L1793 | the check and the test of every backend run with the flag and two steps do not | one file of the port matches the pattern |
-| 115 | L1837 | the audit reads the upstream out of an absolute path | one file of the port matches the pattern |
+| 117 | L1794 | the check and the test of every backend run with the flag and two steps do not | one file of the port matches the pattern |
+| 118 | L1838 | the audit reads the upstream out of an absolute path | one file of the port matches the pattern |
 ## Differences
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 116 | L998 | the linear-partial-R2 of the upstream needs the linear sensitivity analyzer | the source of the upstream holds the text; one file of the port matches the pattern |
-| 117 | L1032 | the upstream draws its reference samples with a generator of its own | the source of the upstream holds the text; one file of the port matches the pattern |
-| 118 | L1475 | the files that fail in the upstream are the ones the script names | one file of the port matches the pattern |
-| 119 | L1498 | the test file of the upstream passes the values of the estimator itself | the source of the upstream holds the text; a test file of the upstream holds the text |
-| 120 | L1457 | the upstream draws a seed for every edge and the port one generator for all | the source of the upstream holds the text; one file of the port matches the pattern |
-| 121 | L1599 | the upstream keeps the strengths and the colours in two dictionaries | the source of the upstream holds the text |
-| 122 | L1530 | the port refuses a row with too few fields and reads an empty field as an empty name | one file of the port matches the pattern; the source of the upstream holds the text |
-| 123 | L1649 | the do operator of the model of the upstream cannot run in 0.14 | the source of the upstream holds the text; one file of the port matches the pattern |
-| 124 | L1677 | the base classes of the upstream leave the operations of their subclasses to them | the source of the upstream holds the text; one file of the port matches the pattern |
-| 125 | L1685 | the public do operator of the upstream calls the `_do` of the estimator | the source of the upstream holds the text |
+| 119 | L998 | the linear-partial-R2 of the upstream needs the linear sensitivity analyzer | the source of the upstream holds the text; one file of the port matches the pattern |
+| 120 | L1032 | the upstream draws its reference samples with a generator of its own | the source of the upstream holds the text; one file of the port matches the pattern |
+| 121 | L1475 | the files that fail in the upstream are the ones the script names | one file of the port matches the pattern |
+| 122 | L1498 | the test file of the upstream passes the values of the estimator itself | the source of the upstream holds the text; a test file of the upstream holds the text |
+| 123 | L1457 | the upstream draws a seed for every edge and the port one generator for all | the source of the upstream holds the text; one file of the port matches the pattern |
+| 124 | L1599 | the upstream keeps the strengths and the colours in two dictionaries | the source of the upstream holds the text |
+| 125 | L1530 | the port refuses a row with too few fields and reads an empty field as an empty name | one file of the port matches the pattern; the source of the upstream holds the text |
+| 126 | L1649 | the do operator of the model of the upstream cannot run in 0.14 | the source of the upstream holds the text; one file of the port matches the pattern |
+| 127 | L1677 | the base classes of the upstream leave the operations of their subclasses to them | the source of the upstream holds the text; one file of the port matches the pattern |
+| 128 | L1685 | the public do operator of the upstream calls the `_do` of the estimator | the source of the upstream holds the text |
 
-The claims in the table: 125
+The claims in the table: 128

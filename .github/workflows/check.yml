@@ -137,3 +137,12 @@ jobs:
       # A number that is neither is a number that drifts without a warning.
       - name: Check every number of the README is bound or named
         run: python3 _verify/check_number_coverage.py
+
+      # The blind spot of the audit of the document: the sentences that no
+      # claim of the audit names and that hold no number of the checker of the
+      # counts. The script measures the coverage of the sentences again and
+      # requires the artefact of the repository to hold the measurement, so a
+      # sentence that nobody binds is a diff of the artefact and not a silent
+      # change.
+      - name: Check the coverage of the sentences of the README
+        run: python3 _verify/check_readme_sentences.py

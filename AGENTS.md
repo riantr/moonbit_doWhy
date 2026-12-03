@@ -2063,7 +2063,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **125 claims** of the README
+  `_verify/audit_readme.py` encodes the **128 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2120,6 +2120,21 @@ README makes, so they are tracked in the repository:
   requires the checkout of the upstream to hold every one of them, the class of
   a name that ends in one included, so a module of an older version of the
   upstream is reported.
+- **The blind spot of the audit of the document is a measured number of the
+  repository.** The sentences of the README that no claim of the audit names
+  and that hold no bound number are the blind spot, and the script
+  `_verify/readme_sentences.py` measures it: it splits the document into
+  sentences and counts the ones a claim names, the ones a number binds and the
+  ones that are bound by neither. The script
+  `_verify/check_readme_sentences.py` is a step of the gate: it measures the
+  coverage again and requires the artefact `_verify/readme_sentences.json` to
+  hold the measurement, so a sentence that nobody binds is a diff of the
+  artefact and not a silent change. The count of the sentences that are bound
+  by neither is a number the README publishes, and the checker of the
+  published counts binds it to the measurement, so the blind spot cannot grow
+  without the document saying so. A release that binds sentences lowers the
+  number, and a release that adds a sentence that nobody binds has to raise
+  it and to say so in the change log.
 - **The description of the package is a summary, and the check of it reports
   every disagreement.** The description of `moon.mod` is what the page of the
   registry shows in front of a user, and the list of the features of the port

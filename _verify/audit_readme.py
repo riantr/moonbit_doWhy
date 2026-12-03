@@ -569,6 +569,20 @@ claim("Verification", "@- **The summary of the package.** The script", "the chec
       ("port_file", ".github/scripts/check_readme_sync.py", r"a summary holds"),
       ("port_file", ".github/scripts/check_readme_sync.py",
        r"a README without a version and a description of another version of the upstream"))
+claim("Verification", "@splits this document into sentences and counts the ones that a claim of the",
+      "the coverage of the sentences of the document is measured",
+      ("port_file", "_verify/readme_sentences.py", "def coverage"),
+      ("port_file", "_verify/readme_sentences.py", "bound_by_neither"))
+claim("Verification", "@measures the coverage again and requires",
+      "the artefact of the repository holds the measurement of the coverage",
+      ("port_file", "_verify/check_readme_sentences.py", "def differences"),
+      ("port_file", "_verify/check_readme_sentences.py",
+       "the artefact of the coverage is stale"))
+claim("Verification", "@of the sentences of this document are bound by neither a claim of the audit",
+      "the blind spot of the audit is a number the document publishes",
+      ("port_file", "_verify/readme_sentences.py", "bound_by_neither"),
+      ("port_file", "_verify/check_published_counts.py",
+       "the sentences of the README that no claim names"))
 claim("Verification", "@The reference numbers of the upstream",
       "the reference numbers of the upstream are measured on the machine of the repository",
       ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_CASES"),
@@ -897,7 +911,8 @@ def gate_of_the_development_section(detail: bool) -> tuple[bool, str]:
     for needle in ("moon clean", "moon check --target", "moon test --target",
                    "moon build --target all --release", "moon fmt --check",
                    "typos", "moon run src/examples",
-                   "collect_port_measurements.py"):
+                   "collect_port_measurements.py",
+                   "check_readme_sentences.py"):
         if needle not in readme:
             return False, "the verification section has lost: " + needle
         if needle not in workflow:
