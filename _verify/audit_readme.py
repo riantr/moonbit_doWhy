@@ -798,6 +798,1967 @@ claim("Differences", "@- The upstream defines the public do operator once, in th
       ("up", "causal_estimators/regression_estimator.py", "def _do("),
       ("up", "causal_estimators/doubly_robust_estimator.py", "def _do("))
 
+# ------------------------------------------- the claims of the sentence review --
+# The claims below are the sentences of the README that no claim named and that
+# hold no number of the checker of the counts.  A review read every one of them
+# against the source of the upstream and against the tree of the port, and each
+# of them is bound to the place that holds it, so that the sentence goes red
+# when the upstream or the tree moves away from it.
+
+# ---- status ----
+claim('Status', '@Two files need a',
+      'two files need',
+      ("up_test", "causal_identifiers/test_backdoor_identifier.py", 'def test_identify_backdoor_no_biased_sets(self, example_graph_solution: IdentificationTestGraphSolution):'),
+      ("port_file", "src/identifiers/identify_test.mbt", '\\(`tests/causal_identifiers/test_backdoor_identifier\\.py`,'),
+      ("up_test", "gcm/test_unit_change.py", 'def test_given_fitted_linear_mechanisms_with_output_change_when_evaluate_unit_change_linear_method_then_return'),
+      ("port_file", "src/gcm/unit_change_test.mbt", 'The\\ upstream\\ reference\\ of\\ the\\ layer\\ is'),
+)
+claim('Status', '@mooncakes.io/riantr/moonbit_dowhy',
+      'mooncakes.io/riantr/moonbit_dowhy',
+      ("port_file", "moon.mod", 'name\\ =\\ "riantr/moonbit_dowhy"'),
+)
+claim('Status', '@The test suite executes on all four.',
+      'the test suite executes on all four',
+      ("port_file", ".github/workflows/check.yml", 'for\\ target\\ in\\ native\\ wasm\\ wasm\\-gc\\ js;\\ do'),
+)
+claim('Status', '@records what every release changed, and a project that wants a stable API',
+      'records what every release changed, and a project that wants',
+      ("port_file", "CHANGELOG.md", '\\#\\#\\ \\[0\\.0\\.'),
+)
+claim('Status', '@Everything that is listed as ported is covered by tests that compare against',
+      'everything that is listed as ported is covered by tests',
+      ("port_file", "_verify/upstream_test_coverage.py", 'The\\ first\\ one\\ is\\ the\\ one\\ of\\ the\\ files:\\ every\\ test\\ file\\ of\\ the\\ upstream\\ is'),
+)
+claim('Status', '@ported* are stated plainly rather than approximated: a wrong answer is worse',
+      'ported* are stated plainly rather than approximated: a wrong',
+      ("port_file", "_verify/upstream_test_coverage.py", '`NOT_MIRRORED`\\ names\\ the\\ test\\ cases\\ of\\ the\\ upstream\\ that\\ the\\ port\\ does\\ not'),
+)
+claim('Status', '@the port that mirrors no file of the upstream names none of them, so the',
+      'the port that mirrors no file of the upstream names none',
+      ("port_file", "src/utils/ordered_set_test.mbt", '///\\ The\\ upstream\\ has\\ no\\ test\\ file\\ for\\ `dowhy\\.utils\\.ordered_set`,\\ so\\ the\\ cases'),
+)
+claim('Status', '@The script checks the test **cases** as well, and the number of the cases of',
+      'the script checks the test cases as well, and the number',
+      ("port_file", "_verify/collect_upstream_cases.py", 'cases:\\ pytest\\ collects\\ one\\ case\\ for\\ every\\ parameter\\ of\\ a\\ parametrized\\ test\\.'),
+)
+claim('Status', '@The port runs on the rows of the upstream as well.',
+      'the port runs on the rows of the upstream as well',
+      ("port_file", "src/tests/upstream_rows.mbt", '///\\ stronger\\ one:\\ the\\ estimate\\ of\\ the\\ port\\ and\\ the\\ estimate\\ of\\ the\\ upstream\\ are'),
+)
+claim('Status', '@`fixed_seed` of the upstream, and it runs the estimator of the upstream on',
+      '`fixed_seed` of the upstream, and it runs the estimator',
+      ("port_file", "_verify/gen_upstream_estimator_testdata.py", '\\#\\ The\\ seed\\ of\\ the\\ fixture\\ `fixed_seed`\\ of\\ the\\ upstream\\ tests\\.'),
+)
+claim('Status', '@conclusion the notebook demonstrates, and the header of the test file of the',
+      'conclusion the notebook demonstrates, and the header',
+      ("port_file", "src/tests/notebook_cases.mbt", '///\\ \\*\\ `dowhy_estimation_methods\\.ipynb`\\ \\-\\-\\ the\\ eight\\ estimators\\ of\\ the\\ upstream'),
+)
+claim('Status', '@The upstream itself ignores one more notebook, the one that learns the',
+      'the upstream itself ignores one more notebook, the one',
+      ("up_test", "test_notebooks.py", '"dowhy_causal_discovery_example.ipynb",'),
+)
+claim('Status', '@of the notebooks the port mirrors are among the twelve: the one of the hidden',
+      'of the notebooks the port mirrors are among the twelve: the one',
+      ("port_file", "_verify/upstream_notebook_verdicts.json", '"notebook":\\ "dowhy_confounder_example\\.ipynb",'),
+)
+claim('Status', '@The port needs neither.',
+      'the port needs neither',
+      ("port_file", "src/plotting/graphviz.mbt", 'The\\ upstream\\ hands\\ the\\ graph\\ to\\ Graphviz,\\ which\\ draws\\ it\\.\\ The\\ port\\ writes'),
+)
+claim('Status', '@The check of the cases is a count, and a count hides a case that was replaced',
+      'the check of the cases is a count, and a count hides a case',
+      ("port_file", "_verify/upstream_test_coverage.py", 'The\\ count\\ is\\ the\\ check,\\ and\\ a\\ count:\\ a\\ file\\ whose\\ port\\ holds\\ many\\ more\\ cases'),
+)
+claim('Status', '@`_verify/check_published_counts.py` reads the file of the collected cases of',
+      '`_verify/check_published_counts.py` reads the file',
+      ("port_file", "_verify/check_published_counts.py", 'COLLECTED\\ =\\ HERE\\ /\\ "upstream_collected_cases\\.json"'),
+)
+claim('Status', '@count that drifts away from its measurement fails the check, and the argument',
+      'count that drifts away from its measurement fails the check,',
+      ("port_file", "_verify/check_published_counts.py", 'help="require\\ the\\ documents\\ to\\ state\\ a\\ wrong\\ number,\\ to\\ prove\\ that\\ the\\ "'),
+)
+
+# ---- install ----
+claim('Install', '@is resolved, so `moon update` is not needed before `moon add`:',
+      'is resolved, so `moon update` is not needed before `moon add`:',
+      ("port_file", "_verify/consumer_smoke.py", '\\["moon",\\ "add",\\ f"\\{PACKAGE\\}@\\{version\\}"\\],'),
+)
+claim('Install', '@The command resolves the latest release of the package.',
+      'the command resolves the latest release of the package',
+      ("port_file", "_verify/consumer_smoke.py", 'PACKAGE\\ =\\ "riantr/moonbit_dowhy"'),
+)
+claim('Install', '@one release pins it, by writing the version after the name of the package:',
+      'one release pins it, by writing the version after the name',
+      ("port_file", "_verify/consumer_smoke.py", '\\["moon",\\ "add",\\ f"\\{PACKAGE\\}@\\{version\\}"\\],'),
+)
+
+# ---- quick start ----
+claim('Quick start', '@of the repository runs it with `moon run src/examples`.',
+      'of the repository runs it with `moon run src/examples`',
+      ("port_file", "src/examples/quick_start.mbt", '///\\ Run\\ it\\ with\\ `moon\\ run\\ src/examples`\\ from\\ the\\ repository\\ root\\.'),
+)
+claim('Quick start', '@prints on the native backend are:',
+      'prints on the native backend are:',
+      ("port_file", "_verify/port_measurements.json", '"ate":\\ 10\\.000174715908704,'),
+)
+claim('Quick start', '@These are the numbers of the example of the repository, run on the rows of its',
+      'these are the numbers of the example of the repository, run on',
+      ("port_file", "src/examples/quick_start.mbt", 'let\\ dataset\\ =\\ @datasets\\.linear_dataset\\('),
+)
+claim('Quick start', '@They are not a measurement of a deployment of the package, and',
+      'they are not a measurement of a deployment of the package,',
+      ("port_file", "_verify/port_measurements.json", '"example":\\ \\{'),
+)
+claim('Quick start', '@that does it is `_verify/collect_port_measurements.py`.',
+      'that does it is `_verify/collect_port_measurements.py`',
+      ("port_file", "_verify/collect_port_measurements.py", 'RELATIVE_TOLERANCE\\ =\\ 1e\\-9'),
+)
+claim('Quick start', '@the package against the published package of the registry, and the native',
+      'the package against the published package of the registry,',
+      ("port_file", "_verify/consumer_smoke.py", 'TARGETS\\ =\\ \\("native",\\ "wasm",\\ "wasm\\-gc",\\ "js"\\)'),
+)
+
+# ---- package layout ----
+claim('Package layout', '@The root package `riantr/moonbit_dowhy` holds `CausalModel`, the entry point',
+      'the root package `riantr/moonbit_dowhy` holds `causalmodel`,',
+      ("port_file", "src/causal_model.mbt", '///\\ The\\ causal\\ model:\\ the\\ entry\\ point\\ of\\ the\\ library\\.'),
+)
+claim('Package layout', "@`moon ide doc '@moonbit_dowhy.CausalModel::identify_effect'` prints the",
+      "`moon ide doc '@moonbit_dowhy.causalmodel::identify_effect'`",
+      ("port_file", "src/causal_model.mbt", 'pub\\ fn\\ CausalModel::identify_effect\\('),
+)
+
+# ---- numerical conventions ----
+claim('Numerical conventions', '@The port reproduces the numbers of DoWhy, so the conventions of NumPy, pandas,',
+      'the port reproduces the numbers of dowhy, so the conventions',
+      ("port_file", "src/utils/stats.mbt", 'The\\ conventions\\ follow\\ NumPy\\ so\\ that\\ the\\ ported\\ estimators\\ reproduce\\ the'),
+)
+claim('Numerical conventions', '@- `percentile` uses the linear interpolation of NumPy.',
+      '`percentile` uses the linear interpolation of numpy',
+      ("port_file", "src/utils/stats.mbt", 'Linear\\-interpolation\\ percentile\\ of\\ an\\ array,\\ matching\\ `numpy\\.percentile`\\.'),
+)
+claim('Numerical conventions', '@- `average_rank` reproduces `pandas.Series.rank(ascending=True)`, so ties get',
+      '`average_rank` reproduces `pandas.series.rank(ascending=true)`,',
+      ("port_file", "src/utils/stats.mbt", 'Average\\ ranks\\ of\\ the\\ values,\\ matching\\ `pandas\\.Series\\.rank\\(ascending=True\\)`\\.'),
+)
+claim('Numerical conventions', '@because the verdict of the graph refuter of the upstream depends on it.',
+      'because the verdict of the graph refuter of the upstream',
+      ("up", "causal_refuters/graph_refuter.py", 'cmi_val = conditional_MI(data=self._data, x=x, y=y, z=list(z))'),
+      ("port_file", "src/utils/cit.mbt", 'The\\ port\\ reproduces\\ that\\ number,\\ because\\ the\\ decision\\ of\\ the\\ graph\\ refuter'),
+)
+claim('Numerical conventions', '@The port returns the',
+      'the port returns',
+      ("up", "causal_estimators/regression_estimator.py", 'return interventional_outcomes.mean()'),
+      ("port_file", "src/estimators/fit.mbt", 'Some\\(@utils\\.mean\\(self\\.interventional_outcomes\\(data,\\ x\\)\\)\\)'),
+)
+claim('Numerical conventions', '@The upstream test file uses the search.',
+      'the upstream test file uses the search',
+      ("up_test", "causal_estimators/test_propensity_score_stratification_estimator.py", 'method_params={"num_simulations": 10, "num_null_simulations": 10},'),
+)
+claim('Numerical conventions', '@- The residual variance uses `df_resid = n - rank`.',
+      'the residual variance uses `df_resid = n - rank`',
+      ("port_file", "src/utils/linalg.mbt", '\\-\\ the\\ residual\\ variance\\ uses\\ `df_resid\\ =\\ n\\ \\-\\ rank`;'),
+)
+claim('Numerical conventions', '@squares and **without** a penalty, the convention of `statsmodels.api.GLM`;',
+      'squares and without a penalty, the convention',
+      ("up", "causal_estimators/generalized_linear_model_estimator.py", 'sm.GLM(data[self._target_estimand.outcome_variable], features, family=self.family)'),
+      ("port_file", "src/utils/glm.mbt", 'iteratively\\ reweighted\\ least\\ squares\\ and\\ without\\ any\\ penalty,\\ which\\ is\\ what'),
+)
+claim('Numerical conventions', '@upstream draws its randomness from the global generator of numpy and the port',
+      'upstream draws its randomness from the global generator',
+      ("port_file", "src/gcm/kernel.mbt", 'The\\ upstream\\ draws\\ its\\ randomness\\ from\\ the\\ global\\ generator\\ of\\ numpy\\ and\\ it'),
+)
+claim('Numerical conventions', '@The **automatic selection** of the family of a distribution fits every family',
+      'the automatic selection of the family of a distribution fits',
+      ("up", "gcm/stochastic_models.py", 'if divergence < divergence_threshold:'),
+      ("port_file", "src/gcm/causal_mechanisms.mbt", 'The\\ upstream\\ fits\\ every\\ continuous\\ distribution\\ of\\ scipy,\\ the\\ port\\ fits\\ the'),
+)
+claim('Numerical conventions', '@nodes of the graph, so it copies them into the view, and its approximate',
+      'nodes of the graph, so it copies them into the view, and its',
+      ("port_file", "src/gcm/influence.mbt", 'so\\ the\\ view\\ of\\ the\\ graph\\ keeps\\ them;\\ the\\ port\\ keeps\\ them\\ in\\ the\\ model,\\ so'),
+)
+claim('Numerical conventions', '@`sklearn.linear_model.LinearRegression` does: it centres the features and the',
+      '`sklearn.linear_model.linearregression` does: it centres',
+      ("port_file", "src/gcm/ml.mbt", 'The\\ fit\\ is\\ the\\ fit\\ of\\ `sklearn\\.linear_model\\.LinearRegression`,\\ which\\ centres'),
+)
+claim('Numerical conventions', '@package has no intercept at all, so the two are not interchangeable.',
+      'package has no intercept at all, so the two are not',
+      ("port_file", "src/utils/linalg.mbt", 'Least\\ squares\\ solution\\ of\\ `A\\ x\\ ≈\\ b`\\ \\(minimum\\ norm\\ when\\ rank\\ deficient\\)\\.'),
+)
+claim('Numerical conventions', '@no convention of the upstream, and a design matrix whose columns are in the',
+      'no convention of the upstream, and a design matrix whose',
+      ("up", "graph.py", 'return sorted(causal_graph.predecessors(node))'),
+      ("port_file", "src/graph/directed_graph.mbt", 'The\\ predecessors\\ of\\ a\\ node,\\ sorted\\ by\\ their\\ name\\.'),
+)
+claim('Numerical conventions', '@bootstrap of `CausalEstimator`; the port reports none for it, because it has',
+      'bootstrap of `causalestimator`; the port reports none for it,',
+      ("up", "causal_estimator.py", 'except NotImplementedError:'),
+      ("port_file", "src/model/estimate.mbt", 'An\\ estimate\\ without\\ any\\ interval\\ information\\.'),
+)
+claim('Numerical conventions', '@generator, so that the rows do not depend on the random number implementation',
+      'generator, so that the rows do not depend on the random number',
+      ("port_file", "src/datasets/datasets.mbt", 'The\\ generator\\ is\\ written\\ by\\ hand\\ so\\ that\\ the\\ generated\\ data\\ does\\ not'),
+)
+claim('Numerical conventions', '@The rows are therefore not the rows of the upstream, which',
+      'the rows are therefore not the rows of the upstream, which',
+      ("up", "datasets.py", 'np.random.choice(days.shape[0], size=num_shopping_events, replace=False)'),
+      ("port_file", "src/datasets/datasets.mbt", "NumPy's,\\ but\\ the\\ data\\ is\\ reproducible:\\ the\\ same\\ seed\\ always\\ yields"),
+)
+claim('Numerical conventions', '@of the adjustment set lowers the variance of the treatment variable, which is',
+      'of the adjustment set lowers the variance of the treatment',
+      ("up", "causal_identifier/auto_identifier.py", 'Default set contains minimum possible number of instrumental'),
+      ("port_file", "src/identifiers/identify.mbt", 'with\\ the\\ fewest\\ instruments\\ wins,\\ because\\ an\\ instrument\\ of\\ the\\ adjustment'),
+)
+claim('Numerical conventions', '@- The conditional expectation of a causal mechanism of the `gcm` package is the',
+      'the conditional expectation of a causal mechanism of the `gcm`',
+      ("up", "gcm/causal_mechanisms.py", 'class AdditiveNoiseModel(PostNonlinearModel):'),
+      ("port_file", "src/gcm/model_evaluation.mbt", 'the\\ upstream\\ is\\ a\\ post\\ non\\-linear\\ model,\\ whose\\ function\\ is\\ the\\ identity\\.'),
+)
+claim('Numerical conventions', '@target values by their standard deviation, like the `crps` of the upstream, and',
+      'target values by their standard deviation, like the `crps`',
+      ("up", "gcm/model_evaluation.py", 'std_Y = np.std(Y)'),
+      ("port_file", "src/gcm/model_evaluation.mbt", 'The\\ target\\ values\\ are\\ divided\\ by\\ their\\ standard\\ deviation\\ when\\ the\\ score\\ is'),
+)
+claim('Numerical conventions', '@hundred samples of the conditional, and so is the score of the port.',
+      'hundred samples of the conditional, and so is the score',
+      ("up", "gcm/model_evaluation.py", 'num_conditional_samples: int = 100,'),
+      ("port_file", "src/gcm/model_evaluation.mbt", '100,'),
+)
+claim('Numerical conventions', '@density is the sum of the Gaussian kernels of the samples divided by the',
+      'density is the sum of the gaussian kernels of the samples',
+      ("up", "gcm/density_estimators.py", 'bandwidth = np.std(X) * np.power(4 / 3 / X.shape[0], 1 / 5)'),
+      ("port_file", "src/gcm/density_estimators.mbt", 'self\\.bandwidth\\ =\\ @utils\\.std\\(values\\)\\ \\*\\ factor'),
+)
+claim('Numerical conventions', '@Its fit is the maximum likelihood estimate of scipy as well, so the',
+      'its fit is the maximum likelihood estimate of scipy as well, so',
+      ("port_file", "src/gcm/causal_mechanisms.mbt", '//\\ The\\ maximum\\ likelihood\\ estimate\\ of\\ the\\ uniform\\ distribution\\ of\\ scipy'),
+)
+claim('Numerical conventions', '@samples that are not a number are equal to each other and are neither greater',
+      'samples that are not a number are equal to each other',
+      ("port_file", "src/gcm/anomaly.mbt", 'The\\ samples\\ that\\ are\\ not\\ a\\ number\\ come\\ last,\\ because\\ they\\ are\\ neither'),
+)
+claim('Numerical conventions', '@permutes the noise of the nodes that are not in it, and the value of the subset',
+      'permutes the noise of the nodes that are not in it,',
+      ("up", "gcm/anomaly.py", 'np.log(_relative_frequency(anomaly_scoring_func(feature_samples) >= anomaly_scores[i]))'),
+      ("port_file", "src/gcm/anomaly.mbt", '@math\\.ln\\(relative_frequency\\(conditions\\)\\)'),
+)
+claim('Numerical conventions', '@upstream drops it, because the linear model of its fixtures is fitted without',
+      'upstream drops it, because the linear model of its fixtures',
+      ("up_test", "gcm/test_unit_change.py", 'LinearRegression(fit_intercept=False).fit(np.column_stack((A1, B1)), C1)'),
+      ("port_file", "src/gcm/unit_change.mbt", 'The\\ upstream\\ ignores\\ the\\ intercept\\ of\\ the\\ mechanisms,\\ because\\ the\\ linear'),
+)
+claim('Numerical conventions', '@the layer is zero up to the rounding of the fit, so the contributions of the',
+      'the layer is zero up to the rounding of the fit, so',
+      ("port_file", "src/gcm/unit_change.mbt", 'fixtures\\ of\\ the\\ layer\\ is\\ zero\\ up\\ to\\ the\\ rounding\\ of\\ the\\ fit,\\ so\\ the'),
+)
+claim('Numerical conventions', '@- The entropy of the `gcm` package is the entropy of `scipy.stats.entropy`, so',
+      'the entropy of the `gcm` package is the entropy',
+      ("up", "gcm/uncertainty.py", 'return float(np.mean(entropy(X, axis=1)))'),
+      ("port_file", "src/gcm/uncertainty.mbt", 'This\\ is\\ the\\ port\\ of\\ `scipy\\.stats\\.entropy`,\\ which\\ normalises\\ the'),
+)
+claim('Numerical conventions', '@The permuted placebo takes the rows of the',
+      'the permuted placebo takes the rows',
+      ("up", "causal_refuters/placebo_treatment_refuter.py", 'new_treatment = data[treatment_names].iloc[permuted_idx].values'),
+      ("port_file", "src/refuters/refuters.mbt", 'permuted\\ placebo\\ takes\\ the\\ rows\\ of\\ the\\ treatment\\ and\\ permutes\\ them\\.'),
+)
+claim('Numerical conventions', '@sided percentile test of the bootstrap for a hundred simulations and more and',
+      'sided percentile test of the bootstrap for a hundred',
+      ("up", "causal_refuter.py", 'if num_simulations >= 100:  # Bootstrapping'),
+      ("port_file", "src/refuters/refuters.mbt", 'if\\ simulations\\.length\\(\\)\\ >=\\ 100\\ \\{'),
+)
+claim('Numerical conventions', '@The probability of the change is the noise unless',
+      'the probability of the change is the noise unless',
+      ("up", "causal_refuters/bootstrap_refuter.py", 'probability_of_change = noise'),
+      ("port_file", "src/refuters/refuters.mbt", 'The\\ probability\\ of\\ the\\ change\\ of\\ a\\ boolean\\ or\\ a\\ categorical\\ column\\ is\\ the'),
+)
+claim('Numerical conventions', '@samples its subset **without** replacement, the way the upstream does with',
+      'samples its subset without replacement, the way the upstream',
+      ("up", "causal_refuters/data_subset_refuter.py", 'new_data = data.sample(frac=subset_fraction)'),
+      ("port_file", "src/refuters/refuters.mbt", 'estimate\\ does\\ not\\ depend\\ on\\ the\\ subset\\.\\ The\\ subset\\ holds\\ no\\ row\\ twice,\\ the'),
+)
+claim('Numerical conventions', '@- The propensity score matching estimator matches every treated unit with the',
+      'the propensity score matching estimator matches every treated',
+      ("up", "causal_estimators/propensity_score_matching_estimator.py", 'NearestNeighbors(n_neighbors=1, algorithm="ball_tree").fit('),
+      ("port_file", "src/estimators/propensity_score.mbt", 'with\\ the\\ index\\ of\\ the\\ unit,\\ which\\ is\\ the\\ rule\\ of\\ a\\ scan\\ over\\ the\\ units'),
+)
+claim('Numerical conventions', '@search is a binary search over the sorted scores, which picks the same unit',
+      'search is a binary search over the sorted scores, which picks',
+      ("port_file", "src/estimators/propensity_score.mbt", '//\\ The\\ first\\ unit\\ whose\\ score\\ is\\ not\\ smaller\\ than\\ the\\ value\\.'),
+)
+claim('Numerical conventions', '@design matrix, so the fit of a hundred thousand rows needs a matrix of the',
+      'design matrix, so the fit of a hundred thousand rows needs',
+      ("port_file", "src/utils/linalg.mbt", '//\\ The\\ weighted\\ normal\\ equations\\ are\\ accumulated\\ over\\ the\\ rows\\ of\\ the'),
+)
+claim('Numerical conventions', '@are collapsed into one group with a weight, and the program is solved through',
+      'are collapsed into one group with a weight, and the program',
+      ("up", "causal_refuters/overrule/BCS/overlap_boolean_rule.py", '# Extract dual variables'),
+      ("port_file", "src/overrule/boolean_rule.mbt", '///\\ through\\ its\\ dual,\\ because\\ the\\ dual\\ has\\ a\\ feasible\\ basis\\.'),
+)
+claim('Numerical conventions', '@value of the program and the weights of the rules, and the shadow price of a',
+      'value of the program and the weights of the rules,',
+      ("up", "causal_refuters/overrule/BCS/overlap_boolean_rule.py", 'r[O] = -constraints[1].dual_value'),
+      ("port_file", "src/overrule/boolean_rule.mbt", '//\\ The\\ shadow\\ price\\ of\\ every\\ group\\ of\\ the\\ positive\\ rows\\ is\\ shared\\ by\\ the'),
+)
+claim('Numerical conventions', '@`CLARABEL`, and the reference script solves it with the `HiGHS` solver of',
+      '`clarabel`, and the reference script solves it with the `highs`',
+      ("up", "causal_refuters/overrule/BCS/overlap_boolean_rule.py", 'solver="CLARABEL",'),
+      ("port_file", "_verify/overrule_reference.py", "`scipy`'s\\ `HiGHS`\\ instead\\."),
+)
+claim('Numerical conventions', '@generator of numpy, so the rules of the port and the rules of the upstream are',
+      'generator of numpy, so the rules of the port and the rules',
+      ("port_file", "src/overrule/overrule_test.mbt", 'The\\ rules\\ of\\ the\\ upstream\\ are\\ drawn\\ with\\ the\\ global\\ generator\\ of\\ numpy\\ and'),
+)
+claim('Numerical conventions', '@rule sets for the same reason, and the port asserts that the rules are one of',
+      'rule sets for the same reason, and the port asserts',
+      ("up_test", "causal_refuters/test_assess_overlap.py", 'which can be non-deterministic (all the following are equivalent)'),
+      ("port_file", "src/overrule/overrule_test.mbt", 'produce\\ the\\ same\\ rules\\.\\ The\\ upstream\\ test\\ accepts\\ a\\ set\\ of\\ equivalent\\ rule'),
+)
+claim('Numerical conventions', '@whether the attribution is the one of the upstream:',
+      'whether the attribution is the one of the upstream:',
+      ("port_file", "src/gcm/distribution_change_robust.mbt", 'This\\ is\\ the\\ port\\ of\\ `dowhy\\.gcm\\.distribution_change_robust`,\\ the\\ estimator\\ of'),
+)
+claim('Numerical conventions', '@- **only the weights of the last group of the estimator are standardised.**',
+      'only the weights of the last group of the estimator',
+      ("up", "gcm/distribution_change_robust.py", 'self.alpha_dict[k] /= np.mean(self.alpha_dict[k])'),
+      ("port_file", "src/gcm/distribution_change_robust.mbt", 'Only\\ the\\ weights\\ of\\ the\\ last\\ group\\ are\\ standardised\\.'),
+)
+claim('Numerical conventions', '@last weight alone, the way the upstream does.',
+      'last weight alone, the way the upstream does',
+      ("up", "gcm/distribution_change_robust.py", 'self.alpha_dict[k] /= np.mean(self.alpha_dict[k])'),
+      ("port_file", "src/gcm/distribution_change_robust.mbt", 'let\\ last\\ =\\ num_groups\\ \\-\\ 1'),
+)
+claim('Numerical conventions', '@- **the range is a number of days and not a pair of dates.** The upstream takes',
+      'the range is a number of days and not a pair of dates.',
+      ("up", "datasets.py", 'days = pd.date_range(start=start_date, end=end_date, inclusive="both", freq=frequency)'),
+      ("port_file", "src/datasets/sales.mbt", 'days\\ :\\ Int32,'),
+)
+claim('Numerical conventions', '@day as a string of the form `YYYY-MM-DD`, where the one of the upstream holds',
+      'day as a string of the form `yyyy-mm-dd`, where the one',
+      ("up", "datasets.py", 'date_col = "Date"'),
+      ("port_file", "src/datasets/sales.mbt", 'The\\ `Date`\\ column\\ of\\ the\\ upstream\\ holds\\ the\\ timestamps\\ of\\ the\\ days\\.\\ \\ The'),
+)
+claim('Numerical conventions', '@against the base price.** A day whose price is the original one therefore has',
+      'against the base price. a day whose price is the original one',
+      ("up", "datasets.py", 'price_changes = 1 - df[price_col] / original_product_price'),
+      ("port_file", "src/datasets/sales.mbt", 'The\\ change\\ of\\ the\\ price\\ is\\ measured\\ against\\ the\\ original\\ price\\ and\\ not'),
+)
+claim('Numerical conventions', '@fixture has to sell *more* units than the first one, because the elasticity',
+      'fixture has to sell *more* units than the first one, because',
+      ("up_test", "test_datasets.py", 'assert np.mean(sales_df1["Sold Units"]) < np.mean(sales_df2["Sold Units"])'),
+      ("port_file", "src/datasets/sales.mbt", 'if\\ change\\ ==\\ 0\\.0\\ \\{'),
+)
+claim('Numerical conventions', '@means of the frame of the port are within a percent of the ones of the',
+      'means of the frame of the port are within a percent of the ones',
+      ("up", "datasets.py", 'def sales_dataset('),
+      ("port_file", "src/datasets/sales.mbt", 'pub\\ fn\\ sales_dataset\\('),
+)
+claim('Numerical conventions', '@- **the days of the shopping events are drawn without replacement**, so every',
+      'the days of the shopping events are drawn without replacement,',
+      ("up", "datasets.py", 'np.random.choice(days.shape[0], size=num_shopping_events, replace=False)'),
+      ("port_file", "src/datasets/sales.mbt", 'The\\ upstream\\ draws\\ the\\ days\\ of\\ the\\ shopping\\ events\\ without\\ replacement,\\ so'),
+)
+claim('Numerical conventions', '@the mean field variational update, so a component of the mixture has the same',
+      'the mean field variational update, so a component',
+      ("up", "gcm/stochastic_models.py", 'class BayesianGaussianMixtureDistribution(StochasticModel):'),
+      ("port_file", "src/gcm/mixture.mbt", 'The\\ port\\ fits\\ the\\ same\\ model\\ with\\ the\\ mean'),
+)
+claim('Numerical conventions', '@the same numbers: the upstream draws the centres of the components at random',
+      'the same numbers: the upstream draws the centres',
+      ("up_test", "gcm/test_stochastic_models.py", 'assert approximated_data_distribution_model.draw_samples(5).shape == (5, 2)'),
+      ("port_file", "src/gcm/mixture_test.mbt", 'their\\ values,\\ and\\ the\\ port\\ asserts\\ the\\ same\\ shape\\.'),
+)
+claim('Numerical conventions', '@centres from the data, so its fit is reproducible.',
+      'centres from the data, so its fit is reproducible',
+      ("port_file", "src/gcm/mixture.mbt", 'centres\\ are\\ the\\ samples\\ of\\ the\\ data\\ that\\ are\\ the\\ farthest\\ apart,\\ so\\ the\\ fit'),
+)
+claim('Numerical conventions', '@that the subset represents an interventional distribution, and it replaces the',
+      'that the subset represents an interventional distribution,',
+      ("up", "gcm/anomaly.py", 'feature_samples[:, subset == 1] = anomaly_samples[i, subset == 1]'),
+      ("port_file", "src/gcm/anomaly.mbt", 'The\\ set\\ function\\ permutes\\ the\\ rows\\ of\\ the\\ features\\ that\\ are\\ not\\ in\\ the'),
+)
+claim('Numerical conventions', '@are at least the score of the anomaly, or the deviation of the score from its',
+      'are at least the score of the anomaly, or the deviation',
+      ("up", "gcm/anomaly.py", 'np.log(_relative_frequency(anomaly_scoring_func(feature_samples) >= anomaly_scores[i]))'),
+      ("port_file", "src/gcm/anomaly.mbt", 'The\\ score\\ of\\ the\\ anomaly\\ is\\ either\\ the\\ information\\ theoretic\\ score,\\ which\\ is'),
+)
+claim('Numerical conventions', '@- The what-if queries of the `gcm` package with the categorical variables and',
+      'the what-if queries of the `gcm` package with the categorical',
+      ("up", "gcm/whatif.py", 'def interventional_samples('),
+      ("port_file", "src/gcm/whatif.mbt", 'This\\ is\\ the\\ port\\ of\\ `dowhy\\.gcm\\.whatif`\\.\\ The\\ upstream\\ answers\\ three\\ kinds\\ of'),
+)
+claim('Numerical conventions', '@The upstream fits the histogram gradient boosting regression on the target of',
+      'the upstream fits the histogram gradient boosting regression on',
+      ("up_test", "gcm/test_whatif.py", '"Y", DiscreteAdditiveNoiseModel(prediction_model=create_hist_gradient_boost_regressor())'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'polynomial\\ one\\.\\ The\\ nearest\\ neighbour\\ regression\\ is\\ the\\ non\\-linear\\ model\\ of'),
+)
+claim('Numerical conventions', '@- The mechanism of a node of the `gcm` package can be the model of an equation',
+      'the mechanism of a node of the `gcm` package can be the model',
+      ("up", "gcm/equation_parser.py", 'This model does not require to be fitted as the model has to be fully defined.'),
+      ("port_file", "src/gcm/equation_parser.mbt", 'prediction\\ model\\.\\ The\\ model\\ is\\ fully\\ defined,\\ so\\ it\\ is\\ never\\ fitted\\.'),
+)
+claim('Numerical conventions', '@The upstream sets such a mechanism to a model of its own, and the port',
+      'the upstream sets such a mechanism to a model of its own,',
+      ("up", "gcm/equation_parser.py", 'causal_nodes_info[node_name]["causal_mechanism"] = AdditiveNoiseModel('),
+      ("port_file", "src/gcm/equation_parser.mbt", 'This\\ is\\ the\\ port\\ of\\ `dowhy\\.gcm\\.equation_parser\\.CustomEquationModel`\\.\\ The'),
+)
+claim('Numerical conventions', '@training rows is not the relation of the node itself, and its prediction at',
+      'training rows is not the relation of the node itself, and its',
+      ("up", "gcm/equation_parser.py", 'This model does not require to be fitted as the model has to be fully defined.'),
+      ("port_file", "src/gcm/anomaly_attribution_test.mbt", 'attribution,\\ "X0",\\ 0,\\ 9\\.628884479119142,\\ 0\\.6,'),
+)
+claim('Numerical conventions', '@`dowhy.gcm.util.catboost_encoder.CatBoostEncoder`, and the automatic encoder',
+      '`dowhy.gcm.util.catboost_encoder.catboostencoder`,',
+      ("up", "gcm/util/general.py", 'def auto_fit_encoders('),
+      ("port_file", "src/gcm/catboost_encoder.mbt", 'This\\ is\\ the\\ port\\ of\\ `dowhy\\.gcm\\.util\\.catboost_encoder\\.CatBoostEncoder`\\ and'),
+)
+claim('Numerical conventions', '@whether the port reproduces its numbers:',
+      'whether the port reproduces its numbers:',
+      ("port_file", "src/gcm/catboost_encoder.mbt", 'The\\ CatBoost\\ encoder\\ is\\ a\\ target\\ encoder:\\ the\\ value\\ of\\ a\\ category\\ is\\ the'),
+)
+claim('Numerical conventions', '@- **the value of a category is the mean of the target of its rows and the mean',
+      'the value of a category is the mean of the target of its rows',
+      ("port_file", "src/gcm/catboost_encoder.mbt", 'is\\.\\ The\\ value\\ of\\ a\\ category\\ that\\ holds\\ more\\ than\\ one\\ row\\ is\\ the\\ mean\\ of'),
+)
+claim('Numerical conventions', '@- **the encoding with the target of the rows leaves the row itself out of the',
+      'the encoding with the target of the rows leaves the row itself',
+      ("port_file", "src/gcm/catboost_encoder.mbt", 'the\\ value\\ of\\ a\\ row\\ is\\ the\\ mean\\ of\\ the\\ target\\ of\\ the\\ rows\\ of\\ its\\ category'),
+)
+claim('Numerical conventions', '@cumulative sum over the rows of the category.',
+      'cumulative sum over the rows of the category',
+      ("up", "gcm/util/catboost_encoder.py", 'category_cumulative_sum = np.cumsum(reduced_Y)'),
+      ("port_file", "src/gcm/catboost_encoder.mbt", 'The\\ sum\\ and\\ the\\ count\\ hold\\ the\\ row\\ itself,\\ so\\ the\\ row\\ is\\ taken\\ out\\ of'),
+)
+claim('Numerical conventions', '@- The categorical data of the kernel based independence test of the `gcm`',
+      'the categorical data of the kernel based independence test',
+      ("up", "gcm/util/general.py", 'one_hot_encoders[column] = OneHotEncoder(handle_unknown="ignore")'),
+      ("port_file", "src/gcm/kernel_test.mbt", '@gcm\\.one_hot_encode_frame\\(frame\\.select\\(\\[name\\]\\)\\)'),
+)
+claim('Numerical conventions', '@**order of the draws** of the upstream is a part of its numbers, and the port',
+      'order of the draws of the upstream is a part of its numbers,',
+      ("up", "utils/dgps/linear_dgp.py", 'self.weights["confounder=>treatment"] = self.generate_weights('),
+      ("up", "utils/dgps/quadratic_dgp.py", 'confounder = np.random.randn(sample_size, len(self.confounder))'),
+      ("port_file", "src/datasets/dgp_linear.mbt", 'The\\ upstream\\ draws\\ the\\ weights\\ of\\ the\\ process,\\ the\\ confounder\\ and\\ the\\ noise'),
+      ("port_file", "src/datasets/dgp_quadratic.mbt", 'The\\ upstream\\ draws\\ the\\ confounder,\\ the\\ effect\\ modifier,\\ the\\ weights\\ of\\ the'),
+)
+claim('Numerical conventions', '@one half, so a trial of a probability above one half is a one when the double',
+      'one half, so a trial of a probability above one half is a one',
+      ("up", "utils/dgp.py", 'binary_treat_value = np.random.binomial(1, prob_t[:, 0], data.shape[0])'),
+      ("port_file", "src/utils/numpy_random.mbt", 'if\\ p\\ <=\\ 0\\.5\\ \\{'),
+)
+claim('Numerical conventions', '@- The graph operations of the `graph` package are the port of',
+      'the graph operations of the `graph` package are the port',
+      ("up", "utils/graph_operations.py", 'def adjacency_matrix_to_adjacency_list(adjacency_matrix, labels=None):'),
+      ("port_file", "src/graph/operations.mbt", 'This\\ is\\ the\\ port\\ of\\ `dowhy\\.utils\\.graph_operations`:\\ the\\ helpers\\ that\\ turn'),
+)
+claim('Numerical conventions', '@The text of a number is the text of MoonBit with a decimal point added to an',
+      'the text of a number is the text of moonbit with a decimal',
+      ("port_file", "src/utils/format.mbt", 'let\\ text\\ =\\ value\\.to_string\\(\\)'),
+      ("port_file", "src/utils/format.mbt", 'writes\\ without\\ an\\ exponent,\\ and\\ the\\ two\\ texts\\ differ\\ for\\ the\\ numbers\\ in\\ the'),
+      ("up", "utils/graph_operations.py", 'd.edge(labels[from_], labels[to], label=str(coef))'),
+)
+
+# ---- differences ----
+claim('Differences', '@- The frontdoor identifier returns the **smallest** valid set.',
+      'the frontdoor identifier returns the smallest valid set',
+      ("port_file", "src/identifiers/identify.mbt", 'return\\ candidate'),
+)
+claim('Differences', '@out of its loop after the first match it finds and therefore returns the',
+      'out of its loop after the first match it finds and therefore',
+      ("up", "causal_identifier/auto_identifier.py", 'set_sizes = range(1, len(eligible_variables) + 1, 1)'),
+)
+claim('Differences', '@It reports a message instead of raising an error, so a search that',
+      'it reports a message instead of raising an error, so a search',
+      ("port_file", "src/identifiers/efficient_backdoor.mbt", 'return\\ \\(\\[\\],\\ EFFICIENT_BACKDOOR_NO_ADJUSTMENT_SET\\)'),
+)
+claim('Differences', '@of costs means that every variable costs one, the way the upstream assumes it',
+      'of costs means that every variable costs one, the way',
+      ("up", "causal_identifier/efficient_backdoor.py", 'costs = [(node, {"cost": 1}) for node in self.graph.nodes'),
+)
+claim('Differences', '@- The optimized backdoor search breaks a tie in its hitting set algorithm with',
+      'the optimized backdoor search breaks a tie in its hitting set',
+      ("port_file", "src/identifiers/optimized_backdoor.mbt", 'names\\.sort_by\\(fn\\(a,\\ b\\)\\ \\{\\ a\\.lexical_compare\\(b\\)\\ \\}\\)'),
+)
+claim('Differences', '@Python dictionary of strings, and the order of the strings changes between',
+      'python dictionary of strings, and the order of the strings',
+      ("up", "causal_identifier/backdoor.py", 'for key, val in var_dict.items():'),
+)
+claim('Differences', '@asked about with the model and the encoder that were fitted on the training',
+      'asked about with the model and the encoder that were fitted on',
+      ("port_file", "src/estimators/propensity_score.mbt", '@utils\\.logistic_predict\\(self\\.propensity_beta,\\ design\\)'),
+)
+claim('Differences', '@scores of the training data to the new rows by position, which mixes two',
+      'scores of the training data to the new rows by position, which',
+      ("up", "causal_estimators/propensity_score_estimator.py", 'data[self.propensity_score_column] = self.propensity_score_model.predict_proba('),
+)
+claim('Differences', '@The scores of the training data itself are the same',
+      'the scores of the training data itself are the same',
+      ("up", "causal_estimators/propensity_score_estimator.py", 'self._observed_common_causes = self._encode(self._observed_common_causes,'),
+)
+claim('Differences', '@interval and standard error of the effect, computed with the delta method',
+      'interval and standard error of the effect, computed',
+      ("port_file", "src/estimators/fit.mbt", 'It\\ is\\ the\\ delta\\ method:\\ the\\ gradient\\ of\\ the\\ effect\\ with\\ respect\\ to\\ the'),
+)
+claim('Differences', '@the bootstrap, because a link function other than the identity makes the',
+      'the bootstrap, because a link function other than the identity',
+      ("up", "causal_estimator.py", 'confidence_intervals = self._estimate_confidence_intervals_with_bootstrap('),
+)
+claim('Differences', '@Four behaviours of the mediation differ on purpose:',
+      'four behaviours of the mediation differ on purpose:',
+      ("up", "causal_identifier/auto_identifier.py", 'mediation_first_stage_confounders = identify_mediation_first_stage_confounders('),
+)
+claim('Differences', '@- The mediator search enumerates its candidates in sorted order.',
+      'the mediator search enumerates its candidates in sorted order',
+      ("port_file", "src/identifiers/mediation.mbt", 'let\\ eligible\\ =\\ sorted_unique\\(eligible\\)'),
+)
+claim('Differences', '@iterates over a Python `set`, so its order depends on the hash seed.',
+      'iterates over a python `set`, so its order depends on the hash',
+      ("up", "causal_identifier/auto_identifier.py", 'for candidate_var in eligible_variables:'),
+)
+claim('Differences', '@- The two stage regression estimator always fits the two linear regressions',
+      'the two stage regression estimator always fits the two linear',
+      ("port_file", "src/estimators/two_stage.mbt", 'first\\.model\\ =\\ @utils\\.ols_fit\\(first_design,\\ data\\.numeric\\(first\\.outcome_name\\)\\)'),
+)
+claim('Differences', '@arguments, so that a caller can replace them.',
+      'arguments, so that a caller can replace them',
+      ("up", "causal_estimators/two_stage_regression_estimator.py", 'first_stage_model: Optional[Union[CausalEstimator, Type[CausalEstimator]]] = None,'),
+)
+claim('Differences', '@- The **natural direct effect** is **not ported**.',
+      'the natural direct effect is not ported',
+      ("port_file", "src/identifiers/mediation.mbt", 'The\\ natural\\ direct\\ effect\\ is\\ not\\ ported;\\ the\\ upstream\\ computes\\ it\\ with\\ a'),
+)
+claim('Differences', '@third model, the total effect, and subtracts the natural indirect effect',
+      'third model, the total effect, and subtracts the natural',
+      ("up", "causal_estimators/two_stage_regression_estimator.py", 'natural_direct_effect = total_effect_estimate.value - natural_indirect_effect'),
+)
+claim('Differences', '@has no check for more than one outcome variable, so the port adds one.',
+      'has no check for more than one outcome variable, so the port',
+      ("port_file", "src/estimators/two_stage.mbt", 'const\\ TWO_STAGE_OUTCOME_ERROR\\ :\\ String\\ =\\ "The\\ estimator\\ cannot\\ handle\\ more\\ than\\ one'),
+)
+claim('Differences', '@`CausalEstimator::two_stage_error` reports that message before the fit,',
+      '`causalestimator::two_stage_error` reports that message before',
+      ("port_file", "src/estimators/two_stage.mbt", 'pub\\ fn\\ CausalEstimator::two_stage_error\\(self\\ :\\ CausalEstimator\\)\\ \\->\\ String\\ \\{'),
+)
+claim('Differences', '@of the frontdoor check is the one the upstream takes when the caller names no',
+      'of the frontdoor check is the one the upstream takes when',
+      ("up", "graph.py", 'dseparation_algo="default",'),
+)
+claim('Differences', '@the argument, so `treatment="x"` and `treatment=["x", "y"]` are both accepted.',
+      'the argument, so `treatment="x"` and `treatment=["x", "y"]`',
+      ("up", "utils/api.py", 'def parse_state(state):'),
+)
+claim('Differences', '@extend an instantiated generic -- `extend Array[String] with Trait` is a parse',
+      'extend an instantiated generic -- `extend array[string]',
+      ("port_file", "AGENTS.md", '`extend\\ Array\\[String\\]\\ with\\ SomeTrait`\\ is\\ a\\ parse'),
+)
+claim('Differences', '@ports the code of the upstream writes `["x"]` where the upstream writes `"x"`.',
+      'ports the code of the upstream writes `["x"]` where',
+      ("port_file", "src/identifiers/identify.mbt", 'action_nodes\\ :\\ Array\\[String\\],'),
+)
+claim('Differences', '@The `estimators` package and the test suites of the port differ from upstream',
+      'the `estimators` package and the test suites of the port differ',
+      ("up", "causal_estimator.py", 'class CausalEstimator:'),
+)
+claim('Differences', '@the string `"auto"` and an integer.',
+      'the string `"auto"` and an integer',
+      ("up", "causal_estimators/propensity_score_stratification_estimator.py", 'num_strata: Union[str, int] = "auto",'),
+)
+claim('Differences', '@the seed of every suite is the one for which the **upstream** stays inside',
+      'the seed of every suite is the one for which the upstream stays',
+      ("port_file", "_verify/estimator_suite_reference.py", 'SEED\\ =\\ 44'),
+)
+claim('Differences', '@- The estimator test suite of the port asserts the estimates only.',
+      'the estimator test suite of the port asserts the estimates only',
+      ("port_file", "src/tests/estimator_suites.mbt", 'within_tolerance\\(estimate,\\ dataset\\.average_treatment_effect\\(\\),\\ 0\\.3\\),'),
+)
+claim('Differences', '@scikit-learn and breaks such a tie with the order of the traversal of the',
+      'scikit-learn and breaks such a tie with the order',
+      ("up", "causal_estimators/distance_matching_estimator.py", 'algorithm="ball_tree",'),
+)
+claim('Differences', '@- The distance matching estimator encodes the data of the estimate with the',
+      'the distance matching estimator encodes the data',
+      ("port_file", "src/estimators/distance_matching.mbt", 'let\\ encoded\\ =\\ self\\.encoders\\.encode\\('),
+)
+claim('Differences', '@common causes when the estimator is fitted and pairs them with the outcomes',
+      'common causes when the estimator is fitted and pairs them',
+      ("up", "causal_estimators/distance_matching_estimator.py", 'self._observed_common_causes = self._encode(self._observed_common_causes,'),
+)
+claim('Differences', '@- The branch of the exact match columns of the distance matching estimator is',
+      'the branch of the exact match columns of the distance matching',
+      ("port_file", "src/estimators/distance_matching.mbt", 'fn\\ CausalEstimator::fit_distance_matching\\('),
+)
+claim('Differences', '@treated units of the whole data, so it raises an `IndexError`.',
+      'treated units of the whole data, so it raises an `indexerror`',
+      ("up", "causal_estimators/distance_matching_estimator.py", 'for i in range(numtreatedunits):'),
+)
+claim('Differences', '@The `CausalModel` of the root package differs from upstream in the following',
+      'the `causalmodel` of the root package differs from upstream',
+      ("up", "causal_model.py", 'class CausalModel:'),
+)
+claim('Differences', '@- The graph of the model is a `DirectedGraph` of the `graph` package, or a',
+      'the graph of the model is a `directedgraph` of the `graph`',
+      ("port_file", "src/causal_model.mbt", 'pub\\ fn\\ CausalModel::new_with_graph_string\\('),
+)
+claim('Differences', '@upstream also takes a `networkx` graph, a `ProbabilisticCausalModel` and the',
+      'upstream also takes a `networkx` graph,',
+      ("up", "causal_graph.py", 'elif isinstance(graph, ProbabilisticCausalModel):'),
+)
+claim('Differences', '@The port has no file system and no dynamic import, so the',
+      'the port has no file system and no dynamic import, so',
+      ("port_file", "src/causal_model.mbt", 'the\\ file\\ system,\\ so\\ the\\ caller\\ reads\\ the\\ file\\ and\\ hands\\ its\\ content\\ to\\ the'),
+)
+claim('Differences', '@- The format of a graph string is recognised the way the upstream recognises',
+      'the format of a graph string is recognised the way the upstream',
+      ("up", "causal_graph.py", 'if isinstance(graph, str) and re.match(r"^dag", graph):'),
+)
+claim('Differences', '@between the keyword and the bracket is optional in the upstream, and it is',
+      'between the keyword and the bracket is optional',
+      ("up", "causal_graph.py", 'elif isinstance(graph, str) and re.match(r".*graph\\s*\\{.*\\}\\s*", graph):'),
+)
+claim('Differences', '@- The variables of the graph that are not columns of the data and the columns',
+      'the variables of the graph that are not columns of the data',
+      ("port_file", "src/causal_model.mbt", 'pub\\ fn\\ CausalModel::unobserved_graph_variables\\('),
+)
+claim('Differences', '@The port has no warning system, and the names of the variables',
+      'the port has no warning system, and the names of the variables',
+      ("up", "causal_model.py", 'unobserved_graph_variable_names = graph_variable_names.difference(data_variable_names)'),
+)
+claim('Differences', '@The upstream logs it and returns it, and prints it only when the',
+      'the upstream logs it and returns it, and prints it only when',
+      ("up", "causal_model.py", 'if print_to_stdout:'),
+)
+claim('Differences', '@- The effect modifiers of an estimate are the effect modifiers of the graph',
+      'the effect modifiers of an estimate are the effect modifiers',
+      ("up", "causal_model.py", 'effect_modifiers = self._graph.get_effect_modifiers(self._treatment, self._outcome)'),
+)
+claim('Differences', '@labelled optional one, so it is written `effect_modifier_names=[...]` or',
+      'labelled optional one, so it is written',
+      ("port_file", "src/causal_model.mbt", 'effect_modifier_names\\~\\ :\\ Array\\[String\\]\\ =\\ \\[\\],'),
+)
+claim('Differences', '@group of the effect modifier, while the upstream labels a group with the',
+      'group of the effect modifier, while the upstream labels a group',
+      ("port_file", "src/estimators/conditional.mbt", 'key\\ =\\ key\\ \\+\\ columns\\[i\\]\\[row\\]\\.to_int\\(\\)\\.to_string\\(\\)'),
+)
+claim('Differences', '@The `refuters` package differs from upstream in the following ways:',
+      'the `refuters` package differs from upstream in the following',
+      ("up", "causal_refuter.py", 'class CausalRefuter:'),
+)
+claim('Differences', '@same: the effect of the placebo is close to zero.',
+      'same: the effect of the placebo is close to zero',
+      ("up_test", "causal_refuters/base.py", 'EXPECTED_PLACEBO_VALUE = 0'),
+)
+claim('Differences', '@- The kind of the treatment is taken from the column itself, because the frame',
+      'the kind of the treatment is taken from the column itself,',
+      ("port_file", "src/refuters/refuters.mbt", 'fn\\ treatment_kind\\('),
+)
+claim('Differences', '@from the dtype of the column.',
+      'from the dtype of the column',
+      ("up", "causal_refuters/placebo_treatment_refuter.py", 'if "float" in type_dict[treatment_names[0]].name:'),
+)
+claim('Differences', '@- The upstream raises an error when the placebo of an instrumental variable',
+      'the upstream raises an error when the placebo',
+      ("up", "causal_refuters/placebo_treatment_refuter.py", 'if placebo_type != PlaceboType.PERMUTE:'),
+)
+claim('Differences', '@upstream, because MoonBit cannot catch an error.',
+      'upstream, because moonbit cannot catch an error',
+      ("port_file", "src/refuters/refuters.mbt", '"Only\\ placebo_type=\'permute\'\\ is\\ supported\\ for\\ creating\\ placebo\\ for\\ instrumental'),
+)
+claim('Differences', '@- A refuter that ran no simulation has no distribution to test the estimate',
+      'a refuter that ran no simulation has no distribution to test',
+      ("port_file", "src/refuters/refuters.mbt", 'if\\ simulations\\.length\\(\\)\\ ==\\ 0\\ \\{'),
+)
+claim('Differences', '@simulations with numpy, which returns `nan` for an empty array, so its',
+      'simulations with numpy, which returns `nan` for an empty array,',
+      ("up", "causal_refuter.py", 'mean_refute_values = np.mean(simulations)'),
+)
+claim('Differences', '@- The variables the bootstrap refuter perturbs are named with an enumeration,',
+      'the variables the bootstrap refuter perturbs are named',
+      ("port_file", "src/refuters/refuters.mbt", 'pub\\ enum\\ RequiredVariables\\ \\{'),
+)
+claim('Differences', '@at all, for a number of them and for a list of names, and a list that names',
+      'at all, for a number of them and for a list of names,',
+      ("port_file", "src/refuters/refuters.mbt", 'Others\\(Array\\[String\\]\\)'),
+)
+claim('Differences', '@both the variables to keep and the variables to leave out; the enumeration',
+      'both the variables to keep and the variables to leave out;',
+      ("up", "causal_refuter.py", 'logger.error("{} has both select and delect variables".format(required_variables))'),
+)
+claim('Differences', '@- The category branch of the bootstrap refuter of the upstream is broken: it',
+      'the category branch of the bootstrap refuter of the upstream',
+      ("up", "causal_refuters/bootstrap_refuter.py", 'new_data[variable] = np.where(probs < probability_of_change, changed_data)'),
+)
+claim('Differences', '@another category and leaves the rows it does not change alone.',
+      'another category and leaves the rows it does not change alone',
+      ("port_file", "src/refuters/refuters.mbt", 'fn\\ perturb_categories\\('),
+)
+claim('Differences', '@the k nearest neighbours, a random forest, a neural network, a support vector',
+      'the k nearest neighbours, a random forest, a neural network,',
+      ("port_file", "src/refuters/dummy_outcome.mbt", 'pub\\ enum\\ Transformation\\ \\{'),
+)
+claim('Differences', '@reports one refutation per bucket, so `refuters.refute_dummy_outcome` returns an',
+      'reports one refutation per bucket, so',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'estimator_present = _has_estimator(transformation_list)'),
+)
+claim('Differences', '@`CausalModel::refute_estimate` reports the first refutation of the',
+      '`causalmodel::refute_estimate` reports the first refutation',
+      ("port_file", "src/causal_model.mbt", '\\)\\[0\\]'),
+)
+claim('Differences', '@whose ranges do not increase makes the port abort with the message of',
+      'whose ranges do not increase makes the port abort',
+      ("port_file", "src/refuters/dummy_outcome.mbt", 'abort\\("bins\\ must\\ increase\\ monotonically\\."\\)'),
+)
+claim('Differences', '@the other treatments is the one of the upstream.',
+      'the other treatments is the one of the upstream',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'num_bins = (data.max() - data.min()) / (bucket_size_scale_factor * std_dev)'),
+)
+claim('Differences', '@- The data set of the upstream carries an instrument in its binary cases as',
+      'the data set of the upstream carries an instrument in its',
+      ("up", "datasets.py", 'instruments = [("Z" + str(i)) for i in range(0, num_instruments)]'),
+)
+claim('Differences', '@first covariate to twice the second one, so it needs the two of them.',
+      'first covariate to twice the second one, so it needs the two',
+      ("up_test", "causal_refuters/test_dummy_outcome_refuter.py", 'return lambda X_train: X_train[:, 0] + 2 * X_train[:, 1] + 3'),
+)
+claim('Differences', '@- The `svm` of the upstream is the `SVR` of scikit-learn; the port has a support',
+      'the `svm` of the upstream is the `svr` of scikit-learn;',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'return SVR(**func_args)'),
+)
+claim('Differences', '@is computed row by row and never held in memory, so a fit needs the memory of',
+      'is computed row by row and never held in memory, so a fit needs',
+      ("port_file", "src/refuters/dummy_outcome_svm.mbt", 'The\\ kernel\\ is\\ computed\\ row\\ by\\ row\\ and\\ never\\ held\\ in\\ memory,\\ so\\ a\\ fit\\ needs'),
+)
+claim('Differences', '@`src/refuters/dummy_outcome_models.mbt`, with the hundred trees, the sample',
+      '`src/refuters/dummy_outcome_models.mbt`, with the hundred',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'return RandomForestRegressor(**func_args)'),
+)
+claim('Differences', '@search, which is the family of the L-BFGS-B of scipy that scikit-learn uses,',
+      'search, which is the family of the l-bfgs-b of scipy',
+      ("port_file", "src/refuters/dummy_outcome_network.mbt", 'The\\ optimiser\\ of\\ the\\ port\\ is\\ a\\ limited\\ memory\\ BFGS\\ with\\ the\\ two\\ loop'),
+)
+claim('Differences', '@- The transformation list of the upstream replaces the outcome by zero right',
+      'the transformation list of the upstream replaces the outcome',
+      ("up_test", "causal_refuters/test_dummy_outcome_refuter.py", '[("linear_regression", {}), ("zero", ""), ("noise", {"std_dev": 1})],'),
+)
+claim('Differences', '@error of the estimator, and it does not depend on the model that the list',
+      'error of the estimator, and it does not depend on the model',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'outcome_validation = np.zeros(outcome_validation.shape)'),
+)
+claim('Differences', '@returns a fitted estimator, which is then applied to both, because MoonBit',
+      'returns a fitted estimator, which is then applied to both,',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'estimator = action(X_train, outcome_train, **func_args)'),
+)
+claim('Differences', '@treatment column, `true_causal_effect`, and it defaults to zero for every',
+      'treatment column, `true_causal_effect`, and it defaults to zero',
+      ("up", "causal_refuters/dummy_outcome_refuter.py", 'DEFAULT_TRUE_CAUSAL_EFFECT = lambda x: 0'),
+)
+claim('Differences', '@`kappa_y`, where the port used to take one `epsilon` for both, and it reports',
+      '`kappa_y`, where the port used to take one `epsilon` for both,',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'self.kappa_t = kwargs["effect_strength_on_treatment"]'),
+)
+claim('Differences', '@the upstream test file are therefore not mirrored either, because they pass a',
+      'the upstream test file are therefore not mirrored either,',
+      ("up_test", "causal_refuters/test_add_unobserved_common_cause.py", 'def test_refutation_continuous_treatment_range_both_treatment_outcome('),
+)
+claim('Differences', '@sensitivity analyzers of the same upstream module, the **non-parametric** one',
+      'sensitivity analyzers of the same upstream module,',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'analyzer = NonParametricSensitivityAnalyzer('),
+)
+claim('Differences', '@sensitivity analyzer, which the port has: it is the method',
+      'sensitivity analyzer, which the port has: it is the method',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'analyzer = LinearSensitivityAnalyzer('),
+)
+claim('Differences', '@The E-value analysis is ported.',
+      'the e-value analysis is ported',
+      ("port_file", "src/refuters/evalue.mbt", 'pub\\ fn\\ evalue_sensitivity_analyzer'),
+)
+claim('Differences', '@- The **linear sensitivity analysis** of an unobserved confounder is ported, and',
+      'the linear sensitivity analysis of an unobserved confounder',
+      ("port_file", "src/causal_model.mbt", 'pub\\ fn\\ CausalModel::refute_linear_sensitivity\\('),
+)
+claim('Differences', '@outcome, the robustness value of the estimate and the bias adjusted estimate.',
+      'outcome, the robustness value of the estimate and the bias',
+      ("port_file", "src/refuters/linear_sensitivity.mbt", '///\\ The\\ bias\\ adjusted\\ estimate,\\ one\\ value\\ per\\ strength\\.'),
+)
+claim('Differences', '@- The upstream builds its analyzer without the flag of its refuter, so the flag',
+      'the upstream builds its analyzer without the flag of its',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", '    analyzer = LinearSensitivityAnalyzer('),
+)
+claim('Differences', '@the flag is an optional argument of the analysis that defaults to `true`.',
+      'the flag is an optional argument of the analysis that defaults',
+      ("port_file", "src/refuters/linear_sensitivity.mbt", '\\ \\ confounder_increases_estimate\\~\\ :\\ Bool\\ =\\ true,'),
+)
+claim('Differences', '@- The upstream overwrites the effect under the null hypothesis of the analysis',
+      'the upstream overwrites the effect under the null hypothesis',
+      ("up", "causal_refuters/linear_sensitivity_analyzer.py", '            self.null_hypothesis_effect = self.estimate * (1 - self.percent_change_estimate)'),
+)
+claim('Differences', '@The port does the same.',
+      'the port does the same',
+      ("port_file", "src/refuters/linear_sensitivity.mbt", '\\ \\ \\ \\ estimate\\ \\*\\ \\(1\\.0\\ \\-\\ percent_change_estimate\\)'),
+)
+claim('Differences', '@- The `datasets` package takes the two noise parameters of the upstream,',
+      'the `datasets` package takes the two noise parameters',
+      ("port_file", "src/datasets/datasets.mbt", '\\ \\ stddev_treatment_noise\\~\\ :\\ Double\\ =\\ 1\\.0,'),
+)
+claim('Differences', '@values the port already used, so the fixtures of the port keep their rows.',
+      'values the port already used, so the fixtures of the port keep',
+      ("up", "datasets.py", '    stddev_treatment_noise=1,'),
+)
+claim('Differences', '@- The sales data set of the `datasets` package takes the number of the days of',
+      'the sales data set of the `datasets` package takes the number',
+      ("port_file", "src/datasets/sales.mbt", 'pub\\ fn\\ sales_data\\(seed\\ :\\ Int32,\\ days\\ :\\ Int32\\)\\ \\->\\ @api\\.DataFrame\\ \\{'),
+)
+claim('Differences', '@port holds the date of the day as a string, where the one of the upstream holds',
+      'port holds the date of the day as a string, where the one',
+      ("port_file", "src/datasets/sales.mbt", '\\ \\ \\ \\ dates\\.push\\(format_date\\(year,\\ month,\\ day\\)\\)'),
+)
+claim('Differences', '@The `overrule` package differs from upstream in the following ways:',
+      'the `overrule` package differs from upstream in the following',
+      ("up", "causal_refuters/assess_overlap_overrule.py", '            prop_estimator = GridSearchCV(estimator=estimator, param_grid=param_grid)'),
+)
+claim('Differences', '@upstream test file, and the port has neither a forest nor a grid search.',
+      'upstream test file, and the port has neither a forest nor',
+      ("port_file", "src/overrule/analyzer.mbt", '\\ \\ \\ \\ let\\ fit\\ =\\ @utils\\.logistic_fit\\(train_design,\\ train_target,\\ 1\\.0,\\ 100,\\ 0\\.0001\\)'),
+)
+claim('Differences', '@- The program of the rules is solved by the simplex of the `utils` package,',
+      'the program of the rules is solved by the simplex',
+      ("port_file", "src/overrule/boolean_rule.mbt", '\\ \\ let\\ solution\\ =\\ @utils\\.solve_lp\\('),
+)
+claim('Differences', '@value of the program and the weights of the',
+      'value of the program and the weights',
+      ("port_file", "src/overrule/overrule_test.mbt", '\\ \\ assert_true\\(\\(analyzer\\.overlap_objective\\(\\)\\ \\-\\ 0\\.00285\\)\\.abs\\(\\)\\ <\\ 0\\.000001\\)'),
+)
+claim('Differences', '@accepts a set of equivalent rule sets for the same reason.',
+      'accepts a set of equivalent rule sets for the same reason',
+      ("up_test", "causal_refuters/test_assess_overlap.py", '    assert refute.RS_overlap_estimator.rules() in ['),
+)
+claim('Differences', '@- The refuter of the overlap is a method of the model, `refute_assess_overlap`,',
+      'the refuter of the overlap is a method of the model,',
+      ("port_file", "src/causal_model.mbt", '\\)\\ \\->\\ @overrule\\.OverlapAnalyzer\\ \\{'),
+)
+claim('Differences', '@its `refute_estimate`, whose result is a refutation of the estimate.',
+      'its `refute_estimate`, whose result is a refutation',
+      ("up", "causal_refuters/assess_overlap.py", '    def refute_estimate(self, show_progress_bar=False):'),
+)
+claim('Differences', '@The `do_samplers`, `timeseries` and `gcm` packages differ from upstream in the',
+      'the `do_samplers`, `timeseries` and `gcm` packages differ from',
+      ("up", "api/causal_data_frame.py", '@pd.api.extensions.register_dataframe_accessor("causal")'),
+)
+claim('Differences', '@extension with a plain function, because the port has no accessor mechanism.',
+      'extension with a plain function, because the port has no',
+      ("port_file", "src/do_samplers/do_sample.mbt", 'pub\\ fn\\ do_sample\\('),
+)
+claim('Differences', '@ported**: upstream samples a Bayesian network with PyMC3 and NUTS, and a',
+      'ported: upstream samples a bayesian network with pymc3',
+      ("up", "do_samplers/mcmc_sampler.py", 'import pymc3 as pm'),
+)
+claim('Differences', '@- `timeseries` keeps the link types of the upstream array representation as',
+      '`timeseries` keeps the link types of the upstream array',
+      ("port_file", "src/timeseries/temporal_graph.mbt", '///\\ A\\ kind\\ is\\ built\\ with\\ `LinkKind::of_label`,\\ because\\ the\\ constructor\\ of\\ a'),
+)
+claim('Differences', '@CSV and the DOT readers are ported, and they read the **text** of a file',
+      'csv and the dot readers are ported, and they read the text',
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'pub\\ fn\\ create_graph_from_csv_text\\(csv\\ :\\ String\\)\\ \\->\\ TemporalGraph\\?\\ \\{'),
+)
+claim('Differences', '@- `gcm` detects a categorical input from the numeric shape instead of from',
+      '`gcm` detects a categorical input from the numeric shape',
+      ("up", "gcm/util/general.py", 'status &= isinstance(X[0, column], str) or isinstance(X[0, column], bool)'),
+      ("port_file", "src/gcm/encoding.mbt", 'is\\ categorical\\ exactly\\ when\\ it\\ is\\ a\\ discrete\\ one'),
+      ("port_file", "src/gcm/model_evaluation.mbt", 'if\\ data\\.is_discrete\\(node\\)\\ \\{'),
+      ("port_file", "src/gcm/divergence.mbt", 'if\\ categorical\\ \\{'),
+)
+claim('Differences', '@The flag carries the information the',
+      'the flag carries the information',
+      ("port_file", "src/gcm/divergence.mbt", 'tells\\ it\\.\\ The\\ flag\\ is\\ false\\ by\\ default,\\ and\\ a\\ sample\\ that\\ holds\\ no'),
+)
+claim('Differences', '@upstream, which is a variational Bayesian mixture; the port fits the same',
+      'upstream, which is a variational bayesian mixture; the port',
+      ("port_file", "src/gcm/density_estimators.mbt", 'with\\ the\\ mean\\ field\\ variational\\ update,\\ and\\ it\\ draws\\ the\\ centres\\ of\\ the'),
+)
+claim('Differences', '@kernel density estimator is ported exactly.',
+      'kernel density estimator is ported exactly',
+      ("up", "gcm/density_estimators.py", '        bandwidth = np.std(X) * np.power(4 / 3 / X.shape[0], 1 / 5)'),
+)
+claim('Differences', '@Both make the same decision on the same data.',
+      'both make the same decision on the same data',
+      ("port_file", "src/gcm/independence_test.mbt", '///\\ assert\\ the\\ decision\\ of\\ the\\ upstream\\ code,\\ and\\ the\\ value\\ of\\ the\\ p\\-value'),
+)
+claim('Differences', '@categorical data, because a matrix of the port holds numbers only, and it',
+      'categorical data, because a matrix of the port holds numbers',
+      ("port_file", "src/gcm/independence.mbt", 'pub\\ fn\\ regression_based_with_categorical\\('),
+)
+claim('Differences', '@encodes the columns whose values are strings.',
+      'encodes the columns whose values are strings',
+      ("up", "gcm/util/general.py", 'Fits one-hot encoders to each categorical column in X.'),
+)
+claim('Differences', '@decision of the upstream on the very rows of the fixture of the port.',
+      'decision of the upstream on the very rows of the fixture',
+      ("port_file", "_verify/gcm_categorical_independence_reference.py", '\\ \\ \\ \\ print\\(f"independent\\ categorical,\\ conditional:\\ \\{p_value:\\.12f\\}\\ \\(>\\ 0\\.05\\)"\\)'),
+)
+claim('Differences', '@- `gcm` always uses the median trick for the kernel width of the kernel based',
+      '`gcm` always uses the median trick for the kernel width',
+      ("port_file", "src/gcm/kernel.mbt", '///\\ \\ \\ and\\ defaults\\ it\\ to\\ the\\ median\\ trick\\.\\ The\\ port\\ always\\ uses\\ the\\ median'),
+)
+claim('Differences', '@also simulate the null distribution instead of approximating it, which the',
+      'also simulate the null distribution instead of approximating',
+      ("up", "gcm/independence_test/kernel.py", '        kwargs["est_width"] = "median"'),
+)
+claim('Differences', '@- `gcm` runs the bootstrap runs of the kernel based independence test one',
+      '`gcm` runs the bootstrap runs of the kernel based independence',
+      ("port_file", "src/gcm/kernel.mbt", '///\\ \\ \\ one\\ after\\ another\\ and\\ draws\\ from\\ the\\ generator\\ it\\ is\\ given,\\ so\\ the'),
+)
+claim('Differences', '@Upstream runs them in a process pool with `joblib` and draws from the global',
+      'upstream runs them in a process pool with `joblib` and draws',
+      ("up", "gcm/independence_test/kernel.py", '    p_values = Parallel(n_jobs=bootstrap_n_jobs)('),
+)
+claim('Differences', '@- `gcm` encodes the categorical data of the kernel based independence test at',
+      '`gcm` encodes the categorical data of the kernel based',
+      ("port_file", "src/gcm/falsify.mbt", '///\\ encoder,\\ so\\ that\\ a\\ column\\ that\\ holds\\ categories\\ becomes\\ one\\ column\\ per'),
+)
+claim('Differences', '@- `gcm` estimates the Shapley values of the feature relevance of every sample of',
+      '`gcm` estimates the shapley values of the feature relevance',
+      ("port_file", "src/gcm/feature_relevance.mbt", 'samples\\ in\\ one\\ pass\\.\\ The\\ port\\ estimates\\ the\\ Shapley\\ values\\ of\\ every\\ sample'),
+)
+claim('Differences', '@set function that does not depend on the sample, and the same numbers in',
+      'set function that does not depend on the sample, and the same',
+      ("port_file", "src/gcm/feature_relevance.mbt", '///\\ of\\ the\\ baseline\\ on\\ its\\ own,\\ which\\ gives\\ the\\ same\\ numbers\\ for\\ a\\ set\\ function'),
+)
+claim('Differences', '@- `gcm` draws the noise of the intrinsic causal influence from the generator it',
+      '`gcm` draws the noise of the intrinsic causal influence from',
+      ("port_file", "src/gcm/intrinsic_influence.mbt", '///\\ The\\ upstream\\ draws\\ its\\ randomness\\ from\\ the\\ global\\ numpy\\ generator;\\ the\\ port'),
+)
+claim('Differences', '@What the two share is the relation the upstream test asserts: the contribution',
+      'what the two share is the relation the upstream test asserts:',
+      ("port_file", "src/gcm/intrinsic_influence_test.mbt", '\\ \\ //\\ The\\ contribution\\ of\\ a\\ node\\ is\\ the\\ variance\\ of\\ the\\ noise\\ of\\ that\\ node\\.'),
+)
+claim('Differences', '@- `gcm` fits a linear regression for the approximate prediction of the intrinsic',
+      '`gcm` fits a linear regression for the approximate prediction',
+      ("port_file", "src/gcm/intrinsic_influence.mbt", '///\\ The\\ upstream\\ selects\\ the\\ model\\ of\\ the\\ approximate\\ prediction\\ with\\ the\\ model'),
+)
+claim('Differences', '@selection as the upstream, with the classifiers of its own zoo.',
+      'selection as the upstream, with the classifiers of its own zoo',
+      ("port_file", "src/gcm/intrinsic_influence.mbt", '\\ \\ \\ \\ \\ \\ \\ \\ //\\ The\\ upstream\\ selects\\ the\\ model\\ of\\ the\\ target\\ with\\ the\\ model\\ selection'),
+)
+claim('Differences', '@- `gcm` propagates the noise of the exact prediction of the intrinsic causal',
+      '`gcm` propagates the noise of the exact prediction',
+      ("port_file", "src/gcm/intrinsic_influence.mbt", 'fn\\ subgraph_of\\('),
+)
+claim('Differences', '@descendant of the target node, because the noise of that descendant is not',
+      'descendant of the target node, because the noise',
+      ("up", "gcm/_noise.py", '    sorted_nodes = list(nx.topological_sort(causal_model.graph))'),
+)
+claim('Differences', '@- The prediction method of the port returns one number per row for a continuous',
+      'the prediction method of the port returns one number per row',
+      ("port_file", "src/gcm/intrinsic_influence.mbt", 'categorical\\ target\\ hold\\ one\\ probability\\ per\\ class\\ and\\ per\\ row\\.'),
+)
+claim('Differences', '@distribution and the noise of that root node is a category; the layer encodes',
+      'distribution and the noise of that root node is a category;',
+      ("port_file", "src/gcm/intrinsic_influence.mbt", '///\\ A\\ noise\\ term\\ whose\\ column\\ holds\\ categories\\ is\\ encoded\\ with\\ the\\ one\\-hot'),
+)
+claim('Differences', '@- The approximate prediction of the intrinsic causal influence of a categorical',
+      'the approximate prediction of the intrinsic causal influence',
+      ("port_file", "src/gcm/auto_selection.mbt", '\\ \\ \\ \\ ClassificationModel::decision_tree\\(\\),'),
+)
+claim('Differences', '@of thresholds, which a logistic regression captures poorly; both classifiers',
+      'of thresholds, which a logistic regression captures poorly;',
+      ("port_file", "src/gcm/intrinsic_influence_test.mbt", '\\ \\ assert_true\\(\\(of_x0\\ \\-\\ 0\\.085429188985\\)\\.abs\\(\\)\\ <=\\ 0\\.03\\)'),
+)
+claim('Differences', '@`asin`, `atan`, `ceil`, `cos`, `cosh`, `exp`, `floor`, `log`, `log10`, `log2`,',
+      '`asin`, `atan`, `ceil`, `cos`, `cosh`, `exp`, `floor`, `log`,',
+      ("port_file", "src/gcm/equation_parser.mbt", '///\\ The\\ upstream\\ lets\\ an\\ expression\\ call\\ every\\ function\\ of\\ numpy\\ and\\ of'),
+)
+claim('Differences', '@with the exception of `round`: the port rounds a half away from zero, the',
+      'with the exception of `round`: the port rounds a half away from',
+      ("port_file", "src/gcm/equation_parser.mbt", '\\ \\ \\ \\ "round"\\ =>\\ map_equation_values\\(arguments\\[0\\],\\ fn\\(value\\)\\ \\{\\ value\\.round\\(\\)\\ \\}\\)'),
+)
+claim('Differences', '@- `gcm` reads the arguments of a noise model as numbers only, where upstream',
+      '`gcm` reads the arguments of a noise model as numbers only,',
+      ("port_file", "src/gcm/equation_parser.mbt", '///\\ the\\ arguments\\ of\\ a\\ noise\\ model\\ with\\ the\\ `literal_eval`\\ of\\ Python\\.\\ The\\ port'),
+)
+claim('Differences', '@The noise models of the port',
+      'the noise models of the port',
+      ("port_file", "src/gcm/equation_parser.mbt", 'fn\\ parse_equation_arguments\\(arguments\\ :\\ String\\)\\ \\->\\ Map\\[String,\\ Double\\]\\ \\{'),
+)
+claim('Differences', '@- `gcm` fits the parameters of a normal distribution for the `parametric()`',
+      '`gcm` fits the parameters of a normal distribution',
+      ("port_file", "src/gcm/equation_parser.mbt", '\\ \\ \\ \\ \\ \\ StochasticModel::normal\\(0\\.0,\\ 1\\.0\\)\\.with_estimated_parameters\\(\\)'),
+)
+claim('Differences', '@knows several of them; the port knows the procedure of Benjamini and',
+      'knows several of them; the port knows the procedure',
+      ("up", "gcm/validation.py", 'multipletests(all_p_values, significance_level, method=fdr_control_method)'),
+)
+claim('Differences', '@- `gcm` computes the inverse of the regressor of the conditional kernel test',
+      '`gcm` computes the inverse of the regressor of the conditional',
+      ("port_file", "src/gcm/kernel.mbt", '\\ \\ match\\ @utils\\.mat_inverse\\(a\\)\\ \\{'),
+)
+claim('Differences', '@validation of a linear relation agrees in both.',
+      'validation of a linear relation agrees in both',
+      ("port_file", "src/gcm/validation_test.mbt", '///\\ The\\ upstream\\ gives\\ the\\ same\\ outcome\\ for\\ the\\ three\\ graphs\\ of\\ the\\ fixture,'),
+)
+claim('Differences', '@- `gcm` has **one zoo of the models**: the linear regression, the polynomial',
+      '`gcm` has one zoo of the models: the linear regression,',
+      ("port_file", "src/gcm/auto_selection.mbt", '///\\ The\\ port\\ has\\ the\\ linear\\ regression,\\ the\\ polynomial\\ regression\\ and\\ the'),
+)
+claim('Differences', '@cross validation, so the mechanism that is fitted can be a random forest or a',
+      'cross validation, so the mechanism that is fitted can be',
+      ("up", "gcm/ml/regression.py", 'def create_random_forest_regressor(**kwargs) -> SklearnRegressionModel:'),
+)
+claim('Differences', '@gradient boost model is the non-linear model of the upstream, and the decision',
+      'gradient boost model is the non-linear model of the upstream,',
+      ("port_file", "src/gcm/auto_selection.mbt", 'polynomial\\ one\\.\\ The\\ nearest\\ neighbour\\ regression\\ is\\ the\\ non\\-linear\\ model\\ of'),
+)
+claim('Differences', '@file `tests/gcm/test_auto.py` that covers it records the difference.',
+      'file `tests/gcm/test_auto.py` that covers it records',
+      ("up_test", "gcm/test_auto.py", 'def test_given_linear_multiclass_mixed_features_when_auto_assign_causal_models'),
+)
+claim('Differences', '@- `gcm` draws the randomness of a causal model from an explicit generator',
+      '`gcm` draws the randomness of a causal model from an explicit',
+      ("port_file", "src/gcm/fitting_sampling.mbt", '///\\ The\\ upstream\\ draws\\ the\\ samples\\ from\\ the\\ global\\ numpy\\ generator;\\ the\\ port'),
+)
+claim('Differences', '@- `gcm` has one causal model type.',
+      '`gcm` has one causal model type',
+      ("port_file", "src/gcm/causal_models.mbt", 'pub\\ struct\\ ProbabilisticCausalModel\\ \\{'),
+)
+claim('Differences', '@probabilistic causal model from the structural one, but every mechanism of',
+      'probabilistic causal model from the structural one, but every',
+      ("up", "gcm/causal_models.py", 'class StructuralCausalModel(ProbabilisticCausalModel):'),
+)
+claim('Differences', '@layer, where the upstream hands the conditioning variable to the automatic',
+      'layer, where the upstream hands the conditioning variable',
+      ("port_file", "src/gcm/independence.mbt", '///\\ which\\ encodes\\ its\\ categorical\\ columns\\ before\\ it\\ fits\\ the\\ prediction\\ models;'),
+)
+claim('Differences', '@`generalised_cov_based_with_categorical` is exposed.',
+      '`generalised_cov_based_with_categorical` is exposed',
+      ("port_file", "src/gcm/independence.mbt", 'pub\\ fn\\ generalised_cov_based_with_categorical\\('),
+)
+claim('Differences', '@`is_categorical` asks whether every column is categorical and',
+      '`is_categorical` asks whether every column is categorical',
+      ("port_file", "src/gcm/encoding.mbt", 'pub\\ fn\\ is_categorical\\(data\\ :\\ @api\\.DataFrame\\)\\ \\->\\ Bool\\ \\{'),
+)
+claim('Differences', '@of a numerical variable are supported; the frame of the port holds no missing',
+      'of a numerical variable are supported; the frame of the port',
+      ("up", "gcm/util/general.py", 'The target variable appears to be categorical and has missing data.'),
+)
+claim('Differences', '@of `dowhy.utils.encoding` drops the first category instead, because that is',
+      'of `dowhy.utils.encoding` drops the first category instead,',
+      ("port_file", "src/gcm/encoding.mbt", '///\\ `sklearn\\.preprocessing\\.OneHotEncoder\\(handle_unknown="ignore"\\)`\\.\\ Every'),
+)
+claim('Differences', '@- `gcm` does not select the distribution of a root node automatically.',
+      '`gcm` does not select the distribution of a root node',
+      ("port_file", "src/gcm/auto.mbt", '\\ \\ \\ \\ \\ \\ causal_model\\.set_root_model\\(node,\\ StochasticModel::empirical\\(\\)\\)'),
+)
+claim('Differences', '@the first one whose Kullback-Leibler divergence is below its threshold -- the',
+      'the first one whose kullback-leibler divergence is below its',
+      ("up", "gcm/stochastic_models.py", '            if divergence < divergence_threshold:'),
+)
+claim('Differences', '@estimator, in `GaussianMixtureDensityEstimator`, but not as a family of the',
+      'estimator, in `gaussianmixturedensityestimator`, but not',
+      ("up", "gcm/stochastic_models.py", 'class BayesianGaussianMixtureDistribution(StochasticModel):'),
+)
+claim('Differences', '@category, so the value of an intervention is a `CausalValue` that is one of',
+      'category, so the value of an intervention is a `causalvalue`',
+      ("port_file", "src/gcm/intervention.mbt", 'pub\\ enum\\ CausalValue\\ \\{'),
+)
+claim('Differences', '@The upstream intervention is a function of an array, so it can',
+      'the upstream intervention is a function of an array, so it can',
+      ("up", "gcm/whatif.py", '    interventions: Dict[Any, Callable[[np.ndarray], Union[float, np.ndarray]]],'),
+)
+claim('Differences', '@- `gcm` has **one causal query signature**: the query of `fit_and_compute` takes',
+      '`gcm` has one causal query signature: the query',
+      ("port_file", "src/gcm/confidence_intervals_cms.mbt", 'pub\\ type\\ CausalQuery\\ =\\ \\(ProbabilisticCausalModel\\)\\ \\->\\ Array\\[Double\\]'),
+      ("up", "gcm/confidence_intervals_cms.py", '        Dict[Any, Union[np.ndarray, float]],'),
+)
+claim('Differences', '@upstream query takes any number of further arguments and returns a dictionary,',
+      'upstream query takes any number of further arguments',
+      ("up", "gcm/confidence_intervals_cms.py", 'bootstrap_sampling = partial'),
+      ("up", "gcm/confidence_intervals_cms.py", '    *args,'),
+      ("port_file", "src/gcm/confidence_intervals.mbt", '\\ \\ estimation_func\\ :\\ \\(UInt64\\)\\ \\->\\ Array\\[Double\\],'),
+)
+claim('Differences', '@without the conditioning variable.',
+      'without the conditioning variable',
+      ("port_file", "src/gcm/independence.mbt", 'pub\\ type\\ IndependenceTest\\ =\\ \\(@utils\\.Matrix,\\ @utils\\.Matrix,\\ @utils\\.Matrix\\?\\)\\ \\->\\ Double'),
+      ("up", "gcm/falsify.py", '    independence_test: Callable[[np.ndarray, np.ndarray], float] = kernel_based,'),
+)
+claim('Differences', '@- `gcm` builds the set of the non-descendants of a node in the order of the',
+      '`gcm` builds the set of the non-descendants of a node',
+      ("port_file", "src/gcm/falsify.mbt", '\\ \\ for\\ candidate\\ in\\ causal_graph\\.node_list\\(\\)\\ \\{'),
+      ("up", "gcm/falsify.py", '    return list(set(causal_graph.nodes).difference(nodes_to_exclude))'),
+)
+claim('Differences', '@Python `set`; the triples of the parental d-separations are the same.',
+      'python `set`; the triples of the parental d-separations',
+      ("up", "gcm/falsify.py", '    return list(set(causal_graph.nodes).difference(nodes_to_exclude))'),
+      ("up", "gcm/falsify.py", '        parents = get_ordered_predecessors(causal_graph, node)'),
+      ("port_file", "src/gcm/falsify.mbt", '\\ \\ parents\\.sort_by\\(fn\\(a,\\ b\\)\\ \\{\\ a\\.lexical_compare\\(b\\)\\ \\}\\)'),
+)
+claim('Differences', '@- `gcm` chooses the pairs of the pairwise dependencies with the generator it is',
+      '`gcm` chooses the pairs of the pairwise dependencies',
+      ("port_file", "src/gcm/falsify.mbt", '\\ \\ let\\ selected\\ =\\ select_pair_indices\\(pairs\\.length\\(\\),\\ count,\\ rng\\)'),
+      ("up", "gcm/falsify.py", '    pair_idxs = np.random.choice(len(pairs), size=n_pairs, replace=False)'),
+)
+claim('Differences', '@chooses the pairs from the global generator of numpy and runs the tests in a',
+      'chooses the pairs from the global generator of numpy and runs',
+      ("up", "gcm/falsify.py", '    p_values = Parallel(n_jobs=n_jobs)('),
+      ("port_file", "src/gcm/falsify.mbt", '///\\ The\\ upstream\\ runs\\ the\\ tests\\ of\\ a\\ validation\\ in\\ a\\ process\\ pool\\ and\\ draws\\ the'),
+)
+claim('Differences', '@- `gcm` reports the summaries of the falsification layer in structures with',
+      '`gcm` reports the summaries of the falsification layer',
+      ("port_file", "src/gcm/falsify.mbt", 'pub\\ struct\\ LmcSummary\\ \\{'),
+      ("up", "gcm/falsify.py", 'class FalsifyConst(Enum):'),
+)
+claim('Differences', '@parameters of a method with a `partial` object; the port passes the methods',
+      'parameters of a method with a `partial` object; the port passes',
+      ("up", "gcm/falsify.py", '    validation_summary = {'),
+      ("up", "gcm/falsify.py", '    methods: Optional[Union[Callable, Tuple[Callable, ...], List[Callable]]] = partial('),
+      ("port_file", "src/gcm/falsify.mbt", 'pub\\ struct\\ ValidationMethod\\ \\{'),
+)
+claim('Differences', '@- `gcm` **does not plot** the result of a falsification.',
+      '`gcm` does not plot the result of a falsification',
+      ("up", "gcm/falsify.py", 'def plot_evaluation_results(evaluation_result, figsize=(8, 3), bins=None, title="", savepath="", display=True):'),
+      ("port_file", "src/gcm/falsify.mbt", '///\\ The\\ plotting\\ functions\\ of\\ the\\ upstream\\ are\\ not\\ ported:\\ the\\ port\\ has\\ no'),
+)
+claim('Differences', '@- The falsification layer of the `gcm` package encodes the columns that hold',
+      'the falsification layer of the `gcm` package encodes',
+      ("port_file", "src/gcm/falsify.mbt", '///\\ A\\ column\\ that\\ holds\\ categories\\ is\\ encoded\\ with\\ the\\ one\\-hot\\ encoder,\\ the'),
+      ("up", "gcm/independence_test/kernel.py", '        result.append(auto_apply_encoders(X, auto_fit_encoders(X)).astype(float))'),
+)
+claim('Differences', '@matrices of the kernel based test of the port hold numbers only, so the',
+      'matrices of the kernel based test of the port hold numbers',
+      ("port_file", "src/gcm/kernel.mbt", '///\\ \\-\\ The\\ upstream\\ encodes\\ the\\ categorical\\ data\\ with\\ a\\ one\\-hot\\ encoder\\.\\ The'),
+      ("port_file", "src/gcm/model_evaluation.mbt", '\\ \\ fn\\(x\\ :\\ @utils\\.Matrix,\\ y\\ :\\ @utils\\.Matrix,\\ z\\ :\\ @utils\\.Matrix\\?\\)\\ \\->\\ Double\\ \\{'),
+)
+claim('Differences', '@- `gcm` exposes `data_covers_graph` instead of raising when the data is only',
+      '`gcm` exposes `data_covers_graph` instead of raising when',
+      ("port_file", "src/gcm/falsify.mbt", 'pub\\ fn\\ data_covers_graph\\('),
+      ("up", "gcm/falsify.py", '    if not allow_data_subset and not set([str(node) for node in causal_graph.nodes]).issubset('),
+)
+claim('Differences', '@MoonBit has no exceptions, so the check is a public function and',
+      'moonbit has no exceptions, so the check is a public function',
+      ("port_file", "src/gcm/falsify.mbt", '///\\ The\\ upstream\\ raises\\ when\\ the\\ data\\ is\\ only\\ available\\ for\\ a\\ subset\\ of\\ the'),
+      ("port_file", "src/gcm/falsify.mbt", '\\ \\ \\ \\ \\ \\ \\ \\ "Did\\ not\\ find\\ data\\ for\\ all\\ nodes\\ of\\ the\\ given\\ graph!\\ Make\\ sure\\ that\\ the\\ node\\ names\\ coincide\\ with\\ the\\ column\\ names\\ in\\ the\\ data\\.",'),
+)
+claim('Differences', '@- `gcm` compares the mechanisms of an evaluated model with **every** baseline it',
+      '`gcm` compares the mechanisms of an evaluated model with every',
+      ("port_file", "src/gcm/model_evaluation.mbt", '\\ \\ \\ \\ for\\ baseline\\ in\\ config\\.baseline_models_regression\\ \\{'),
+      ("up", "gcm/model_evaluation.py", '                            # Do not compare with same model class'),
+)
+claim('Differences', '@model, so skipping it would leave no baseline at all and the comparison would',
+      'model, so skipping it would leave no baseline at all',
+      ("up", "gcm/model_evaluation.py", '                            # Do not compare with same model class'),
+      ("port_file", "src/gcm/model_evaluation.mbt", '\\ \\ \\ \\ baseline_models_regression:\\ \\['),
+      ("port_file", "src/gcm/model_evaluation.mbt", '\\ \\ \\ \\ baseline_models_classification:\\ \\['),
+)
+claim('Differences', '@- `gcm` takes the settings of the evaluation of a model in a configuration',
+      '`gcm` takes the settings of the evaluation of a model',
+      ("port_file", "src/gcm/model_evaluation.mbt", 'pub\\ struct\\ EvaluationConfig\\ \\{'),
+      ("port_file", "src/gcm/model_evaluation.mbt", 'pub\\ struct\\ EvaluationOptions\\ \\{'),
+)
+claim('Differences', '@takes the parts in the arguments of its `evaluate_causal_model`.',
+      'takes the parts in the arguments of its `evaluate_causal_model`',
+      ("up", "gcm/model_evaluation.py", '    evaluate_causal_mechanisms: bool = True,'),
+)
+claim('Differences', '@- `gcm` has no parameter that limits the number of the samples of the',
+      '`gcm` has no parameter that limits the number of the samples',
+      ("port_file", "src/gcm/model_evaluation.mbt", 'pub\\ fn\\ evaluate_causal_model\\('),
+      ("up", "gcm/model_evaluation.py", '    max_num_samples: int = -1,'),
+)
+claim('Differences', '@Upstream has one, but its code does not use it to take',
+      'upstream has one, but its code does not use it to take',
+      ("up", "gcm/model_evaluation.py", '        data = data[np.random.choice(data.shape[0], data.shape[0], replace=False)]'),
+)
+claim('Differences', '@- `gcm` does not plot the histogram of the falsification in the report of the',
+      '`gcm` does not plot the histogram of the falsification',
+      ("up", "gcm/model_evaluation.py", '                plot_evaluation_results(self.graph_falsification)'),
+      ("port_file", "src/gcm/model_evaluation.mbt", '\\ \\ ///\\ Whether\\ the\\ histogram\\ of\\ the\\ falsification\\ is\\ plotted\\.\\ The\\ plotting\\ of\\ the'),
+)
+claim('Differences', '@The plotting of the upstream is not ported.',
+      'the plotting of the upstream is not ported',
+      ("port_file", "src/gcm/model_evaluation.mbt", '///\\ \\-\\ The\\ upstream\\ plots\\ the\\ histogram\\ of\\ the\\ falsification\\ of\\ the\\ graph\\ when\\ it'),
+)
+claim('Differences', '@of numpy and is cubic in the number of the samples; the kernel based test of',
+      'of numpy and is cubic in the number of the samples; the kernel',
+      ("up", "gcm/model_evaluation.py", '        independence_test_invertible: Callable[[np.ndarray, np.ndarray], float] = partial('),
+      ("up", "gcm/independence_test/kernel.py", '        np.random.choice(X.shape[0], min(X.shape[0], max_num_samples_run), replace=False)'),
+      ("port_file", "src/gcm/model_evaluation.mbt", 'pub\\ fn\\ kernel_independence_test\\('),
+      ("port_file", "src/gcm/model_evaluation.mbt", '\\ \\ \\ \\ independence_test_invertible:\\ generalised_cov_based,'),
+)
+claim('Differences', '@- `gcm` falsifies the graph of a model whose data holds a categorical column:',
+      '`gcm` falsifies the graph of a model whose data holds',
+      ("port_file", "src/gcm/falsify.mbt", '///\\ A\\ column\\ that\\ holds\\ categories\\ is\\ encoded\\ with\\ the\\ one\\-hot\\ encoder,\\ the'),
+      ("up", "gcm/independence_test/kernel.py", '        result.append(auto_apply_encoders(X, auto_fit_encoders(X)).astype(float))'),
+)
+claim('Differences', '@- `gcm` estimates the density of the inverse density scorer with the kernel',
+      '`gcm` estimates the density of the inverse density scorer',
+      ("port_file", "src/gcm/anomaly.mbt", '\\ \\ \\ \\ density_estimator:\\ DensityEstimator::kernel_1d\\(\\),'),
+      ("up", "gcm/density_estimators.py", 'class KernelDensityEstimator1D(DensityEstimator):'),
+)
+claim('Differences', '@upstream draws the centres of its components at random; the scorer of the',
+      'upstream draws the centres of its components at random;',
+      ("up", "gcm/anomaly_scorers.py", '            density_estimator = GaussianMixtureDensityEstimator()'),
+      ("up", "gcm/density_estimators.py", '        self._gmm_model = BayesianGaussianMixture(n_components=self._num_components, covariance_type="full").fit('),
+      ("port_file", "src/gcm/anomaly.mbt", '///\\ upstream\\ uses\\ the\\ Bayesian\\ Gaussian\\ mixture\\ of\\ the\\ upstream\\ by\\ default;\\ the'),
+)
+claim('Differences', '@mixture itself is ported, in `GaussianMixtureDensityEstimator`.',
+      'mixture itself is ported, in `gaussianmixturedensityestimator`',
+      ("port_file", "src/gcm/density_estimators.mbt", 'pub\\ fn\\ GaussianMixtureDensityEstimator::new\\('),
+)
+claim('Differences', '@- `gcm` builds its anomaly scorers with a constructor per scorer instead of a',
+      '`gcm` builds its anomaly scorers with a constructor per scorer',
+      ("port_file", "src/gcm/anomaly.mbt", 'pub\\ fn\\ AnomalyScorer::inverse_density\\(\\)\\ \\->\\ AnomalyScorer\\ \\{'),
+      ("up", "gcm/anomaly_scorers.py", 'class MedianDeviationScorer(AnomalyScorer):'),
+)
+claim('Differences', '@theoretic scorer of the port takes the scorer it wraps, like the upstream',
+      'theoretic scorer of the port takes the scorer it wraps, like',
+      ("port_file", "src/gcm/anomaly.mbt", 'pub\\ fn\\ AnomalyScorer::information_theoretic\\('),
+      ("up", "gcm/anomaly_scorers.py", '    def __init__(self, anomaly_scorer: AnomalyScorer):'),
+)
+claim('Differences', '@- `gcm` counts the samples of the distribution that are equal to a sample, that',
+      '`gcm` counts the samples of the distribution that are equal',
+      ("port_file", "src/gcm/anomaly.mbt", 'fn\\ counts_of\\('),
+      ("up", "gcm/anomaly_scorers.py", '        equal_samples = np.sum(np.isclose(X, self._distribution_samples, rtol=0, atol=0, equal_nan=True), axis=1) + 1'),
+)
+claim('Differences', '@and the scores are the same numbers.',
+      'and the scores are the same numbers',
+      ("port_file", "src/gcm/anomaly.mbt", '\\ \\ \\ \\ let\\ \\(equal,\\ greater,\\ smaller\\)\\ =\\ counts_of\\(distribution,\\ sample\\)'),
+      ("up", "gcm/anomaly_scorers.py", '        equal_samples = np.sum(np.isclose(X, self._distribution_samples, rtol=0, atol=0, equal_nan=True), axis=1) + 1'),
+)
+claim('Differences', '@- `gcm` draws the samples of the anomaly scores of a causal model from the',
+      '`gcm` draws the samples of the anomaly scores of a causal model',
+      ("port_file", "src/gcm/anomaly.mbt", 'pub\\ fn\\ anomaly_scores\\('),
+      ("up", "gcm/causal_mechanisms.py", '        return shape_into_2d(np.random.uniform(0, 1, num_samples))'),
+)
+claim('Differences', '@they agree on the node with the largest score, which is what the upstream test',
+      'they agree on the node with the largest score, which is what',
+      ("up_test", "gcm/test_anomaly.py", '            anomaly_scores(pcm, outlier_observation, anomaly_scorer_factory=MedianCDFQuantileScorer).items(),'),
+      ("port_file", "src/gcm/anomaly_test.mbt", '\\ \\ assert_eq\\(anomaly_largest\\(scores\\),\\ "X1"\\)'),
+)
+claim('Differences', '@samples, so the port attributes the anomalies with the `attribute_anomalies`',
+      'samples, so the port attributes the anomalies',
+      ("port_file", "src/gcm/anomaly.mbt", '\\ \\ let\\ scorer\\ =\\ anomaly_scorer\\.fit\\(node_samples\\.numeric\\(target_node\\)\\)'),
+      ("up", "gcm/anomaly.py", '    anomaly_scorer.fit(node_samples[target_node].to_numpy())'),
+)
+claim('Differences', '@- `gcm` computes the Shapley values of the attribution of one anomaly sample at',
+      '`gcm` computes the shapley values of the attribution of one',
+      ("port_file", "src/gcm/anomaly.mbt", '///\\ The\\ upstream\\ computes\\ the\\ Shapley\\ values\\ of\\ every\\ sample\\ at\\ once,\\ while\\ the'),
+)
+claim('Differences', '@function that returns an array; the Shapley estimator of the port takes one',
+      'function that returns an array; the shapley estimator',
+      ("up", "gcm/shapley.py", '    set_func: Callable[[np.ndarray], Union[float, np.ndarray]],'),
+      ("port_file", "src/gcm/shapley.mbt", '\\ \\ set_func\\ :\\ \\(Array\\[Bool\\]\\)\\ \\->\\ Double,'),
+)
+claim('Differences', '@evaluates the same subsets of the players in both, so the contributions are',
+      'evaluates the same subsets of the players in both, so',
+      ("port_file", "src/gcm/shapley.mbt", '\\ \\ let\\ values\\ =\\ evaluate_all_subsets\\(set_func,\\ num_players\\)'),
+      ("up", "gcm/shapley.py", '    all_subsets = [tuple(subset) for subset in itertools.product([0, 1], repeat=num_players)]'),
+)
+claim('Differences', '@- `gcm` has the `unit_change` dispatcher of the upstream.',
+      '`gcm` has the `unit_change` dispatcher of the upstream',
+      ("port_file", "src/gcm/unit_change.mbt", 'pub\\ fn\\ unit_change\\('),
+      ("up", "gcm/unit_change.py", 'def unit_change('),
+)
+claim('Differences', '@linear and the non-linear attribution with the type of its mechanism, and it',
+      'linear and the non-linear attribution with the type of its',
+      ("up", "gcm/unit_change.py", '    if foreground_mechanism:'),
+      ("up", "gcm/unit_change.py", '        if isinstance(background_mechanism, LinearPredictionModel):'),
+)
+claim('Differences', '@not the nearest neighbour model, which means every model of the port but the',
+      'not the nearest neighbour model, which means every model',
+      ("port_file", "src/gcm/unit_change.mbt", '\\ \\ mechanism\\.is_fitted\\(\\)\\ \\&\\&\\ !mechanism\\.is_nearest_neighbour\\(\\)'),
+      ("port_file", "src/gcm/ml.mbt", '///\\ A\\ nearest\\ neighbour\\ model\\ has\\ no\\ coefficient\\ and\\ no\\ intercept:\\ it\\ keeps\\ the'),
+)
+claim('Differences', '@- `gcm` computes the Shapley values of the unit change of one row at a time.',
+      '`gcm` computes the shapley values of the unit change of one row',
+      ("port_file", "src/gcm/unit_change.mbt", '///\\ The\\ upstream\\ computes\\ the\\ Shapley\\ values\\ of\\ every\\ row\\ at\\ once,\\ with\\ a\\ set'),
+)
+claim('Differences', '@function that returns an array; the Shapley estimator of the port takes one',
+      'function that returns an array; the shapley estimator',
+      ("up", "gcm/unit_change.py", '    def payoff(player_indicator: List[int]) -> np.ndarray:'),
+      ("port_file", "src/gcm/shapley.mbt", '\\ \\ set_func\\ :\\ \\(Array\\[Bool\\]\\)\\ \\->\\ Double,'),
+)
+claim('Differences', '@evaluates the same subsets of the players in both, so the contributions are',
+      'evaluates the same subsets of the players in both, so',
+      ("port_file", "src/gcm/shapley.mbt", '\\ \\ let\\ values\\ =\\ evaluate_all_subsets\\(set_func,\\ num_players\\)'),
+      ("up", "gcm/shapley.py", '    all_subsets = [tuple(subset) for subset in itertools.product([0, 1], repeat=num_players)]'),
+)
+claim('Differences', '@- `gcm` has no random forest regressor, so the non-linear attribution of the',
+      '`gcm` has no random forest regressor, so the non-linear',
+      ("port_file", "src/gcm/unit_change_test.mbt", '///\\ The\\ upstream\\ uses\\ a\\ random\\ forest\\ for\\ its\\ non\\-linear\\ mechanism;\\ the\\ port\\ uses'),
+      ("port_file", "src/gcm/unit_change_test.mbt", '\\ \\ let\\ non_linear\\ =\\ @gcm\\.PredictionModel::nearest_neighbour\\(k=5\\)\\.fit\\('),
+)
+claim('Differences', '@`tests/gcm/test_unit_change.py` compares the linear attribution with the',
+      '`tests/gcm/test_unit_change.py` compares the linear attribution',
+      ("up_test", "gcm/test_unit_change.py", '    expected_contributions = unit_change_nonlinear('),
+      ("port_file", "src/gcm/unit_change_test.mbt", '\\ \\ let\\ nonlinear\\ =\\ @gcm\\.unit_change_nonlinear\\('),
+)
+claim('Differences', '@- `gcm` cannot catch an exception, so the cases of the upstream test files that',
+      '`gcm` cannot catch an exception, so the cases of the upstream',
+      ("port_file", "src/gcm/unit_change.mbt", 'pub\\ fn\\ can_evaluate_unit_change_linear\\(mechanism\\ :\\ PredictionModel\\)\\ \\->\\ Bool\\ \\{'),
+      ("port_file", "src/gcm/unit_change.mbt", 'pub\\ fn\\ can_evaluate_unit_change_nonlinear\\(mechanism\\ :\\ PredictionModel\\)\\ \\->\\ Bool\\ \\{'),
+      ("port_file", "src/gcm/unit_change.mbt", '\\ \\ \\ \\ \\ \\ "the\\ linear\\ attribution\\ needs\\ the\\ coefficients\\ of\\ the\\ mechanism,\\ and\\ the\\ nearest\\ neighbour\\ model\\ has\\ none",'),
+)
+claim('Differences', '@upstream uses its default classifier, which is the histogram gradient boosting',
+      'upstream uses its default classifier, which is the histogram',
+      ("up_test", "gcm/test_feature_relevance.py", '    causal_model.set_causal_mechanism("Y", ClassifierFCM())'),
+      ("up", "gcm/causal_mechanisms.py", '            self._classifier_model = create_hist_gradient_boost_classifier()'),
+      ("port_file", "src/gcm/feature_relevance_test.mbt", '\\ \\ \\ \\ \\ \\ @gcm\\.ClassificationModel::nearest_neighbour\\(k=1\\),'),
+)
+claim('Differences', '@class of a sample and the relevance of the noise is zero; a soft classifier,',
+      'class of a sample and the relevance of the noise is zero;',
+      ("port_file", "src/gcm/feature_relevance_test.mbt", '///\\ sharp\\ in\\ the\\ same\\ way:\\ the\\ class\\ of\\ a\\ sample\\ of\\ the\\ background\\ is\\ certain,'),
+      ("port_file", "src/gcm/ml.mbt", 'pub\\ fn\\ ClassificationModel::logistic\\(\\)\\ \\->\\ ClassificationModel\\ \\{'),
+      ("up_test", "gcm/test_feature_relevance.py", '    assert noise == approx(0, abs=0.05)'),
+)
+claim('Differences', '@the way they aggregate the samples of the baseline: the upstream evaluates the',
+      'the way they aggregate the samples of the baseline:',
+      ("up", "gcm/feature_relevance.py", '            results[i] = subset_scoring_func(predictions[i], baseline_target_values[i])'),
+      ("port_file", "src/gcm/feature_relevance.mbt", '\\ \\ \\ \\ let\\ values\\ =\\ estimate_shapley_values\\(set_func,\\ num_inputs,\\ shapley_config\\)'),
+)
+claim('Differences', '@A vector is a matrix with one column.',
+      'a vector is a matrix with one column',
+      ("port_file", "src/gcm/util_general.mbt", '///\\ A\\ vector\\ as\\ a\\ matrix\\ with\\ one\\ column\\.'),
+      ("up", "gcm/util/general.py", '        array([1, 2, 3]) -> array([[1], [2], [3]])'),
+)
+claim('Differences', '@distances are the same numbers, and the one column case of the port sorts the',
+      'distances are the same numbers, and the one column case',
+      ("up", "gcm/divergence.py", '    x_neighbourhood = NearestNeighbors(n_neighbors=k + 1, n_jobs=n_jobs).fit(X)'),
+      ("port_file", "src/gcm/divergence.mbt", '\\ \\ \\ \\ \\ \\ let\\ rho\\ =\\ kth_distance\\(samples,\\ i,\\ samples,\\ k\\ \\+\\ 1\\)'),
+      ("port_file", "src/gcm/divergence.mbt", '\\ \\ \\ \\ //\\ A\\ sample\\ with\\ one\\ column\\ is\\ sorted\\ once,\\ and\\ the\\ distance\\ to\\ the\\ k\\-th'),
+)
+claim('Differences', '@divergence with the generator it is given, and the upstream draws them with',
+      'divergence with the generator it is given, and the upstream',
+      ("up", "gcm/divergence.py", '    splits_p = list(KFold(n_splits=n_splits, shuffle=True).split(samples_P))'),
+      ("port_file", "src/gcm/divergence.mbt", '\\ \\ let\\ folds_p\\ =\\ kfold_splits\\(samples_p\\.nrows\\(\\),\\ n_splits,\\ rng\\)'),
+)
+claim('Differences', '@- `gcm` keeps the mechanisms and the root distributions of a causal model in the',
+      '`gcm` keeps the mechanisms and the root distributions',
+      ("up", "gcm/causal_models.py", '        self.graph.nodes[node][CAUSAL_MECHANISM] = mechanism'),
+      ("port_file", "src/gcm/causal_models.mbt", '\\ \\ mechanisms\\ :\\ Map\\[String,\\ CausalMechanism\\]'),
+)
+claim('Differences', '@A clone of a mechanism is unfitted, so a model whose mechanisms were cloned has',
+      'a clone of a mechanism is unfitted, so a model whose mechanisms',
+      ("up", "gcm/causal_models.py", '        destination.nodes[node][CAUSAL_MECHANISM] = source.nodes[node][CAUSAL_MECHANISM].clone()'),
+      ("port_file", "src/gcm/causal_models.mbt", '///\\ which\\ clones\\ the\\ causal\\ model\\ but\\ keeps\\ the\\ causal\\ mechanisms\\ untrained\\.\\ The'),
+)
+claim('Differences', '@- `gcm` encodes the binary label of the test of the change of a mechanism with a',
+      '`gcm` encodes the binary label of the test of the change',
+      ("port_file", "src/gcm/distribution_change.mbt", '\\ \\ let\\ labels\\ =\\ @utils\\.Matrix::zeros\\(num_samples\\ \\*\\ 2,\\ 2\\)'),
+      ("port_file", "src/gcm/distribution_change.mbt", '\\ \\ //\\ The\\ label\\ of\\ every\\ row\\.\\ The\\ upstream\\ encodes\\ the\\ label\\ with\\ a\\ one\\ hot'),
+      ("up", "gcm/util/general.py", '            one_hot_encoders[column] = OneHotEncoder(handle_unknown="ignore")'),
+)
+claim('Differences', '@The p-values therefore differ on the same rows,',
+      'the p-values therefore differ on the same rows,',
+      ("port_file", "src/gcm/distribution_change_test.mbt", '\\ \\ assert_true\\(changed\\ <=\\ 0\\.05\\)'),
+      ("up_test", "gcm/test_distribution_change.py", '    assert mechanism_change_test(X1_org, X1_new, X0_org, X0_new) <= 0.05'),
+)
+claim('Differences', '@For a categorical target the upstream measures the Kullback-Leibler',
+      'for a categorical target the upstream measures',
+      ("up", "gcm/influence.py", '            difference_estimation_func = estimate_kl_divergence_of_probabilities'),
+      ("port_file", "src/gcm/influence.mbt", '\\ \\ estimate_kl_divergence_of_probabilities\\(old_samples,\\ new_samples\\)'),
+)
+claim('Differences', '@draws a seed for every edge and sets it before the estimate of that edge, so',
+      'draws a seed for every edge and sets it before the estimate',
+      ("up", "gcm/influence.py", '    random_seeds = np.random.randint(np.iinfo(np.int32).max, size=len(input_subsets))'),
+      ("port_file", "_verify/gcm_influence_reference.py", 'so\\ the\\ two\\ numbers\\ are\\ close\\ to\\ each\\ other\\ and\\ not\\ equal\\.\\ The\\ tests\\ of\\ the\\ port'),
+)
+claim('Differences', '@- `gcm` has neither a calibrator nor sample weights for the multiply-robust',
+      '`gcm` has neither a calibrator nor sample weights',
+      ("port_file", "src/gcm/distribution_change_robust.mbt", '///\\ The\\ upstream\\ can\\ calibrate\\ the\\ probabilities\\ of\\ the\\ classifier\\ on\\ a'),
+)
+claim('Differences', '@classifier on a calibration set and can weigh the samples; the models of the',
+      'classifier on a calibration set and can weigh the samples;',
+      ("up", "gcm/distribution_change_robust.py", '        calibrator: Optional[PredictionModel] = None,'),
+      ("up", "gcm/distribution_change_robust.py", '                sample_weight=w_train[ind],'),
+      ("port_file", "src/gcm/distribution_change_robust.mbt", '///\\ port\\ does\\ not\\ take\\ a\\ calibrator\\ and\\ no\\ sample\\ weights\\.'),
+)
+claim('Differences', '@- The upstream cannot build a data set with a binary treatment with the numpy',
+      'the upstream cannot build a data set with a binary treatment',
+      ("up", "datasets.py", '        t = np.vectorize(convert_to_binary)(t)'),
+      ("up", "datasets.py", '        return choice([0, 1], 1, p=[1 - p, p])'),
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ "numpy\\-2\\ binary\\ treatment":\\ "setting\\ an\\ array\\ element\\ with\\ a\\ sequence",'),
+)
+claim('Differences', '@common cause and of the placebo and of the dummy outcome refuters, the file',
+      'common cause and of the placebo and of the dummy outcome',
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ "tests\\.causal_estimators\\.test_doubly_robust_estimator\\.TestDoublyRobustEstimator",'),
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ "tests\\.causal_refuters\\.test_add_unobserved_common_cause\\.TestAddUnobservedCommonCauseRefuter",'),
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ "tests\\.do_sampler\\.test_pandas_do_api\\.TestPandasDoAPI",'),
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ "tests\\.test_causal_graph\\.TestCausalGraph",'),
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ "tests\\.test_causal_model\\.TestCausalModel",'),
+      ("port_file", "_verify/upstream_suite_verdicts.json", '"files\\ with\\ a\\ binary\\ treatment":\\ 15,'),
+)
+claim('Differences', '@suite and checks that list against the run, so the claim cannot rot.',
+      'suite and checks that list against the run, so the claim cannot',
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ if\\ measured\\ !=\\ sorted\\(BINARY_TREATMENT_FILES\\):'),
+      ("port_file", "_verify/upstream_verdicts.py", '\\ \\ \\ \\ \\ \\ \\ \\ code\\ =\\ run_the_suite\\(files,\\ xml_path\\)'),
+)
+claim('Differences', '@port draws its rows with its own generator, so the port runs the cases; the',
+      'port draws its rows with its own generator, so the port runs',
+      ("port_file", "src/datasets/datasets.mbt", '\\ \\ let\\ rng\\ =\\ Rng::new\\(seed\\)'),
+      ("port_file", "_verify/estimator_suite_reference.py", 'The\\ rows\\ of\\ the\\ port\\ are\\ replicated\\ by'),
+      ("port_file", "_verify/estimator_suite_reference.py", '\\ \\ \\ \\ """The\\ estimate\\ of\\ the\\ upstream\\ estimator\\ on\\ the\\ rows\\ of\\ the\\ port\\."""'),
+)
+claim('Differences', '@own copy of the outcome, so it reaches the number of every case.',
+      'own copy of the outcome, so it reaches the number of every case',
+      ("port_file", "src/refuters/dummy_outcome.mbt", '\\ \\ let\\ out\\ =\\ outcome\\.copy\\(\\)'),
+)
+claim('Differences', "@The port's do sampler does not pass the argument.",
+      "the port's do sampler does not pass the argument",
+      ("up", "utils/propensity_score.py", '    model = LogisticRegression(multi_class="ovr", solver="lbfgs")'),
+      ("port_file", "src/do_samplers/propensity_score.mbt", '\\ \\ let\\ fit\\ =\\ @utils\\.logistic_fit\\(matrix,\\ targets,\\ 1\\.0,\\ 100,\\ 1\\.0e\\-4\\)'),
+)
+claim('Differences', '@- `refuters` computes the E-value of an estimate the way the upstream does,',
+      '`refuters` computes the e-value of an estimate the way',
+      ("up", "causal_refuters/evalue_sensitivity_analyzer.py", '        for drop_var in covariates:'),
+      ("up", "causal_refuters/evalue_sensitivity_analyzer.py", '            new_estimator.fit('),
+      ("port_file", "src/refuters/evalue.mbt", '\\ \\ for\\ covariate\\ in\\ covariates\\ \\{'),
+)
+claim('Differences', '@The port does not draw the contour plot of the upstream.',
+      'the port does not draw the contour plot of the upstream',
+      ("up", "causal_refuters/evalue_sensitivity_analyzer.py", '    def plot('),
+      ("port_file", "src/refuters/evalue.mbt", 'pub\\ fn\\ evalue_sensitivity_analyzer\\('),
+)
+claim('Differences', '@- `gcm` expands the features of its polynomial models the way the upstream',
+      '`gcm` expands the features of its polynomial models the way',
+      ("up", "gcm/ml/regression.py", '        make_pipeline(PolynomialFeatures(degree=degree, include_bias=False), LinearRegression(**kwargs_linear_model))'),
+      ("port_file", "src/gcm/ml.mbt", '///\\ pipeline\\ of\\ `PolynomialFeatures\\(degree=degree,\\ include_bias=False\\)`\\ and\\ a'),
+)
+claim('Differences', '@categorical columns inside the model, so the expansion of the upstream sees',
+      'categorical columns inside the model, so the expansion',
+      ("up", "gcm/ml/regression.py", '        self._encoders = auto_fit_encoders(X, Y)'),
+      ("port_file", "src/gcm/fitting_sampling.mbt", '\\ \\ \\ \\ let\\ encoder\\ =\\ ParentEncoder::fit\\(training_data,\\ parents\\)'),
+)
+claim('Differences', '@- `gcm` splits the rows of the cross-fitting of the multiply-robust change',
+      '`gcm` splits the rows of the cross-fitting',
+      ("up", "gcm/distribution_change_robust.py", '        kf = StratifiedKFold(n_splits=xfit_folds, shuffle=True, random_state=split_random_state)'),
+      ("port_file", "src/gcm/distribution_change_robust.mbt", '\\ \\ let\\ shuffled\\ =\\ rng\\.shuffle\\(values\\)'),
+)
+claim('Differences', '@- `timeseries` reads the temporal graphs of a CSV and of a DOT from the text',
+      '`timeseries` reads the temporal graphs of a csv and of a dot',
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'pub\\ fn\\ create_graph_from_csv_text\\(csv\\ :\\ String\\)\\ \\->\\ TemporalGraph\\?\\ \\{'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'pub\\ fn\\ create_graph_from_dot_text\\(dot\\ :\\ String\\)\\ \\->\\ TemporalGraph\\?\\ \\{'),
+      ("up", "utils/timeseries.py", 'def create_graph_from_csv(file_path: str) -> nx.DiGraph:'),
+)
+claim('Differences', '@The upstream reads the file',
+      'the upstream reads the file',
+      ("up", "utils/timeseries.py", '    df = pd.read_csv(file_path)'),
+      ("up", "utils/timeseries.py", '    multi_graph = nx.drawing.nx_agraph.read_dot(file_path)'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", '///\\ reads\\ the\\ CSV\\ and\\ the\\ DOT\\ from\\ a\\ file,\\ and\\ this\\ library\\ has\\ no\\ file\\ system,'),
+)
+claim('Differences', '@- `timeseries` reads a CSV in its plain form, where the fields are separated by',
+      '`timeseries` reads a csv in its plain form, where the fields',
+      ("port_file", "src/timeseries/temporal_readers.mbt", '///\\ The\\ reader\\ understands\\ the\\ plain\\ form\\ of\\ a\\ CSV:\\ the\\ fields\\ are\\ separated\\ by'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", "\\ \\ let\\ fields\\ =\\ split_by\\(line,\\ ','\\)"),
+)
+claim('Differences', '@`pandas.read_csv`, which understands the quoted fields as well.',
+      '`pandas.read_csv`, which understands the quoted fields as well',
+      ("up", "utils/timeseries.py", '    df = pd.read_csv(file_path)'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", '///\\ commas\\ and\\ no\\ field\\ is\\ quoted\\.\\ The\\ upstream\\ reads\\ the\\ file\\ with'),
+)
+claim('Differences', '@a missing value as "nan", the name numpy gives to it.',
+      'a missing value as "nan", the name numpy gives',
+      ("up", "utils/timeseries.py", 'df = pd.read_csv(file_path)'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'Some\\(fields\\[index\\]\\)'),
+)
+claim('Differences', '@- `timeseries` keeps the order of the entries when it merges the entries of',
+      '`timeseries` keeps the order of the entries when it merges',
+      ("up", "utils/timeseries.py", 'graph[u][v]["time_lag"] = tuple(set(new_time_lags))'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'if\\ !merged\\.contains\\(lag\\)\\ \\{'),
+)
+claim('Differences', '@the order of the set of the interpreter, so the two differ when the entries',
+      'the order of the set of the interpreter, so the two differ when',
+      ("up", "utils/timeseries.py", 'graph[u][v]["time_lag"] = tuple(set(new_time_lags))'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'port\\ keeps\\ the\\ order\\ of\\ the\\ first\\ occurrence\\ of\\ every\\ lag\\.'),
+)
+claim('Differences', '@upstream test file hold one label per edge, so the two agree there.',
+      'upstream test file hold one label per edge, so the two agree',
+      ("up_test", "timeseries/test_temporal_causal_graph_creation.py", 'A -> B [label="(5)"];'),
+      ("port_file", "src/timeseries/temporal_readers.mbt", 'let\\ merged\\ =\\ graph\\.time_lags_of\\(edge\\.source,\\ edge\\.target\\)'),
+)
+claim('Differences', '@predictions that flip when one common cause is set to zero is the strength of',
+      'predictions that flip when one common cause is set to zero',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'tmodel = LogisticRegression().fit(observed_common_causes, t)'),
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'flips.append(np.sum(abs(tcap - tpred)) / tpred.shape[0])'),
+      ("port_file", "src/refuters/kappa_inference.mbt", 'flips\\.push\\(flipped\\.to_double\\(\\)\\ /\\ predictions\\.length\\(\\)\\.to_double\\(\\)\\)'),
+)
+claim('Differences', '@fixture, because the reference script hands the rows of the port to the',
+      'fixture, because the reference script hands the rows',
+      ("port_file", "_verify/kappa_inference_reference.py", 'The\\ rows\\ of\\ this\\ script\\ are\\ the\\ rows\\ of\\ the\\ port'),
+      ("port_file", "src/tests/kappa_inference.mbt", 'upstream\\ and\\ the\\ numbers\\ of\\ the\\ port\\ are\\ the\\ numbers\\ of\\ one\\ data\\ set:'),
+)
+claim('Differences', '@correlation of every common cause with the column scaled with its standard',
+      'correlation of every common cause with the column scaled',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'max_coeff = max(corrcoef_var_t) * std_dev_t'),
+      ("port_file", "src/refuters/kappa_inference.mbt", 'coefficients\\.push\\(@utils\\.pearson_corr\\(causes\\.col\\(j\\),\\ column\\)\\ \\*\\ sd\\)'),
+)
+claim('Differences', '@- The `binary_flip` effect of the upstream fits a classifier on the column, and',
+      'the `binary_flip` effect of the upstream fits a classifier on',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'tmodel = LogisticRegression().fit(observed_common_causes, t)'),
+      ("port_file", "src/refuters/kappa_inference.mbt", 'flip,\\ which\\ needs\\ a\\ binary\\ column;\\ the\\ upstream\\ fits\\ a\\ multinomial'),
+)
+claim('Differences', '@message of the same kind, because MoonBit cannot catch an error.',
+      'message of the same kind, because moonbit cannot catch an error',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'tmodel = LogisticRegression().fit(observed_common_causes, t)'),
+      ("port_file", "src/refuters/kappa_inference.mbt", 'which\\ needs\\ a\\ binary\\ column;\\ the\\ upstream\\ fits\\ a\\ multinomial'),
+)
+claim('Differences', '@fits a multinomial model for a column with more levels, and the share of the',
+      'fits a multinomial model for a column with more levels,',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'flips.append(np.sum(abs(tcap - tpred)) / tpred.shape[0])'),
+      ("port_file", "src/refuters/kappa_inference.mbt", 'distance\\ between\\ the\\ classes",'),
+)
+claim('Differences', '@- The upstream returns the single strength of a range of one number as a number',
+      'the upstream returns the single strength of a range of one',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'if np.equal(max_coeff, min_coeff):'),
+      ("port_file", "src/refuters/kappa_inference.mbt", 'return\\ \\[max_coeff\\]'),
+)
+claim('Differences', '@- The upstream runs a matrix of refutations when the inferred strength holds',
+      'the upstream runs a matrix of refutations when the inferred',
+      ("up", "causal_refuters/add_unobserved_common_cause.py", 'results_matrix = np.random.rand(len(kappa_t), len(kappa_y))  # Matrix to hold all the results of NxM'),
+      ("port_file", "src/refuters/add_unobserved.mbt", 'confounder\\ is\\ drawn\\ and\\ a\\ single\\ refutation\\ is\\ reported,\\ so\\ there\\ is\\ no'),
+)
+claim('Differences', '@- `gcm` selects the model of a node of a causal model by cross validation, the',
+      '`gcm` selects the model of a node of a causal model by cross',
+      ("up", "gcm/auto.py", 'create_hist_gradient_boost_regressor,'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'so\\ its\\ `GOOD`\\ quality\\ evaluates\\ the\\ linear'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'models\\.push\\(PredictionModel::polynomial\\(\\)\\)'),
+)
+claim('Differences', '@neighbour regression is the non-linear model of the port, the way the',
+      'neighbour regression is the non-linear model of the port,',
+      ("up", "gcm/auto.py", 'nonlinear_mdl = create_hist_gradient_boost_regressor()'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'PredictionModel::nearest_neighbour\\(\\),'),
+)
+claim('Differences', '@- `gcm` uses the model that selects itself out of a zoo of models for the',
+      '`gcm` uses the model that selects itself out of a zoo of models',
+      ("up", "gcm/auto.py", 'from dowhy.gcm.ml.autogluon import AutoGluonClassifier, AutoGluonRegressor'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'auto_gluon_regressor\\(configuration=AutoMlConfiguration::new\\(seed\\~\\)\\),'),
+)
+claim('Differences', '@numpy and the port shuffles them with the generator of the `utils` package.',
+      'numpy and the port shuffles them with the generator',
+      ("up", "gcm/auto.py", 'kfolds = list(KFold(n_splits=model_selection_splits, shuffle=True).split(range(X.shape[0])))'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'let\\ rng\\ =\\ @utils\\.Random::new\\(seed\\)'),
+)
+claim('Differences', '@- `gcm` shuffles the rows of the cross validation of the model selection with',
+      '`gcm` shuffles the rows of the cross validation of the model',
+      ("port_file", "src/gcm/auto_selection.mbt", 'let\\ rng\\ =\\ @utils\\.Random::new\\(seed\\)'),
+      ("port_file", "src/gcm/auto_selection.mbt", '\\ \\ seed\\ :\\ UInt64,'),
+)
+claim('Differences', '@The upstream shuffles them with the global generator of numpy and',
+      'the upstream shuffles them with the global generator of numpy',
+      ("up", "gcm/auto.py", 'kfolds = list(KFold(n_splits=model_selection_splits, shuffle=True).split(range(X.shape[0])))'),
+      ("up", "gcm/auto.py", 'random_seeds = np.random.randint(np.iinfo(np.int32).max, size=len(prediction_model_factories))'),
+)
+claim('Differences', '@upstream fits the same classifier with the multinomial solver of',
+      'upstream fits the same classifier with the multinomial solver',
+      ("up", "gcm/ml/classification.py", 'return SklearnClassificationModel(LogisticRegression(**kwargs))'),
+      ("up", "gcm/auto.py", 'partial(create_logistic_regression_classifier, max_iter=10000),'),
+      ("port_file", "src/gcm/ml.mbt", 'which\\ scikit\\-learn\\ fits\\ with\\ a\\ multinomial\\ solver\\.\\ The\\ port\\ fits\\ one'),
+)
+claim('Differences', '@- `gcm` takes the experimental flag of the missing values of the upstream, and',
+      '`gcm` takes the experimental flag of the missing values',
+      ("up", "gcm/auto.py", 'if not experimental_allow_nans and pd.isna(based_on).any().any():'),
+      ("port_file", "src/gcm/auto.mbt", 'if\\ !allow_nans\\ \\&\\&\\ based_on\\.has_missing_values\\(\\)\\ \\{'),
+)
+claim('Differences', '@missing value, because its histogram gradient boosting model reads them; the',
+      'missing value, because its histogram gradient boosting model',
+      ("up", "gcm/auto.py", '_LIST_OF_REGRESSOR_SUPPORTING_MISSING_DATA_GOOD = [create_hist_gradient_boost_regressor]'),
+      ("port_file", "src/gcm/auto.mbt", 'let\\ complete\\ =\\ frame\\.complete_rows\\(\\)'),
+)
+claim('Differences', '@- The upstream takes the strength of an edge from the `CAUSAL_STRENGTH`',
+      'the upstream takes the strength of an edge from',
+      ("up", "utils/graphviz_plotting.py", 'for source, target, strength in causal_graph.edges(data="CAUSAL_STRENGTH", default=None):'),
+      ("port_file", "src/plotting/graphviz.mbt", 'match\\ strengths\\.get\\(\\(source,\\ target\\)\\)\\ \\{'),
+)
+claim('Differences', '@holds no attribute on its edges, so the strength of an edge is the one',
+      'holds no attribute on its edges, so the strength of an edge',
+      ("port_file", "src/graph/directed_graph.mbt", 'mut\\ edges\\ :\\ Array\\[\\(String,\\ String\\)\\]'),
+      ("port_file", "src/plotting/graphviz.mbt", 'edges\\.push\\(\\{\\ source,\\ target,\\ color,\\ label:\\ None,\\ penwidth:\\ None,\\ \\}\\)'),
+)
+claim('Differences', '@- The upstream writes the bars it has no uncertainty for into the',
+      'the upstream writes the bars it has no uncertainty for into',
+      ("up", "utils/plotting.py", 'uncertainties[node] = [values[node], values[node]]'),
+      ("port_file", "src/plotting/plotting.mbt", 'The\\ port\\ reads\\ the\\ dictionary'),
+)
+claim('Differences', '@dictionary and never writes into it.',
+      'dictionary and never writes into',
+      ("up", "utils/plotting.py", 'uncertainties[node] = [values[node], values[node]]'),
+      ("port_file", "src/plotting/plotting.mbt", 'None\\ =>\\ \\(value,\\ value\\)'),
+)
+claim('Differences', '@- The upstream places the ticks of the x-axis of a bar plot at the keys of the',
+      'the upstream places the ticks of the x-axis of a bar plot at',
+      ("up", "utils/plotting.py", 'plt.xticks(list(uncertainties.keys()), xticks)'),
+      ("up", "utils/plotting.py", 'for node in values:'),
+)
+claim('Differences', '@accepts those strings, because the bars were drawn with the string keys of',
+      'accepts those strings, because the bars were drawn',
+      ("up", "utils/plotting.py", 'plt.bar(values.keys(), values.values(), yerr=yerr, ecolor="#1E88E5", color="#ff0d57", width=bar_width)'),
+      ("up", "utils/plotting.py", 'plt.xticks(list(uncertainties.keys()), xticks)'),
+)
+claim('Differences', '@attached to the categories in the order of the values, which is the order',
+      'attached to the categories in the order of the values, which',
+      ("up", "utils/plotting.py", 'plt.xticks(list(uncertainties.keys()), xticks)'),
+      ("up", "utils/plotting.py", 'uncertainties = {node: [values[node], values[node]] for node in values}'),
+)
+claim('Differences', '@all: it returns the labels of the ticks and leaves their positions to the',
+      'all: it returns the labels of the ticks and leaves their',
+      ("port_file", "src/plotting/plotting.mbt", 'it\\ returns\\ the\\ labels\\ of\\ the\\ ticks\\ and\\ leaves\\ their'),
+      ("port_file", "src/plotting/plotting.mbt", 'xticks:\\ ticks,'),
+)
+claim('Differences', '@- The count of the nodes vertically of the upstream is the maximum of the',
+      'the count of the nodes vertically of the upstream',
+      ("up", "utils/networkx_plotting.py", 'return np.max([v for v in layer_count.items()])'),
+      ("up", "utils/networkx_plotting.py", 'layer_count[graph.nodes[n]["layer"]] += 1'),
+)
+claim('Differences', '@The port does the same.',
+      'the port does the same',
+      ("up", "utils/networkx_plotting.py", 'return np.max([v for v in layer_count.items()])'),
+      ("port_file", "src/plotting/networkx.mbt", 'fn\\ count_nodes_vertically\\(layers\\ :\\ Map\\[String,\\ Int32\\]\\)\\ \\->\\ Double\\ \\{'),
+)
+claim('Differences', '@`numpy.vectorize(convert_to_binary)`, and the function it vectorizes returns',
+      '`numpy.vectorize(convert_to_binary)`, and the function',
+      ("up", "datasets.py", 'df[node] = np.vectorize(convert_to_binary)(nums)  # Generating binary data'),
+      ("up", "datasets.py", 'return choice([0, 1], 1, p=[1 - p, p])'),
+)
+claim('Differences', '@variate per row, with the probability of the sigmoid of the value of the',
+      'variate per row, with the probability of the sigmoid',
+      ("port_file", "src/datasets/random_graph.mbt", 'let\\ probability\\ =\\ @utils\\.sigmoid\\(value\\)'),
+      ("port_file", "src/datasets/random_graph.mbt", 'out\\.push\\(if\\ random\\.next_double\\(\\)\\ <\\ probability\\ \\{\\ 1\\.0\\ \\}\\ else\\ \\{\\ 0\\.0\\ \\}\\)'),
+)
+claim('Differences', '@and the port reports the effect as `None`.',
+      'and the port reports the effect as `none`',
+      ("up", "datasets.py", 'ate = np.mean(df_treated[outcome]) - np.mean(df_untreated[outcome])'),
+      ("port_file", "src/datasets/random_graph.mbt", '\\ \\ \\ \\ _\\ =>\\ None'),
+)
+claim('Differences', '@- The upstream hashes the key of the result of a conditional independence, and',
+      'the upstream hashes the key of the result of a conditional',
+      ("up", "causal_refuters/graph_refuter.py", 'key = (x, y) + (z,)'),
+      ("up", "causal_refuters/graph_refuter.py", 'self._results[key] = [cmi_val, True]'),
+      ("port_file", "src/refuters/graph_refuter.mbt", 'pub\\ fn\\ implication_key\\(implication\\ :\\ Implication\\)\\ \\->\\ String\\ \\{'),
+)
+claim('Differences', '@- The upstream reads the kind of a column of its data from the type of the',
+      'the upstream reads the kind of a column of its data from',
+      ("up", "causal_refuters/graph_refuter.py", 'if self._data[node].dtype == np.int64 or self._data[node].dtype == np.int32:'),
+      ("up", "causal_refuters/graph_refuter.py", 'variable_type[node] = "continuous"'),
+)
+claim('Differences', '@so a column of text is discrete and a column of numbers is continuous.',
+      'so a column of text is discrete and a column of numbers',
+      ("port_file", "src/refuters/graph_refuter.mbt", 'Some\\(@api\\.Column::Discrete\\(values\\)\\)\\ =>'),
+      ("port_file", "src/refuters/graph_refuter.mbt", '\\ \\ \\ \\ _\\ =>\\ Continuous'),
+)
+claim('Differences', '@- The do operator of the upstream is named `do`, and `do` is a reserved word of',
+      'the do operator of the upstream is named `do`, and `do`',
+      ("up", "causal_estimator.py", 'def do(self, x, data_df=None):'),
+      ("port_file", "src/causal_model.mbt", 'pub\\ fn\\ CausalModel::do_operator\\('),
+)
+claim('Differences', '@identifier of the estimator before it is bound when the caller gives no name',
+      'identifier of the estimator before it is bound when the caller',
+      ("up", "causal_model.py", 'if method_name is None:'),
+      ("up", "causal_model.py", 'if identified_estimand.estimands[identifier_name] is None:'),
+      ("port_file", "src/causal_model.mbt", '\\ \\ method_name\\ :\\ String,'),
+)
+claim('Differences', '@The port returns the number.',
+      'the port returns the number',
+      ("up", "causal_estimator.py", 'est = self._do(x, data_df)'),
+      ("port_file", "src/causal_model.mbt", '\\)\\ \\->\\ Double\\?\\ \\{'),
+)
+claim('Differences', '@- The interpreter of the upstream writes the name of the outcome as the list it',
+      'the interpreter of the upstream writes the name of the outcome',
+      ("up", "interpreters/textual_effect_interpreter.py", 'self.estimate._outcome_name,'),
+      ("up", "interpreters/textual_effect_interpreter.py", 'in the expected value of the outcome [{4}]".format('),
+)
+claim('Differences', '@so its sentence holds',
+      'so its sentence holds',
+      ("port_file", "src/interpreters/textual.mbt", '\\ \\ \\ \\ "\\ in\\ the\\ expected\\ value\\ of\\ the\\ outcome\\ \\["\\ \\+'),
+      ("port_file", "src/interpreters/textual.mbt", '\\ \\ \\ \\ estimate\\.outcome_name\\(\\)\\ \\+'),
+)
+claim('Differences', '@- The upstream passes the model to the interpreter of an estimate, which reads',
+      'the upstream passes the model to the interpreter',
+      ("up", "causal_model.py", 'interpreter(self, **kwargs).interpret(self._data)'),
+      ("up", "interpreters/textual_effect_interpreter.py", 'self.estimator = self.estimate.estimator'),
+      ("up", "interpreter.py", 'self.estimate = None'),
+)
+claim('Differences', '@The port takes the estimate of',
+      'the port takes the estimate',
+      ("port_file", "src/interpreters/textual.mbt", 'estimate\\ :\\ @model\\.CausalEstimate,'),
+      ("up", "interpreter.py", 'elif isinstance(instance, dowhy.causal_estimator.CausalEstimate):'),
+)
+claim('Differences', '@The `utils` package carries the generator of numpy, so the port',
+      'the `utils` package carries the generator of numpy, so the port',
+      ("up", "utils/dgp.py", 'np.random.seed(self.seed)'),
+      ("port_file", "src/utils/numpy_random.mbt", 'This\\ module\\ is\\ the\\ port\\ of\\ that\\ generator:\\ the\\ Mersenne'),
+)
+claim('Differences', '@refuters and the `gcm` package still use, so their numbers are the numbers',
+      'refuters and the `gcm` package still use, so their numbers',
+      ("port_file", "src/utils/random.mbt", 'is\\ a\\ 64\\ bit\\ xorshift,\\ which\\ is\\ enough\\ for\\ the\\ resampling\\ and\\ the\\ noise\\ the'),
+      ("port_file", "src/refuters/add_unobserved.mbt", '\\ \\ random\\ :\\ @utils\\.Random,'),
+      ("port_file", "src/gcm/auto_selection.mbt", 'let\\ rng\\ =\\ @utils\\.Random::new\\(seed\\)'),
+)
+claim('Differences', '@them as the kinds `Base` of the estimator and of the reducer, and it reports',
+      'them as the kinds `base` of the estimator and of the reducer,',
+      ("up", "causal_estimator.py", 'def _do(self, x, data_df=None):'),
+      ("up", "data_transformer.py", 'def reduce(self, target_dimensions=None):'),
+      ("port_file", "src/estimators/estimator.mbt", '\\ \\ \\ \\ Base\\ =>\\ false'),
+      ("port_file", "src/data_transformers/reducer.mbt", '\\ \\ \\ \\ Base\\ =>\\ None'),
+)
+claim('Differences', '@appears in the base class, in the causal model and in the accessor of pandas,',
+      'appears in the base class, in the causal model',
+      ("up", "causal_estimator.py", 'def do(self, x, data_df=None):'),
+      ("up", "causal_model.py", 'def do(self, x, identified_estimand, method_name=None, fit_estimator=True, method_params=None):'),
+      ("up", "api/causal_data_frame.py", 'def do('),
+)
+claim('Differences', '@coefficients, and the predicate `supports_do_operator` tells which of them',
+      'coefficients, and the predicate `supports_do_operator` tells',
+      ("port_file", "src/causal_model.mbt", 'pub\\ fn\\ CausalModel::do_operator\\('),
+      ("port_file", "src/estimators/estimator.mbt", 'pub\\ fn\\ CausalEstimator::supports_do_operator\\(self\\ :\\ CausalEstimator\\)\\ \\->\\ Bool\\ \\{'),
+)
+claim('Differences', '@absolute difference as well.',
+      'absolute difference as well',
+      ("up", "interpreters/propensity_balance_interpreter.py", '.transform(lambda x: x.max() - x.min()).reset_index()'),
+      ("port_file", "src/interpreters/propensity_balance.mbt", '\\(treated_mean\\ \\-\\ control_mean\\)\\.abs\\(\\)\\ /\\ deviation'),
+)
+claim('Differences', '@that the propensity score stratification estimator adds to the data, and the',
+      'that the propensity score stratification estimator adds',
+      ("up", "interpreters/propensity_balance_interpreter.py", '+ ["strata", "propensity_score"]'),
+      ("port_file", "src/interpreters/propensity_balance.mbt", 'let\\ strata\\ =\\ estimator\\.strata_labels\\(data\\)'),
+)
+claim('Differences', '@builds the frame of the balance, so its balance holds the common causes named',
+      'builds the frame of the balance, so its balance holds',
+      ("up", "interpreters/propensity_balance_interpreter.py", 'pd.wide_to_long(df.reset_index(), stubnames=["W"], i="index", j="common_cause_id")'),
+      ("port_file", "src/interpreters/propensity_balance.mbt", 'for\\ name\\ in\\ estimator\\.adjustment_set\\(\\)\\ \\{'),
+)
+claim('Differences', '@The port holds every common cause of the estimator.',
+      'the port holds every common cause of the estimator',
+      ("port_file", "src/interpreters/propensity_balance.mbt", 'for\\ name\\ in\\ estimator\\.adjustment_set\\(\\)\\ \\{'),
+      ("port_file", "src/interpreters/propensity_balance.mbt", 'unadjusted:\\ unadjusted_difference\\(values,\\ treatment\\),'),
+)
+claim('Differences', '@port gives `None` for it, and so does the port for the base estimator, whose',
+      'port gives `none` for it, and so does the port for the base',
+      ("up", "causal_estimators/instrumental_variable_estimator.py", 'sym_outcome = spstats.Normal(",".join(estimand.outcome_variable), 0, 1)'),
+      ("up", "causal_estimator.py", 'def construct_symbolic_estimator(self, estimand):'),
+      ("port_file", "src/estimators/symbolic.mbt", '\\ \\ \\ \\ InstrumentalVariable\\ =>\\ None'),
+      ("port_file", "src/estimators/symbolic.mbt", '\\ \\ \\ \\ Base\\ =>\\ None'),
+)
+claim('Differences', '@- The data generating processes of the upstream draw their randomness from the',
+      'the data generating processes of the upstream draw their',
+      ("up", "utils/dgp.py", 'if self.seed is not None:'),
+      ("up", "utils/dgp.py", 'np.random.seed(self.seed)'),
+      ("up", "utils/dgps/linear_dgp.py", 'confounder = np.random.randn(sample_size, len(self.confounder))'),
+)
+claim('Differences', '@of numpy, so the data of the port does not depend on the other objects of the',
+      'of numpy, so the data of the port does not depend on the other',
+      ("port_file", "src/datasets/dgp.mbt", 'generator:\\ @utils\\.NumpyRandom::new\\(seed\\.reinterpret_as_uint64\\(\\)\\),'),
+      ("port_file", "src/datasets/dgp.mbt", 'draws\\ from\\ the\\ global\\ generator\\ of\\ numpy,\\ which\\ every\\ object\\ of\\ the\\ program'),
+)
+claim('Differences', '@- The upstream holds the weights of a process in a dictionary and the weights of',
+      'the upstream holds the weights of a process in a dictionary',
+      ("up", "utils/dgps/quadratic_dgp.py", 'weights.append(self.weights)'),
+      ("up", "utils/dgps/quadratic_dgp.py", 'self.weights = weights'),
+      ("up", "utils/dgps/quadratic_dgp.py", 'bias.append(self.bias)'),
+)
+claim('Differences', '@the set of the weights and the number of the sets, and `weights_of_powers`',
+      'the set of the weights and the number of the sets,',
+      ("port_file", "src/datasets/dgp.mbt", 'pub\\ fn\\ DataGeneratingProcess::weights_of_powers\\('),
+      ("port_file", "src/datasets/dgp.mbt", '\\ \\ \\ \\ sets\\.push\\(self\\.weights\\)'),
+)
+claim('Differences', '@- The upstream raises a `ValueError` when a percentile is given for a treatment',
+      'the upstream raises a `valueerror` when a percentile is given',
+      ("up", "utils/dgp.py", 'raise ValueError("Cannot use percentile, if the input is non-binary")'),
+      ("up", "utils/dgp.py", 'self.percentile = "NA"'),
+)
+claim('Differences', '@The port holds the percentile in every configuration and uses it',
+      'the port holds the percentile in every configuration and uses',
+      ("port_file", "src/datasets/dgp.mbt", 'pub\\ fn\\ DgpConfig::percentile_is_used\\(self\\ :\\ DgpConfig\\)\\ \\->\\ Bool\\ \\{'),
+      ("port_file", "src/datasets/dgp.mbt", 'self\\.treatment_is_binary'),
+)
+claim('Differences', '@number between zero and a hundred, so the upstream takes the percentile of a',
+      'number between zero and a hundred, so the upstream takes',
+      ("up", "utils/dgp.py", 'precentile = np.percentile(data, self.percentile, axis=0)'),
+      ("up", "utils/dgp.py", 'DEFAULT_PERCENTILE = 0.9'),
+)
+claim('Differences', '@The port takes the same number.',
+      'the port takes the same number',
+      ("port_file", "src/datasets/dgp.mbt", 'let\\ threshold\\ =\\ @utils\\.percentile\\(treatment,\\ self\\.config\\.percentile\\)'),
+      ("port_file", "src/utils/stats.mbt", 'pub\\ fn\\ percentile\\(values\\ :\\ Array\\[Double\\],\\ q\\ :\\ Double\\)\\ \\->\\ Double\\ \\{'),
+)
+claim('Differences', '@- The upstream converts the first column of the treatment and returns a',
+      'the upstream converts the first column of the treatment',
+      ("up", "utils/dgp.py", 'ranks[temp[:, 0], 0] = np.arange(data.shape[0])'),
+      ("up", "utils/dgp.py", 'binary_treat_value = binary_treat_value[:, np.newaxis]'),
+)
+claim('Differences', '@- The upstream sorts the treatment with the quicksort of numpy, whose order of',
+      'the upstream sorts the treatment with the quicksort of numpy,',
+      ("up", "utils/dgp.py", 'temp = data.argsort(axis=0)'),
+)
+claim('Differences', '@sorts the rows that hold the same value in the order of the rows, so the two',
+      'sorts the rows that hold the same value in the order',
+      ("port_file", "src/datasets/dgp.mbt", 'order\\.sort_by\\(fn\\(a,\\ b\\)\\ \\{\\ @utils\\.compare_double\\(values\\[a\\],\\ values\\[b\\]\\)\\ \\}\\)'),
+      ("port_file", "src/datasets/dgp.mbt", 'fn\\ dgp_argsort\\(values\\ :\\ Array\\[Double\\]\\)\\ \\->\\ Array\\[Int32\\]\\ \\{'),
+)
+claim('Differences', '@- The upstream computes the mean of a column with the pairwise sum of numpy and',
+      'the upstream computes the mean of a column with the pairwise',
+      ("up", "utils/dgps/linear_dgp.py", 'np.matmul(confounder, self.weights["confounder=>treatment"])'),
+      ("up", "utils/dgps/linear_dgp.py", 'self.true_value = np.mean(y_treatment - y_control, axis=0)'),
+      ("port_file", "src/utils/matrix.mbt", 'pub\\ fn\\ Matrix::mul\\(self\\ :\\ Matrix,\\ other\\ :\\ Matrix\\)\\ \\->\\ Matrix\\ \\{'),
+)
+claim('Differences', '@column to the row of the matrix, the way its own loop over the indices of the',
+      'column to the row of the matrix, the way its own loop over',
+      ("up", "utils/graph_operations.py", 'for to, from_, coef in zip(dirs[0], dirs[1], adjacency_matrix[idx]):'),
+      ("up", "utils/graph_operations.py", 'd.edge(labels[from_], labels[to], label=str(coef))'),
+)
+claim('Differences', '@The port draws them the same way, so the graph of the port has',
+      'the port draws them the same way, so the graph of the port has',
+      ("port_file", "src/graph/operations.mbt", '\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ names\\[j\\]\\ \\+'),
+      ("port_file", "src/graph/operations.mbt", '\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ "\\ \\->\\ "\\ \\+'),
+)
+claim('Differences', '@- The upstream raises an error when it is asked whether a graph without a node',
+      'the upstream raises an error when it is asked whether a graph',
+      ("up", "utils/graph_operations.py", 'return nx.is_connected(u)'),
+      ("up", "utils/graph_operations.py", 'graph = graph[:9] + graph[10:-2] + graph[-1]'),
+)
+claim('Differences', '@answers that such a graph is connected and returns the empty string.',
+      'answers that such a graph is connected and returns the empty',
+      ("port_file", "src/graph/operations.mbt", '\\ \\ if\\ nodes\\.length\\(\\)\\ <=\\ 1\\ \\{'),
+      ("port_file", "src/graph/operations.mbt", '\\ \\ \\ \\ return\\ ""'),
+)
+claim('Differences', '@polynomial functions, so every function of the list it returns raises the',
+      'polynomial functions, so every function of the list it returns',
+      ("up", "utils/regression.py", 'def poly_term(x):'),
+      ("up", "utils/regression.py", 'return x[:, [0]] ** degree'),
+)
+claim('Differences', '@closes over the degree of its own function, so every function of the list',
+      'closes over the degree of its own function, so every function',
+      ("port_file", "src/utils/regression.mbt", '\\ \\ \\ \\ let\\ power\\ =\\ degree'),
+      ("port_file", "src/utils/regression.mbt", '\\ \\ \\ \\ \\ \\ values\\.push\\(power_of\\(row\\[0\\],\\ power\\)\\)'),
+)
+
+# ---- verification ----
+claim('Verification', '@The gate starts with a clean build.',
+      'the gate starts with a clean build',
+      ("port_file", ".github/workflows/check.yml", 'run:\\ moon\\ clean'),
+)
+claim('Verification', '@- **The numbers of the upstream.** Every estimate of the port is compared',
+      'the numbers of the upstream. every estimate of the port',
+      ("port_file", "_verify/estimator_suite_reference.py", 'The\\ script\\ runs\\ the\\ upstream\\ `dowhy`\\ on\\ the\\ very\\ rows\\ the\\ port\\ works\\ on,\\ for'),
+)
+claim('Verification', '@script `_verify/check_published_counts.py` measures every count this README',
+      'script `_verify/check_published_counts.py` measures every count',
+      ("port_file", "_verify/check_published_counts.py", 'This\\ script\\ measures\\ every\\ count\\ again,\\ from\\ the\\ artefact\\ that\\ holds\\ it,\\ and'),
+)
+claim('Verification', '@well, so a table that names the wrong packages holds the right number and the',
+      'well, so a table that names the wrong packages holds the right',
+      ("port_file", "_verify/check_published_counts.py", '\\#\\ The\\ table\\ of\\ the\\ layout\\ of\\ the\\ README\\ has\\ to\\ name\\ every\\ package\\ of\\ the'),
+)
+claim('Verification', '@- **The sentences of this README.** The script `_verify/audit_readme.py` ties',
+      'the sentences of this readme. the script',
+      ("port_file", "_verify/audit_readme.py", '\\*\\ a\\ claim\\ about\\ the\\ upstream\\ is\\ checked\\ against\\ the\\ source\\ of\\ the\\ upstream'),
+)
+claim('Verification', '@claim away from the sentence it describes, and the audit is red when a claim',
+      'claim away from the sentence it describes, and the audit is red',
+      ("port_file", "_verify/audit_readme.py", 'that\\ a\\ document\\ that\\ grows\\ does\\ not\\ move\\ the\\ claims\\ away\\ from\\ the'),
+)
+claim('Verification', '@checkout to hold every one of them, so a module of an older version of the',
+      'checkout to hold every one of them, so a module of an older',
+      ("port_file", "_verify/audit_readme.py", 'upstream\\ that\\ the\\ package\\ ports\\.\\ A\\ module\\ the\\ upstream\\ does\\ not\\ have\\ is\\ a'),
+)
+claim('Verification', '@runs on the machine of the repository and not on the runner of the CI.',
+      'runs on the machine of the repository and not on the runner',
+      ("port_file", "_verify/audit_readme.py", 'UPSTREAM\\ =\\ Path\\(r"D:\\\\src\\\\MiniMax\\\\git\\\\dowhy\\\\dowhy\\-0\\.14\\\\dowhy"\\)'),
+)
+claim('Verification', '@constants and the artefacts those scripts publish and requires this document',
+      'constants and the artefacts those scripts publish and requires',
+      ("port_file", ".github/workflows/check.yml", 'run:\\ python3\\ _verify/check_published_counts\\.py'),
+)
+claim('Verification', '@one, so a document that names no version at all is reported as a document',
+      'one, so a document that names no version at all is reported',
+      ("port_file", ".github/scripts/check_readme_sync.py", 'It\\ reports\\ every\\ disagreement\\ it\\ finds\\ and\\ not\\ only\\ the\\ first\\ one\\.\\ The\\ checks'),
+)
+claim('Verification', '@description is the summary on the page of the registry, and the list of the',
+      'description is the summary on the page of the registry,',
+      ("port_file", ".github/scripts/check_readme_sync.py", 'The\\ description\\ is\\ the\\ summary\\ of\\ the\\ package\\ on\\ the\\ page\\ of\\ the\\ registry,'),
+)
+claim('Verification', '@number that is neither is a number that drifts without a warning, and the',
+      'number that is neither is a number that drifts without',
+      ("port_file", "_verify/check_number_coverage.py", '"README\\.mbt\\.md:%d:\\ the\\ number\\ %s\\ is\\ neither\\ a\\ measurement\\ nor\\ named"'),
+)
+claim('Verification', '@drifts the same way, and the table of the spelled counts names every one of',
+      'drifts the same way, and the table of the spelled counts names',
+      ("port_file", "_verify/check_number_coverage.py", '\\#\\ The\\ counts\\ of\\ the\\ README\\ that\\ are\\ spelled\\ as\\ a\\ word\\.\\ \\ The\\ token\\ of\\ the'),
+)
+claim('Verification', '@bound is the smallest number with two significant digits that is not below',
+      'bound is the smallest number with two significant digits',
+      ("port_file", "_verify/agreement.py", 'The\\ bound\\ is\\ the\\ smallest\\ number\\ with\\ two\\ significant\\ digits\\ that\\ is\\ not\\ below'),
+)
+claim('Verification', '@implementation packages, so that a published package never carries a test-only',
+      'implementation packages, so that a published package never',
+      ("port_file", "src/tests/moon.pkg", '"riantr/moonbit_dowhy/datasets",'),
+)
+claim('Verification', '@The port reproduces the numbers of the upstream on the fixtures of the',
+      'the port reproduces the numbers of the upstream on the fixtures',
+      ("port_file", "_verify/estimator_suite_reference.py", 'The\\ rows\\ of\\ the\\ port\\ are\\ replicated\\ by\\ `_verify/port_linear_dataset\\.py`,\\ so\\ the'),
+)
+claim('Verification', '@not been measured against a production load, it has not been deployed by a',
+      'not been measured against a production load, it has not been',
+      ("port_file", "_verify/port_measurements.json", '"total":\\ 890'),
+)
+
+# ---- scope ----
+claim('Scope', '@numbers of the upstream, and the behaviours that differ on purpose are listed',
+      'numbers of the upstream, and the behaviours that differ on',
+      ("port_file", "_verify/estimator_suite_reference.py", 'The\\ script\\ runs\\ the\\ upstream\\ `dowhy`\\ on\\ the\\ very\\ rows\\ the\\ port\\ works\\ on,\\ for'),
+)
+claim('Scope', '@The following are **not** in this release.',
+      'the following are not in this release',
+      ("up", "do_samplers/mcmc_sampler.py", 'import pymc3 as pm'),
+)
+claim('Scope', '@approximated, because a wrong answer is worse than a missing one:',
+      'approximated, because a wrong answer is worse than a missing',
+      ("port_file", "src/causal_model.mbt", '"The\\ method\\ "\\ \\+\\ method_name\\ \\+\\ "\\ is\\ not\\ supported\\ by\\ this\\ port\\ of\\ DoWhy",'),
+)
+claim('Scope', '@- the **MCMC sampler** of the do samplers, which needs the inference engine the',
+      'the mcmc sampler of the do samplers, which needs the inference',
+      ("up", "do_samplers/mcmc_sampler.py", 'import pymc3 as pm'),
+)
+claim('Scope', '@- the **natural direct effect** of the mediation.',
+      'the natural direct effect of the mediation',
+      ("port_file", "src/identifiers/mediation.mbt", 'The\\ natural\\ direct\\ effect\\ is\\ not\\ ported;\\ the\\ upstream\\ computes\\ it\\ with\\ a'),
+)
+claim('Scope', '@is ported;',
+      'is ported;',
+      ("port_file", "src/identifiers/mediation.mbt", 'pub\\ fn\\ identify_nie_effect\\('),
+)
+claim('Scope', '@- the **Lalonde** and the **PSID** data sets, which the upstream downloads from',
+      'the lalonde and the psid data sets, which the upstream',
+      ("up", "datasets.py", 'Downloads and returns the Lalonde dataset from https://users.nber.org'),
+)
+claim('Scope', '@- the **drawing** of a plot.',
+      'the drawing of a plot',
+      ("port_file", "src/plotting/graphviz.mbt", 'The\\ upstream\\ hands\\ the\\ graph\\ to\\ Graphviz,\\ which\\ draws\\ it\\.\\ The\\ port\\ writes'),
+)
+
+# ---- requirements ----
+claim('Requirements', '@- **No runtime dependency.** The package is pure MoonBit, so `moon add` pulls',
+      'no runtime dependency. the package is pure moonbit, so `moon',
+      ("port_file", "moon.mod", 'Pure\\ MoonBit\\ with\\ zero\\ external\\ runtime\\ dependencies\\.'),
+)
+claim('Requirements', '@does not need it.',
+      'does not need',
+      ("port_file", "src/examples/moon.pkg", 'pkgtype\\(kind:\\ "executable"\\)'),
+)
+
+# ---- source and license ----
+claim('Source and license', '@MIT.',
+      'mit',
+      ("port_file", "LICENSE", 'MIT\\ License'),
+      ("up", "../LICENSE", 'MIT License'),
+)
+claim('Source and license', '@The text of the license is in the file',
+      'the text of the license is in the file',
+      ("port_file", "LICENSE", 'Permission\\ is\\ hereby\\ granted,\\ free\\ of\\ charge,\\ to\\ any\\ person\\ obtaining\\ a\\ copy'),
+      ("up", "../LICENSE", 'Permission is hereby granted, free of charge, to any person obtaining a copy'),
+)
+claim('Source and license', '@The port is written in MoonBit and has no runtime dependency.',
+      'the port is written in moonbit and has no runtime dependency',
+      ("port_file", "moon.mod", 'Pure\\ MoonBit\\ with\\ zero\\ external\\ runtime\\ dependencies\\.'),
+)
+claim('Source and license', '@package are published to the registry of MoonBit by the CI of the repository.',
+      'package are published to the registry of moonbit by the ci',
+      ("port_file", ".github/workflows/publish.yml", 'moon\\ publish'),
+)
+
 # ---------------------------------------------------------------- probes ----
 
 

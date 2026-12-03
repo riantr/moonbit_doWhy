@@ -1375,9 +1375,12 @@ statsmodels / scikit-learn conventions are deliberate:
   edge is its weight, and the upstream draws the edges from the column to the
   row of the matrix, the way its own loop over the indices of the matrix does.
   The port draws them the same way.
-- The text of a number is the text of Python, so an integral number keeps its
-  decimal point. The helper is the public function `utils::float_text`, and the
-  `plotting` package takes it from there.
+- The text of a number is the text of MoonBit with a decimal point added to an
+  integral number, so an integral number keeps its decimal point, and it is the
+  text of Python for the numbers that Python writes without an exponent, while
+  the texts of the port and of the upstream differ for the numbers in the
+  exponent range of Python. The helper is the public function
+  `utils::float_text`, and the `plotting` package takes it from there.
 - The ordered set of the `utils` package is the port of
   `dowhy.utils.ordered_set.OrderedSet`. The set of the upstream holds any
   hashable value and the set of the port holds names, which are the values the
@@ -2063,7 +2066,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **128 claims** of the README
+  `_verify/audit_readme.py` encodes the **553 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2084,8 +2087,14 @@ README makes, so they are tracked in the repository:
   number are the blind spot of the audit. The release of 0.0.115 reviewed the
   390 sentences of the 441 that the slices held against the upstream and
   against the tree, and the release of 0.0.116 read the 51 sentences of the
-  tail of the differences that the first review did not reach. The two reviews
-  corrected **twenty-five** and **three** of them, and every one of the
+  tail of the differences that the first review did not reach. The release of
+  0.0.118 read the 425 sentences that were left, in six slices, and bound every
+  one of them to the place of the upstream or of the tree that holds it, so the
+  blind spot of the audit is empty now. The three reviews corrected
+  **twenty-five**, **three** and **one** of them, and the last one corrected a
+  docstring of the tree as well: the upstream computes the confidence interval
+  of the two stage regression estimator with the generic bootstrap, and the
+  docstring of the port said that the upstream reports none. Every one of the
   corrected sentences holds a claim of the audit now, so that the corrected
   sentences are checked from then on:
   the upstream has no check for more than one outcome variable in the two stage
@@ -2114,7 +2123,11 @@ README makes, so they are tracked in the repository:
   propensity scores moves neither the matches nor the strata, the do operator
   of the model of the upstream cannot run, the base classes of the upstream
   leave the operations of their subclasses to them, and the public do operator
-  of the upstream calls the `_do` of the estimator.
+  of the upstream calls the `_do` of the estimator, the text of a number is the
+  text of MoonBit with a decimal point and the texts of the port and of the
+  upstream differ for the numbers in the exponent range of Python, and the
+  upstream computes the confidence interval of the two stage regression
+  estimator with the generic bootstrap.
   The table of the layout of the packages is audited as well: a probe reads the
   names of the modules of the upstream out of the third column of the table and
   requires the checkout of the upstream to hold every one of them, the class of

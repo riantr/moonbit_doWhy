@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.117.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.118.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -717,8 +717,11 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   edges whose weight is larger than `0.01` in absolute value, the label of an
   edge is its weight, and the upstream draws the edges from the column to the
   row of the matrix, the way its own loop over the indices of the matrix does.
-  The text of a number is the text of Python, so an integral number keeps its
-  decimal point.
+  The text of a number is the text of MoonBit with a decimal point added to an
+  integral number, so an integral number keeps its decimal point, and it is the
+  text of Python for the numbers that Python writes without an exponent, while
+  the texts of the port and of the upstream differ for the numbers in the
+  exponent range of Python.
 
 ## Deliberate differences from upstream
 
@@ -1062,9 +1065,9 @@ following ways:
   global for them to live in, and it runs nothing in parallel.
 - `gcm` detects a categorical input from the numeric shape instead of from
   the numpy dtype, so a distinct number is a category of the categorical
-  divergence, and `auto_estimate_kl_divergence` dispatches to it when the
-  caller sets its flag `categorical`. The flag carries the information the
-  dtype of the upstream would carry.
+  divergence, while `auto_estimate_kl_divergence`, which only sees a matrix
+  of numbers, dispatches to it when the caller sets its flag `categorical`.
+  The flag carries the information the dtype of the upstream would carry.
 - `gcm` fits the `GaussianMixtureDensityEstimator` with the model of the
   upstream, which is a variational Bayesian mixture; the port fits the same
   model with the mean field variational update and draws the centres of the
@@ -1843,11 +1846,13 @@ one of the four backends passes its 890 tests.
   the ones that are bound by neither. The script
   `_verify/check_readme_sentences.py` measures the coverage again and requires
   the artefact of the repository to hold the measurement, so a sentence that
-  nobody binds is a diff of the artefact and not a silent change. MEASURED: 425
+  nobody binds is a diff of the artefact and not a silent change. MEASURED: 0
   of the sentences of this document are bound by neither a claim of the audit
-  nor a number of the checker of the counts, and the checker of the published
-  counts requires this document to state that number, so the blind spot cannot
-  grow without a number of the document that says so.
+  nor a number of the checker of the counts, so every sentence of the document
+  is held by a claim of the audit or by a number of the checker of the counts,
+  and the checker of the published counts requires this document to state that
+  number, so the blind spot cannot grow without a number of the document that
+  says so.
 - **The reference numbers of the upstream.** The scripts under `_verify/` that
   run the upstream need its checkout beside the repository, so they run on the
   machine of the repository and not on the runner of the CI. The CI reads the
@@ -1907,4 +1912,5 @@ The source of the repository is on
 [GitHub](https://github.com/riantr/moonbit_doWhy), and the releases of the
 package are published to the registry of MoonBit by the CI of the repository.
 
-MIT. See [LICENSE](LICENSE).
+MIT. The text of the license is in the file
+[LICENSE](LICENSE).

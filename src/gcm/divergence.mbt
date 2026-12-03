@@ -12,6 +12,11 @@
 /// tells the estimator that the sample holds the categories of a categorical
 /// distribution, and the categorical estimator has to be called explicitly
 /// otherwise.
+///
+/// Where the frame of the data is still at hand, the port decides from its
+/// kind of the column instead: a discrete column is categorical and a numeric
+/// one is not. The callers of the divergence use that decision and call the
+/// categorical estimator themselves.
 
 ///|
 /// Whether the matrix holds probability vectors.

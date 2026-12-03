@@ -141,7 +141,9 @@ fn CausalEstimator::fit_two_stage_regression(
 ///
 /// The estimate is the product of the two effects: the effect of the treatment
 /// on the mediator and the effect of the mediator on the outcome. The upstream
-/// reports no confidence interval for it, so the port reports none either.
+/// computes its confidence interval with the generic bootstrap of
+/// `CausalEstimator`, and the port reports no interval for it, because it has
+/// no bootstrap for this estimator.
 fn CausalEstimator::estimate_two_stage_regression(
   self : CausalEstimator,
   data : @api.DataFrame,

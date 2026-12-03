@@ -5,6 +5,45 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.118] - 2026-12-03
+
+### Changed
+
+- **Every sentence of the README is now held by a check.** The sentences of the
+  document that no claim of the audit named and that held no bound number were
+  the blind spot of the audit: no check of the repository went red when the
+  upstream or the tree moved away from them. The release read the 425 sentences
+  that were left, in six slices, against the source of the upstream and against
+  the tree of the port, and bound every one of them to the place that holds it,
+  so the blind spot of the audit is empty. MEASURED: 0 of the 656 sentences of
+  the document are bound by neither a claim of the audit nor a number of the
+  checker of the counts, and the checker of the published counts requires the
+  document to state that number, so a sentence that nobody binds is a diff of
+  the artefact and not a silent change.
+- **The audit holds 553 claims instead of 128.** The 425 new claims name the
+  sentences of the blind spot, and every one of them cites the file of the
+  upstream or of the tree that holds the text it rests on, so that the sentence
+  goes red when the upstream or the tree moves away from it.
+- **The text of a number is the text of MoonBit and not the text of Python.**
+  The README, the working agreements and the docstrings of the helper
+  `utils::float_text` said that the port writes a number the way Python writes
+  it. The port writes the text of MoonBit with a decimal point added to an
+  integral number, so the two texts agree for the numbers that Python writes
+  without an exponent and differ for the numbers in the exponent range of
+  Python. The review measured the difference: the port writes `1e20` as
+  `100000000000000000000.0` where Python writes `1e+20`.
+- **The upstream computes the confidence interval of the two stage regression
+  estimator with the generic bootstrap.** The docstring of the port said that
+  the upstream reports no interval for it, and the README says the opposite
+  since the release of 0.0.115. The docstring is corrected.
+- **The wording of the categorical detection is exact now.** The README said
+  that `gcm` detects a categorical input from the numeric shape and that
+  `auto_estimate_kl_divergence` dispatches to the categorical divergence when
+  the caller sets its flag. Those are two paths: the frame of the data decides
+  from the kind of its column, and the estimator that only sees a matrix of
+  numbers asks the caller. The docstring of the module of the divergence names
+  both.
+
 ## [0.0.117] - 2026-12-03
 
 ### Changed
