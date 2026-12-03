@@ -383,7 +383,7 @@ def upstream_interpreter() -> dict:
 
 def packages_of_the_port() -> int:
     """The number of the packages below the root of the port."""
-    return len([path for path in PORT.iterdir() if (path / "moon.pkg").exists()])
+    return len(the_packages_of_the_port())
 
 
 def test_files_of_the_port() -> int:
@@ -406,6 +406,44 @@ def floor_of_the_toolchain() -> str:
     found = re.search(r"MOON_VERSION:\s*([0-9.]+)", text)
     if found is None:
         raise SystemExit("the workflow of the gate holds no MOON_VERSION")
+    return found.group(1)
+
+
+def the_packages_of_the_port() -> list[str]:
+    """The names of the packages below the root of the port."""
+    return sorted(
+        path.name for path in PORT.iterdir() if (path / "moon.pkg").exists()
+    )
+
+
+def the_packages_named_by_the_readme() -> list[tuple[str, str]]:
+    """The packages the table of the layout of the README names.
+
+    Every row of the table names a package of the port and the import path of
+    that package, so the table has to name every package of the tree and the
+    path of every row has to be the name of the module and the name of the
+    package.
+    """
+    text = README.read_text(encoding="utf-8")
+    begin = text.find("## Package layout")
+    if begin < 0:
+        raise SystemExit("the README holds no section of the layout of the packages")
+    end = text.find("\n## ", begin + 5)
+    section = text[begin:] if end < 0 else text[begin:end]
+    rows: list[tuple[str, str]] = []
+    for line in section.splitlines():
+        found = re.match(r"^\| `([a-z_]+)` \| `([^`]+)` \|", line)
+        if found:
+            rows.append((found.group(1), found.group(2)))
+    return rows
+
+
+def the_name_of_the_module() -> str:
+    """The name of the module the manifest holds."""
+    text = (ROOT / "moon.mod").read_text(encoding="utf-8")
+    found = re.search(r'name\s*=\s*"([^"]+)"', text)
+    if found is None:
+        raise SystemExit("the manifest holds no name of the module")
     return found.group(1)
 
 
@@ -2566,6 +2604,60 @@ def main() -> int:
         print(
             "the row of the notebooks names the %d notebook(s) the port mirrors"
             % mirrored
+        )
+
+    # The table of the layout of the README has to name every package of the
+    # tree, has to name no package that the tree does not hold and has to
+    # carry the import path of every package it names. The count of the
+    # packages is measured, but a table that names the right number of the
+    # wrong packages is still a table that drifts, so the names are compared
+    # one by one here.
+    module = the_name_of_the_module()
+    packages = the_packages_of_the_port()
+    rows = the_packages_named_by_the_readme()
+    if arguments.falsify:
+        # The falsifying run drops the last row of the table, adds a package
+        # the tree does not hold and breaks the path of the row before it, so
+        # that every one of the three checks has to fail.
+        rows = rows[:-1]
+        rows.append(("falsified_package", f"{module}/falsified_package"))
+        if len(rows) > 1:
+            name, path = rows[-2]
+            rows[-2] = (name, path + "_broken")
+    named = [name for name, _ in rows]
+    missing = [name for name in packages if name not in named]
+    extra = [name for name in named if name not in packages]
+    duplicates = sorted({name for name in named if named.count(name) > 1})
+    broken = [
+        f"{name} -> {path}"
+        for name, path in rows
+        if path != f"{module}/{name}"
+    ]
+    for name in missing:
+        failures.append(
+            "the table of the layout of the README does not name the package "
+            f"{name} of the tree"
+        )
+    for name in extra:
+        failures.append(
+            "the table of the layout of the README names the package "
+            f"{name}, and the tree holds no such package"
+        )
+    for name in duplicates:
+        failures.append(
+            "the table of the layout of the README names the package "
+            f"{name} more than once"
+        )
+    for row in broken:
+        failures.append(
+            f"the table of the layout of the README holds the row {row}, and "
+            "the import path of a package is the name of the module and the "
+            "name of the package"
+        )
+    if not (missing or extra or duplicates or broken):
+        print(
+            "the table of the layout names the %d package(s) of the tree and "
+            "the import path of every row" % len(packages)
         )
 
     if failures:

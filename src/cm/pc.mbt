@@ -1,13 +1,16 @@
 /// The PC (Peter-Clark) causal discovery algorithm.
 ///
-/// This is the port of the algorithm of Spirtes, Glymour and Scheines that
-/// the upstream `dowhy.cm.pc.PC` and `causal-learn` implement. The
-/// algorithm starts from the complete undirected graph over the variables,
-/// removes an edge as soon as a subset of the remaining neighbours of its
-/// endpoints makes the endpoints conditionally independent, orients the
-/// v-structures of the resulting skeleton and extends the orientation with
-/// Meek's rules. The result is the CPDAG of the Markov equivalence class of
-/// the data generating process.
+/// This is the implementation of the algorithm of Spirtes, Glymour and
+/// Scheines that `causal-learn` implements. The upstream 0.14 has no
+/// discovery algorithm of its own: its `dowhy.graph_learner.GraphLearner` is
+/// the base class of the learners of the external libraries, and its own
+/// documentation takes the learnt graph from such a library, so the port runs
+/// the PC algorithm in it. The algorithm starts from the complete undirected
+/// graph over the variables, removes an edge as soon as a subset of the
+/// remaining neighbours of its endpoints makes the endpoints conditionally
+/// independent, orients the v-structures of the resulting skeleton and extends
+/// the orientation with Meek's rules. The result is the CPDAG of the Markov
+/// equivalence class of the data generating process.
 
 ///|
 /// A partially directed acyclic graph, the result of the PC algorithm.

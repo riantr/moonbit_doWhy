@@ -5,6 +5,51 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.110] - 2026-12-03
+
+### Fixed
+
+- **The README credited the PC algorithm to the upstream, and the upstream has
+  no discovery algorithm of its own.** The upstream 0.14 holds
+  `dowhy/graph_learner.py` -- the base class of the learners of the external
+  libraries -- and `dowhy/graph_learners/` -- the adapters of GES, CDT and
+  LiNGAM -- and nothing else: there is no `dowhy.cm` package, no `fisherz` test
+  and no PC algorithm in the whole tree. Its own documentation says so: "DoWhy
+  does not implement graph discovery algorithms", and it takes the learnt graph
+  from `causal-learn` or `dodiscover`. The README said the opposite in three
+  places -- in the scope, in the table of the status and in the table of the
+  layout of the packages -- and the port of the `cm` package carried the header
+  comment that named a `dowhy.cm.pc.PC` that does not exist. The three
+  sentences and the two header comments say now that the port carries the PC
+  algorithm and its Fisher-z test on its own.
+
+### Changed
+
+- **The table of the layout of the packages of the README is gated now.** The
+  number of the packages was measured and the README had to state it, but the
+  table could name eighteen packages that were not the eighteen of the tree and
+  the count would not have noticed. The checker of the published counts reads
+  the names of the table one by one now: the table has to name every package of
+  the tree, has to name no package that the tree does not hold and has to carry
+  the import path of every package it names, which is the name of the module
+  and the name of the package. The `--falsify` mode of the checker drops a row,
+  adds a package and breaks a path, and the check has to go red every time.
+- **The audit of the sentences can read the documentation of the upstream.** A
+  claim about the upstream that its source cannot carry -- the sentence that
+  names the discovery algorithm of the upstream -- is bound to its
+  documentation now, with a new kind of evidence.
+- **The table of the layout of the packages is audited now.** The section held
+  no claim at all, and its third column names twenty modules of the upstream:
+  a probe reads the names out of the table and requires the checkout of the
+  upstream to hold every one of them, the class of a name that ends in one
+  included, so a module of an older version of the upstream is reported. The
+  row of the `cm` package is bound to the base class of the upstream and to the
+  three files of the port that carry the learner, the algorithm and its test.
+  The audit holds ninety-two claims now.
+- **A new working agreement of the repository.** A module that the upstream
+  does not have is not a port of that module, and a table of the packages of
+  the tree is gated by the names of the packages and not by their number.
+
 ## [0.0.109] - 2026-12-03
 
 ### Fixed

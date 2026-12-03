@@ -7,9 +7,9 @@
  "files": 228,
  "files_with_an_indexed_loop": 17,
  "indexed_loop_places": [
-  "src/cm/pc.mbt:213",
-  "src/cm/pc.mbt:233",
-  "src/cm/pc.mbt:238",
+  "src/cm/pc.mbt:216",
+  "src/cm/pc.mbt:236",
+  "src/cm/pc.mbt:241",
   "src/datasets/random_graph.mbt:322",
   "src/datasets/random_graph.mbt:765",
   "src/gcm/falsify.mbt:1308",

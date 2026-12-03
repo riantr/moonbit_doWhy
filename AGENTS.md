@@ -1388,7 +1388,7 @@ statsmodels / scikit-learn conventions are deliberate:
 | `estimators` | `dowhy.causal_estimators`, with the conditional estimates of the regression based ones, the two stage regression of the frontdoor and of the mediation estimand, the do operator, the distance matching estimator, the symbolic estimators and the base estimator of the upstream |
 | `refuters` | `dowhy.causal_refuters`, with the significance test of the refutations and the graph refutation |
 | `overrule` | the `OverRule` algorithm of the refuter that assesses the support and the overlap: the binariser of the features, the sampler of the reference samples, the beam search of the pricing problem, the program of the rules and its rounding |
-| `cm` | the PC causal discovery algorithm and the Fisher-z test |
+| `cm` | the PC causal discovery algorithm and the Fisher-z test -- **the upstream 0.14 has no discovery algorithm of its own** |
 | `gcm` | the portable core of `dowhy.gcm`: the statistics, the confidence intervals, the divergences, the density estimators, the Shapley values, the independence tests, the **CatBoost encoder** of the categorical columns, the prediction models, the causal mechanisms, the automatic assignment of the mechanisms with the selection of the model by cross validation and the test of a linear relationship, the feature relevance, the intrinsic causal influence, the equation parser, the fitting of a causal model, the what-if queries, the validation layer, the falsification layer, the model evaluation layer, the anomaly detection layer, the unit change layer, the uncertainty estimates, the distribution change layer -- the plain one and the multiply-robust one -- and the arrow strength layer |
 | `datasets` | `dowhy.datasets` (the random graph data set), the **data generating processes** of `dowhy.utils.dgp` and of `dowhy.utils.dgps`, and the deterministic test fixtures |
 | `data_transformers` | `dowhy.data_transformers` (the PCA reducer and the base reducer of the upstream) |
@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **90 claims** of the README
+  `_verify/audit_readme.py` encodes the **92 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2051,6 +2051,11 @@ README makes, so they are tracked in the repository:
   The rule for a new claim: say what the code does, cite where it does it,
   and let the audit check the citation; a claim the audit cannot reach is a
   claim the reader cannot check.
+  The table of the layout of the packages is audited as well: a probe reads the
+  names of the modules of the upstream out of the third column of the table and
+  requires the checkout of the upstream to hold every one of them, the class of
+  a name that ends in one included, so a module of an older version of the
+  upstream is reported.
 - **The description of the package is a summary, and the check of it reports
   every disagreement.** The description of `moon.mod` is what the page of the
   registry shows in front of a user, and the list of the features of the port
@@ -2429,6 +2434,27 @@ README makes, so they are tracked in the repository:
   files of the port and from the file of the collected cases of the upstream.
   A list that misses a name is a list that drifts, and the count of the list
   is the count of the notebooks.
+- **The table of the layout of the packages of the README names every package
+  of the tree.** The number of the packages was measured and the README had to
+  state it, but a table that names the wrong packages holds the right number
+  and the wrong names, so the count alone never noticed. The checker of the
+  published counts reads the names of the table one by one now: the table has
+  to name every package of the tree, has to name no package that the tree does
+  not hold and has to carry the import path of every package it names, which
+  is the name of the module and the name of the package. A list of things is
+  gated by the names of the things and not by their number.
+- **A module that the upstream does not have is not a port of that module.**
+  The README said that the port carries the PC algorithm of the upstream, and
+  the upstream 0.14 has no discovery algorithm of its own: the tree holds
+  `dowhy/graph_learner.py` -- the base class of the learners of the external
+  libraries -- and `dowhy/graph_learners/` -- the adapters of GES, CDT and
+  LiNGAM -- and neither a `dowhy.cm` package nor a `fisherz` test nor a PC
+  algorithm. The rule for a claim about the upstream: the checkout of the
+  upstream has to hold the module, the file, the function or the class that the
+  claim names, and the documentation of the upstream is evidence as well as its
+  source -- it is the documentation that says "DoWhy does not implement graph
+  discovery algorithms". A claim that names a module of the upstream is bound
+  to the tree of the upstream and not to the tree of the port.
 - **A count of the cases of a test file is a count of the test blocks and
   not a count of the calls.** A test that asserts twice calls the function
   twice, so a count of the calls is a count of the assertions and not a count

@@ -66,6 +66,10 @@ EXEMPTIONS: list[tuple[str, str]] = [
         "the version of the upstream the package is a port of",
     ),
     (
+        r"the upstream 0\.14",
+        "the version of the upstream the package is a port of",
+    ),
+    (
         r"numpy 2\b",
         "the version of numpy that breaks the upstream",
     ),

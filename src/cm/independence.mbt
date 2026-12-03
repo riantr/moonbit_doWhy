@@ -1,8 +1,10 @@
 ///|
 /// The Fisher z test of conditional independence.
 ///
-/// This is the port of the `fisherz` test of `causal-learn`, the test the
-/// upstream `dowhy.cm.pc.PC` used under the hood. The partial correlation of
+/// This is the implementation of the `fisherz` test of `causal-learn`. The
+/// upstream 0.14 has no test of its own for the conditional independence of a
+/// discovery, because it has no discovery algorithm of its own, so the port
+/// carries the test with the algorithm. The partial correlation of
 /// two variables given a conditioning set is read from the inverse of the
 /// correlation sub matrix of the two variables and of the conditioning set,
 /// and the Fisher transform `z = 0.5 * ln((1 + r) / (1 - r))` is divided by

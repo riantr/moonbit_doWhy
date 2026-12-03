@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.109.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.110.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -25,8 +25,9 @@ approximated, because a wrong answer is worse than a missing one:
 - the **causal prediction** of the upstream (`dowhy.causal_prediction`), which
   depends on PyTorch;
 - the **causal discovery** of the upstream that loads an external library --
-  `dowhy.graph_learners` with GES, CDT or LiNGAM. The port wraps the PC
-  algorithm and its Fisher-z test and nothing else;
+  `dowhy.graph_learners` with GES, CDT or LiNGAM. The upstream 0.14 implements
+  no discovery algorithm of its own, so the port carries the PC algorithm and
+  its Fisher-z test on its own, and nothing else;
 - the **MCMC sampler** of the do samplers, which needs the inference engine the
   upstream takes from PyMC3;
 - the **REISZ refuter** of the upstream (`dowhy.causal_refuters.reisz`), which
@@ -73,7 +74,7 @@ approximated, because a wrong answer is worse than a missing one:
 | Intervention sampling | `dowhy.do_sampler`, `dowhy.do_samplers` | ported (the weighting, multivariate weighting and kernel density samplers) -- the MCMC sampler is **not ported**, it needs an inference engine upstream takes from PyMC3 |
 | Time series | `dowhy.timeseries` | ported (the temporal graph, its readers of a CSV and of a DOT, and the temporal shift) |
 | Plotting | `dowhy.utils.plotting`, `dowhy.utils.graphviz_plotting`, `dowhy.utils.networkx_plotting` | ported (the width of the arrows, the label and the colour of the nodes and of the edges, the layer of every node, the uncertainty bars of a bar plot and the graph of an adjacency matrix) -- the port **draws nothing**, it computes the attributes of the two backends of the upstream and writes the ones of the Graphviz backend as a DOT document |
-| Causal discovery | `dowhy.graph_learners` | ported (the PC algorithm with the Fisher-z test of conditional independence) |
+| Causal discovery | `dowhy.graph_learners` | ported (the PC algorithm with the Fisher-z test of conditional independence) -- **the upstream 0.14 implements no discovery algorithm of its own**: its documentation takes the learnt graph from a discovery library and expects the integration with `causal-learn` and `dodiscover`, so the port carries the PC algorithm on its own |
 | Causal discovery | `dowhy.graph_learners` (GES, CDT, LiNGAM) | **not ported** -- upstream loads the class of the discovery library the caller names with `importlib.import_module` -- the package `ges` (https://pypi.org/project/ges), the package `cdt` and the package `lingam` -- so this dependency-free port does not wrap them |
 | Graphical causal models | `dowhy.gcm` | **partially ported** -- the configuration, the general helpers, the **CatBoost encoder** of the categorical columns, the p-value merging, the F-test, the marginal expectation, the bootstrap confidence intervals, the Kullback-Leibler divergences, the kernel density estimator, the Shapley values, the independence tests (the regression, **with and without categorical data**, the generalised covariance measure, the **kernel based** one, **with categorical data**, and the **randomised** one), the prediction models -- the linear one, the **polynomial** ones and the **decision tree** --, the **model that selects itself** out of a zoo of models --, the causal mechanisms, the stochastic models, **with the beta distribution, with the automatic selection of the family and with the Bayesian Gaussian mixture**, the noise of a causal model, **with a categorical root and with a categorical target**, the **feature relevance**, the **intrinsic causal influence**, **with a categorical target and with a categorical root**, the **equation parser**, the probabilistic causal models, the fitting of a causal model, the automatic assignment of the mechanisms, **with the selection of the model of a node by cross validation** and **with the model that selects itself**, the **test of a linear relationship** and the **missing values**, the **what-if queries**, **with the categorical variables and with the discrete data**, the **validation** layer, the **falsification** layer, **with the categorical data**, the **model evaluation** layer, the **anomaly detection** layer (the detection and the attribution, **with a non-linear mechanism** and **without a causal model**), the **unit change** layer, **with its dispatcher and with the predicates of the exceptions of the upstream**, the **uncertainty** estimates, the **distribution change** layer -- the plain one and the **multiply-robust** one -- and the **arrow strength** layer are ported |
 | Causal prediction | `dowhy.causal_prediction` | **not ported** -- upstream depends on PyTorch |
@@ -286,7 +287,7 @@ source tree.
 | `do_samplers` | `riantr/moonbit_dowhy/do_samplers` | `dowhy.do_sampler`, `dowhy.do_samplers`, with **the propensity score of the treatment** |
 | `timeseries` | `riantr/moonbit_dowhy/timeseries` | `dowhy.timeseries` (the temporal graph and the temporal shift) |
 | `plotting` | `riantr/moonbit_dowhy/plotting` | `dowhy.utils.plotting`, `dowhy.utils.graphviz_plotting` and `dowhy.utils.networkx_plotting`: the width of the arrows, the label and the colour of the nodes and of the edges, the layer of every node, the uncertainty bars of a bar plot and the graph of an adjacency matrix |
-| `cm` | `riantr/moonbit_dowhy/cm` | the PC causal discovery algorithm and the Fisher-z independence test |
+| `cm` | `riantr/moonbit_dowhy/cm` | the base class of `dowhy.graph_learner.GraphLearner` and the PC causal discovery algorithm with the Fisher-z independence test -- **the upstream 0.14 has no discovery algorithm of its own** |
 | `gcm` | `riantr/moonbit_dowhy/gcm` | the portable core of `dowhy.gcm`: the statistics, the confidence intervals, the divergences, the density estimators, the Shapley values, the independence tests, the **CatBoost encoder** of the categorical columns, the prediction models **with the decision tree** and **with the model that selects itself**, the causal mechanisms, the stochastic models **with their Bayesian Gaussian mixture**, the automatic assignment of the mechanisms with the selection of the model of a node by cross validation, the test of a linear relationship and the missing values, the noise of a causal model **with a categorical root**, the feature relevance, the intrinsic causal influence **with a categorical target and with a categorical root**, the equation parser, the fitting of a causal model, the what-if queries, the validation layer, the falsification layer **with the categorical data**, the model evaluation layer, the anomaly detection layer, the unit change layer **with its dispatcher**, the uncertainty estimates, the distribution change layer -- the plain one and the multiply-robust one -- and the arrow strength layer |
 | `tests` | `riantr/moonbit_dowhy/tests` | the cross-package integration tests, including the cases of the upstream test files of the causal model, of the estimators, of the two stage regression estimator, of the placebo treatment refuter, of the bootstrap refuter, of the data subset refuter, of the dummy outcome refuter, of the unobserved common cause refuter, of the linear sensitivity analysis, of the E-value analysis, of the default strength of the confounder, of the **graph refutation** and of the **distance matching estimator**, of the **symbolic estimators**, of the **visual interpreters** and of the **notebooks** |
 | `examples` | `riantr/moonbit_dowhy/examples` | the runnable quick start |
@@ -1740,12 +1741,17 @@ one of the four backends passes its 889 tests.
   against the number the upstream computes on the same rows. The scripts under
   `_verify/` are the tooling that produced those reference numbers, and the
   script `_verify/check_published_counts.py` measures every count this README
-  publishes and requires the document to state the measured one.
+  publishes and requires the document to state the measured one. It requires
+  the table of the layout of the packages to name every package of the tree as
+  well, so a table that names the wrong packages holds the right number and the
+  wrong names.
 - **The sentences of this README.** The script `_verify/audit_readme.py` ties
   every claim of this document to the source of the upstream and to the tree of
-  the port, and checks every one of them. It needs the checkout of the
-  upstream beside the repository, so it runs on the machine of the repository
-  and not on the runner of the CI.
+  the port, and checks every one of them. It reads the modules of the upstream
+  out of the table of the layout of the packages and requires the checkout to
+  hold every one of them, so a module of an older version of the upstream is
+  reported. It needs the checkout of the upstream beside the repository, so it
+  runs on the machine of the repository and not on the runner of the CI.
 - **The reference numbers of the upstream.** The scripts under `_verify/` that
   run the upstream need its checkout beside the repository, so they run on the
   machine of the repository and not on the runner of the CI. The CI reads the

@@ -40,6 +40,7 @@ TABLE = HERE / "readme_audit.md"
 KINDS = {
     "up": "the source of the upstream holds the text",
     "up_re": "the source of the upstream matches the pattern",
+    "up_doc": "the documentation of the upstream holds the text",
     "up_tree": "a file of the upstream matches the pattern",
     "up_gap": "a range of a file of the upstream holds the shape",
     "up_test": "a test file of the upstream holds the text",
@@ -225,9 +226,11 @@ claim("Status", "@| Plotting | `dowhy.utils.plotting`", "the plotting package co
       ("port", r"pub fn bar_plot"),
       ("port_file", "src/plotting/graphviz.mbt", "pub fn"),
       ("port_file", "src/plotting/networkx.mbt", "pub fn"))
-claim("Status", "@| Causal discovery | `dowhy.graph_learners` |", "the cm package carries the PC algorithm with the Fisher-z test",
+claim("Status", "@| Causal discovery | `dowhy.graph_learners` |", "the cm package carries the PC algorithm with the Fisher-z test, which the upstream 0.14 does not have",
       ("port_file", "src/cm/pc.mbt", "pc_"),
-      ("port_file", "src/cm/independence.mbt", "FisherZ"))
+      ("port_file", "src/cm/independence.mbt", "FisherZ"),
+      ("up_doc", "source/user_guide/modeling_causal_relations/learning_causal_structure.rst",
+       "DoWhy does not implement graph discovery algorithms"))
 claim("Status", "@| Causal discovery | `dowhy.graph_learners` (GES, CDT, LiNGAM) |", "the graph learners of GES, CDT and LiNGAM are not ported",
       ("up", "graph_learners\\ges.py", "import_module(full_method_name)"),
       ("up", "graph_learners\\ges.py", "pypi.org/project/ges"),
@@ -612,6 +615,15 @@ claim("Quick start", "", "the example of the README is the one the package ships
 claim("Quick start", "@the CI compares the run of the example",
       "the README states the tolerance of the numbers of the example",
       ("port_file", "_verify/collect_port_measurements.py", "RELATIVE_TOLERANCE"))
+claim("Package layout", "@| `cm` | `riantr/moonbit_dowhy/cm` |",
+      "the base class of the upstream and the PC algorithm with its Fisher-z test are in the cm package of the port",
+      ("up", "graph_learner.py", "class GraphLearner"),
+      ("port_file", "src/cm/graph_learner.mbt", "pub struct GraphLearner"),
+      ("port_file", "src/cm/pc.mbt", "pub struct PC"),
+      ("port_file", "src/cm/independence.mbt", "pub struct FisherZ"))
+claim("Package layout", "@| Package | Import path | Ports |",
+      "every module of the upstream that the table of the layout names is a module of the upstream",
+      ("probe", "upstream_modules_of_the_layout"))
 
 # ---------------------------------------------------------------- probes ----
 
@@ -738,6 +750,74 @@ def gate_of_the_development_section(detail: bool) -> tuple[bool, str]:
     return True, "the verification section names the commands of the gate, and the workflow of the gate runs them"
 
 
+def upstream_modules() -> set[str]:
+    """The modules of the upstream: the files and the packages of its tree."""
+    found: set[str] = set()
+    for path in UPSTREAM.rglob("*"):
+        if "__pycache__" in path.parts:
+            continue
+        parts = path.relative_to(UPSTREAM).parts
+        if path.is_dir():
+            found.add("dowhy." + ".".join(parts))
+        elif path.suffix == ".py":
+            relative = path.relative_to(UPSTREAM).with_suffix("")
+            found.add("dowhy." + ".".join(relative.parts))
+        else:
+            continue
+        if len(parts) > 1:
+            found.add("dowhy." + parts[0])
+    return found
+
+
+def upstream_modules_of_the_layout(detail: bool) -> tuple[bool, str]:
+    """The modules of the upstream that the table of the layout names.
+
+    The third column of the table of the layout names the modules of the
+    upstream that the package ports. A module the upstream does not have is a
+    module of another version of the upstream, so the claim that the port holds
+    it is a claim about something else. A name that ends in a class is the
+    name of its module with the class in it, so the module and the class are
+    both looked up.
+    """
+    text = (ROOT / "README.mbt.md").read_text(encoding="utf-8")
+    begin = text.find("## Package layout")
+    if begin < 0:
+        return False, "the README holds no section of the layout of the packages"
+    end = text.find("\n## ", begin + 5)
+    section = text[begin:] if end < 0 else text[begin:end]
+    names: set[str] = set()
+    for line in section.splitlines():
+        row = re.match(r"^\| `([a-z_]+)` \| `([^`]+)` \| (.*) \|$", line)
+        if row is None:
+            continue
+        for name in re.findall(
+            r"`(dowhy\.[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)`",
+            row.group(3),
+        ):
+            names.add(name)
+    if not names:
+        return False, "the table of the layout names no module of the upstream"
+    modules = upstream_modules()
+    missing = []
+    for name in sorted(names):
+        parts = name.split(".")
+        classes = [part for part in parts[1:] if part[:1].isupper()]
+        module = ".".join(parts[: len(parts) - len(classes)] if classes else parts)
+        if module not in modules:
+            missing.append(module)
+            continue
+        for name_of_class in classes:
+            file = UPSTREAM / (module[len("dowhy.") :].replace(".", "/") + ".py")
+            if not file.exists() or ("class " + name_of_class) not in read(file):
+                missing.append(name)
+    if missing:
+        return False, "the upstream holds no %s" % ", ".join(sorted(set(missing)))
+    return True, (
+        "the table of the layout names %d module(s) of the upstream and every "
+        "one of them is there" % len(names)
+    )
+
+
 PROBES = {
     "published_counts": published_counts,
     "consumer_smoke": consumer_smoke,
@@ -747,6 +827,7 @@ PROBES = {
     "coverage_audit": coverage_audit,
     "checker_sources": checker_sources,
     "gate_of_the_development_section": gate_of_the_development_section,
+    "upstream_modules_of_the_layout": upstream_modules_of_the_layout,
 }
 
 
@@ -786,6 +867,12 @@ def _check_of(kind: str, arguments: tuple) -> tuple[bool, str]:
         if not path.exists():
             return False, "the upstream holds no %s" % relative
         return (True, "") if re.search(pattern, read(path)) else (False, "%s does not match %r" % (relative, pattern))
+    if kind == "up_doc":
+        relative, needle = arguments
+        path = UPSTREAM.parent / "docs" / relative
+        if not path.exists():
+            return False, "the documentation of the upstream holds no %s" % relative
+        return (True, "") if needle in read(path) else (False, "%s does not hold %r" % (relative, needle))
     if kind == "up_tree":
         return upstream_tree(arguments[0], arguments[1])
     if kind == "up_gap":
