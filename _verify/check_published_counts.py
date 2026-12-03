@@ -442,6 +442,42 @@ def the_count_of_a_block(path: Path, start: str, pattern: str) -> int:
     return len(re.findall(pattern, block))
 
 
+def the_test_blocks_that_call(path: Path, call: str) -> int:
+    """The number of the test blocks of a file that call a function.
+
+    The count is the count of the blocks and not the count of the calls: a
+    test that asserts twice calls the function twice, so a count of the calls
+    is a count of the assertions and not a count of the cases of the upstream.
+    """
+    if not path.exists():
+        raise SystemExit("the file of the port is missing: %s" % path)
+    text = path.read_text(encoding="utf-8")
+    count = 0
+    for part in re.split(r"(?m)^(?=test \")", text)[1:]:
+        end = re.search(r"(?m)^}$", part)
+        block = part[: end.start()] if end else part
+        if call in block:
+            count += 1
+    return count
+
+
+def the_slice_of_the_script(script: str, pattern: str) -> int:
+    """The length of a slice of a script of the repository.
+
+    The audit of the coverage prints a slice of the margins of the files of
+    the upstream, so the length of that slice is the number of the files it
+    prints.
+    """
+    path = HERE / script
+    if not path.exists():
+        raise SystemExit(f"the file {path} is missing")
+    text = path.read_text(encoding="utf-8")
+    found = re.search(pattern, text)
+    if found is None:
+        raise SystemExit(f"the file {path} holds no slice of {pattern}")
+    return int(found.group(1))
+
+
 def _is_a_count(name: str) -> bool:
     """Whether a name of the row is a count of the row and not a notebook."""
     if name in WORDS:
@@ -1100,6 +1136,31 @@ def measurements() -> dict[str, int]:
             ),
             2,
         )
+    )
+    # The digits of the two numbers of the sentence are the digits of their
+    # published form, so they are counted and not typed.
+    measured["the digits the toolchain writes"] = len(
+        str(measured["the estimate of the sentence of the port"]).replace(".", "")
+    )
+    measured["the digits the upstream writes"] = len(
+        str(measured["the estimate of the sentence of the upstream"]).replace(".", "")
+    )
+    # The fixtures of the upstream that test the relationship are the test
+    # blocks of the port that call the test of the relationship, and the count
+    # of the blocks is the count of the fixtures and not the count of the
+    # calls: a fixture that asserts twice calls the function twice.
+    measured["the fixtures of the linear relationship"] = the_test_blocks_that_call(
+        PORT / "gcm" / "auto_test.mbt", "@gcm.has_linear_relationship("
+    )
+    # The files whose margin is the tightest are the files the audit of the
+    # coverage prints, and the audit prints a slice of the margins of its
+    # script.  The runner of the CI has no checkout of the upstream, so the
+    # number of the files of the upstream is the one the artefact holds.
+    measured["the files whose margin is the tightest"] = min(
+        the_slice_of_the_script(
+            "upstream_test_coverage.py", r"margins\[:([0-9]+)\]"
+        ),
+        collected()["files"],
     )
     # The number of the cases the file of the backdoor identifier of the
     # upstream holds is the product of the number of its test functions and the
@@ -2306,6 +2367,26 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the estimators of the notebook of the estimation methods",
         r"the \*\*([a-z]+) estimators\*\*, the",
+    ),
+    (
+        "README.mbt.md",
+        "the fixtures of the linear relationship",
+        r"the ([a-z]+) fixtures of the upstream test file",
+    ),
+    (
+        "README.mbt.md",
+        "the files whose margin is the tightest",
+        r"the ([a-z]+) files whose margin is the tightest",
+    ),
+    (
+        "README.mbt.md",
+        "the digits the toolchain writes",
+        r"the toolchain writes ([a-z]+) digits",
+    ),
+    (
+        "README.mbt.md",
+        "the digits the upstream writes",
+        r"agree to the ([a-z]+) digits that the upstream writes",
     ),
 ]
 

@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.107.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.108.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -1159,7 +1159,8 @@ following ways:
   of a linear relationship, where the upstream compares the linear regression
   with the histogram gradient boosting regression and the logistic regression
   with the histogram gradient boosting classifier. The decisions agree on the
-  six fixtures of the upstream test file `tests/gcm/test_auto.py`.
+  four fixtures of the upstream test file `tests/gcm/test_auto.py` that test
+  the relationship.
 - `gcm` fits the classifier of more than two classes with one binary logistic
   regression per class and it normalises the probabilities of the classes,
   where the upstream fits a multinomial logistic regression. The probabilities

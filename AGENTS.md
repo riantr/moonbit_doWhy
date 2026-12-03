@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **89 claims** of the README
+  `_verify/audit_readme.py` encodes the **90 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2429,6 +2429,16 @@ README makes, so they are tracked in the repository:
   files of the port and from the file of the collected cases of the upstream.
   A list that misses a name is a list that drifts, and the count of the list
   is the count of the notebooks.
+- **A count of the cases of a test file is a count of the test blocks and
+  not a count of the calls.** A test that asserts twice calls the function
+  twice, so a count of the calls is a count of the assertions and not a count
+  of the cases of the upstream. The file `src/gcm/auto_test.mbt` calls the
+  test of the linear relationship six times in four test blocks, and the four
+  test functions of the upstream file `tests/gcm/test_auto.py` hold six calls
+  as well, so the two sides agree on four cases and on six calls. The README
+  published the number of the calls, and the checker of the published counts
+  measures the number of the blocks now, so a case that is added to the two
+  sides has to be published as a case and not as a call.
 - **Every number of a document is bound to a measurement or named with the reason
   why it is not one.** The README publishes a number of numbers, and every one
   of them is either a **measurement** -- a number that the checker of the

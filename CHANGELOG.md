@@ -5,6 +5,34 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.108] - 2026-12-03
+
+### Fixed
+
+- **The README published six fixtures of the upstream where there are four.**
+  The sentence about the test of a linear relationship counted the calls of the
+  test of the relationship and not its cases: the file `src/gcm/auto_test.mbt`
+  calls it six times in four test blocks, because two of the blocks assert
+  twice, and the four test functions of the upstream file
+  `tests/gcm/test_auto.py` hold six calls as well. The sentence states the four
+  fixtures that test the relationship now, and the checker of the published
+  counts measures the number of the test blocks.
+
+### Changed
+
+- **Three counts of the README are bound to a measurement now.** The files
+  whose margin is the tightest and that the audit of the coverage prints are
+  twelve, the number of the digits the toolchain writes is seventeen and the
+  number of the digits the upstream writes is fourteen. The checker of the
+  published counts reads the three of them out of the artefacts of the
+  repository and requires the README to state them.
+- **The audit of the sentences holds the fixtures of the upstream that test the
+  relationship.** The claim checks the four test functions of the file
+  `tests/gcm/test_auto.py` of the upstream and the two models that the upstream
+  compares with the models of the port.
+- **A new working agreement of the repository.** A count of the cases of a test
+  file is a count of the test blocks and not a count of the calls.
+
 ## [0.0.107] - 2026-12-03
 
 ### Fixed
