@@ -953,6 +953,45 @@ def measurements() -> dict[str, int]:
         PORT / "gcm" / "distribution_change_robust_test.mbt",
         r"const CHANGE_ATTRIBUTION_VARIANCE_TOLERANCE : Double = ([0-9.eE+-]+)",
     )
+    # The seeds and the counts of the estimator test suite of the port. The
+    # seed of the suite is the seed of the data sets of the port, and the
+    # other numbers are the ones the reference script of the suite publishes
+    # and verifies in every one of its runs.
+    measured["the seed of the estimator test suite"] = int(
+        a_number_of_a_file(
+            PORT / "tests" / "estimator_suites.mbt",
+            r"const SUITE_SEED : Int32 = ([0-9]+)",
+        )
+    )
+    measured["the seed the estimator suite does not take"] = int(
+        a_number_of_a_file(
+            HERE / "estimator_suite_reference.py",
+            r'PUBLISHED_OTHER_SEED = "([0-9]+)"',
+        )
+    )
+    measured["the cases of the estimator test suite"] = int(
+        a_number_of_a_file(
+            HERE / "estimator_suite_reference.py",
+            r'PUBLISHED_CASES = "([0-9]+)"',
+        )
+    )
+    measured["the cases the draw decides on the other seed"] = int(
+        a_number_of_a_file(
+            HERE / "estimator_suite_reference.py",
+            r'PUBLISHED_CASES_OUTSIDE = "([0-9]+)"',
+        )
+    )
+    # The numbers the port itself holds in its own tree.
+    measured["the threshold of the weight of an edge"] = a_number_of_a_file(
+        PORT / "graph" / "operations.mbt",
+        r"weight\.abs\(\) > ([0-9.]+)",
+    )
+    measured["the standard deviation of the noise of the dummy outcome"] = (
+        a_number_of_a_file(
+            PORT / "refuters" / "dummy_outcome.mbt",
+            r"Transformation::noise\(([0-9.]+)\)",
+        )
+    )
     # The numbers of the upstream that the tests of the port hold as the
     # constants of their assertions.
     measured[
@@ -2017,8 +2056,9 @@ CLAIMS: list[tuple[str, str, str]] = [
     (
         "README.mbt.md",
         "the agreement of the two encodings of the generalised covariance measure",
-        r"two routes agree to `([0-9.eE+-]+)` on the fixture of the upstream "
-        r"test file",
+        r"two routes of the upstream -- the automatic model selection and the "
+        r"explicit one-hot encoding -- agree to `([0-9.eE+-]+)` on the fixture "
+        r"of the upstream test file",
     ),
     (
         "README.mbt.md",
@@ -2167,6 +2207,36 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the contribution of the port to X2",
         r"the port `[0-9.]+` and `([0-9.]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the seed of the estimator test suite",
+        r"takes the seed \*\*([0-9]+)\*\*",
+    ),
+    (
+        "README.mbt.md",
+        "the seed the estimator suite does not take",
+        r"the seed \*\*([0-9]+)\*\*, which the suite does not take",
+    ),
+    (
+        "README.mbt.md",
+        "the cases the draw decides on the other seed",
+        r"the draw decides (" + NUMBER + r") of the",
+    ),
+    (
+        "README.mbt.md",
+        "the cases of the estimator test suite",
+        r"of the (" + NUMBER + r") cases of the estimator suite",
+    ),
+    (
+        "README.mbt.md",
+        "the threshold of the weight of an edge",
+        r"larger than `([0-9.]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the standard deviation of the noise of the dummy outcome",
+        r"\[zero, noise\(([0-9.]+)\)\]",
     ),
 ]
 

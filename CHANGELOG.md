@@ -5,6 +5,54 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.106] - 2026-12-03
+
+### Changed
+
+- **The count of the cases the draw decides was one too low.** The README
+  said that *two* of the eighteen cases of the estimator suite are decided by
+  the draw. The measurement says *three*: the inverse propensity score
+  weighting estimator with two common causes, the same estimator with the
+  complete adjustment and two common causes, and the doubly robust estimator
+  with the complete adjustment and two common causes, whose outcome is binary.
+  The reference script `_verify/estimator_suite_reference.py` is a table of
+  the configurations of the upstream estimator test files now, and it runs the
+  table on the rows of the seed of the suite and on the rows of the seed the
+  suite does not take. It asserts both verdicts -- every case inside its
+  tolerance on the rows of the suite, and exactly those three outside it on
+  the rows of the other seed -- and it publishes the four numbers it measures,
+  so a run of it that disagrees with the README is a run that fails.
+- **The seeds of the estimator suite are published and bound.** The README
+  names the seed the suite takes, **44**, and the seed it does not take,
+  **42**, which is a seed of the port as well, and the checker of the
+  published counts binds the two to the tree of the port and to the constants
+  of the reference script. The count of the cases of the suite, **18**, and
+  the count of the cases the draw decides, **3**, are bound the same way.
+- **The two routes of the upstream are named.** The sentence of the
+  generalised covariance measure said that "the two routes agree to `0.0041`",
+  which a reader can take for the agreement of the port with the upstream. It
+  is the agreement of the two routes *of the upstream* -- the automatic model
+  selection and the explicit one-hot encoding -- that the number measures, and
+  the sentence says so now.
+- **Two numbers of the port that the coverage gate had to name are
+  measurements now.** The threshold of the weight of an edge, `0.01`, and the
+  standard deviation of the noise of the default transformation of the dummy
+  outcome refuter, `1`, are read out of the tree of the port by the checker of
+  the published counts, and the table of the exemptions of the coverage gate
+  does not name them any more.
+- **The reference numbers of the upstream are measured on the machine of the
+  repository.** A new bullet of the section *Verification* says where the
+  scripts under `_verify/` that run the upstream run, and what the CI does
+  with the constants and the artefacts they publish: it reads them and
+  requires the document to state the numbers they hold, and it does not run
+  the scripts.
+- **A count that the README writes as a word is bound to the audit of the
+  sentences and not to the coverage gate.** The gate of the numbers reads the
+  digits of the document, so a count that is spelled as a word is invisible to
+  it. The working agreements of the repository say so now, and a count of the
+  work of the port that is spelled as a word is bound by a claim of the
+  checker of the published counts, whose patterns read the words as well.
+
 ## [0.0.105] - 2026-12-03
 
 ### Changed

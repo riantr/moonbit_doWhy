@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.105.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.106.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -769,13 +769,18 @@ in the following ways:
   rows with the global generator of numpy, which the fixture of the upstream
   test suite seeds with zero. The rows of the port are therefore fixed, and
   the seed of every suite is the one for which the **upstream** stays inside
-  the tolerances of its own test files on the very same rows.
+  the tolerances of its own test files on the very same rows. The estimator
+  suite of the port takes the seed **44**.
   `_verify/estimator_suite_reference.py` runs the upstream on the rows of the
-  port. Two of the eighteen cases of the estimator suite are decided by the
-  draw: the inverse propensity score weighting estimator with two common
-  causes and the doubly robust estimator with two common causes and a binary
-  outcome are outside the tolerance of the upstream on the rows of the seed
-  42, and the upstream is outside it as well.
+  port, on the rows of that seed and on the rows of the seed **42**, which the
+  suite does not take. On the rows of the suite every case of the upstream is
+  inside its tolerance; on the rows of the other seed the draw decides three
+  of the eighteen cases of the estimator suite: the inverse propensity score
+  weighting estimator with two common causes, the same estimator with the
+  complete adjustment and two common causes, and the doubly robust estimator
+  with the complete adjustment and two common causes, whose outcome is binary,
+  are outside the tolerance of the upstream, and the upstream is outside it as
+  well.
 - The estimator test suite of the port asserts the estimates only. The upstream
   test files also ask for the confidence intervals and for the significance of
   the estimate, with ten bootstrap simulations for the stratification and the
@@ -1171,9 +1176,10 @@ following ways:
 - `gcm` encodes the categorical conditioning variable of the generalised
   covariance measure itself, with the one-hot encoding of its own encoding
   layer, where the upstream hands the conditioning variable to the automatic
-  model selection of `dowhy.gcm.auto`, which encodes it. The two routes agree
-  to `0.0041` on the fixture of the upstream test file and lead to the same
-  decision: the explicit encoding is how
+  model selection of `dowhy.gcm.auto`, which encodes it. The two routes of
+  the upstream -- the automatic model selection and the explicit one-hot
+  encoding -- agree to `0.0041` on the fixture of the upstream test file and
+  lead to the same decision. The explicit encoding is how
   `generalised_cov_based_with_categorical` is exposed.
 - `gcm` decides whether a column is categorical from the kind of the column
   of the frame and not from a numpy dtype, because the frame of the port holds
@@ -1739,6 +1745,11 @@ one of the four backends passes its 889 tests.
   the port, and checks every one of them. It needs the checkout of the
   upstream beside the repository, so it runs on the machine of the repository
   and not on the runner of the CI.
+- **The reference numbers of the upstream.** The scripts under `_verify/` that
+  run the upstream need its checkout beside the repository, so they run on the
+  machine of the repository and not on the runner of the CI. The CI reads the
+  constants and the artefacts those scripts publish and requires this document
+  to state the numbers they hold; it does not run the scripts.
 - **The summary of the package.** The script
   `.github/scripts/check_readme_sync.py` requires the badge of the registry to
   name the version of the manifest, and it requires the description of the

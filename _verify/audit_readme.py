@@ -318,6 +318,7 @@ claim("Numerical conventions", "L345-364", "the generalised covariance measure a
       ("port_file", "src/gcm/falsify_test.mbt", "1e-12"),
       ("port_file", "src/gcm/kernel_test.mbt", "KERNEL_TOLERANCE"),
       ("note", "_verify/gcm_categorical_reference.py"),
+      ("port_file", "_verify/gcm_categorical_reference.py", "PUBLISHED_AGREEMENT"),
       ("port_file", "src/gcm/independence.mbt", "0.0041"))
 claim("Numerical conventions", "L365-380", "the median absolute deviation, the bandwidth and the uniform",
       ("port", r"0\.6744897501960817"),
@@ -425,6 +426,15 @@ claim("Differences", "L742-800", "the placebo, the treatment kind, the simulatio
       ("up", "causal_refuters\\dummy_outcome_refuter.py", "DEFAULT_TRANSFORMATION"),
       ("up", "causal_refuters\\dummy_outcome_refuter.py", "DEFAULT_TRUE_CAUSAL_EFFECT"),
       ("port", r"Transformation"))
+claim("Differences", "@the estimator suite of the port takes the seed",
+      "the seed of the estimator suite and the cases the draw decides",
+      ("port_file", "src/tests/estimator_suites.mbt", "SUITE_SEED"),
+      ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_SUITE_SEED"),
+      ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_OTHER_SEED"),
+      ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_CASES"),
+      ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_CASES_OUTSIDE"),
+      ("port_file", "_verify/estimator_suite_reference.py",
+       "CASES_OUTSIDE_ON_THE_OTHER_SEED"))
 claim("Differences", "L801-885", "the buckets, the boolean treatment, the svm and the unobserved common cause",
       ("up", "causal_refuters\\dummy_outcome_refuter.py", "bucket_size_scale_factor"),
       ("port_file", "src/refuters/dummy_outcome.mbt", "bins must increase"),
@@ -524,6 +534,12 @@ claim("Verification", "", "the check of the summary of the package holds the des
       ("port_file", ".github/scripts/check_readme_sync.py", r"a summary holds"),
       ("port_file", ".github/scripts/check_readme_sync.py",
        r"a README without a version and a description of another version of the upstream"))
+claim("Verification", "@The reference numbers of the upstream",
+      "the reference numbers of the upstream are measured on the machine of the repository",
+      ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_CASES"),
+      ("port_file", "_verify/gcm_categorical_reference.py", "PUBLISHED_AGREEMENT"),
+      ("port_file", "_verify/check_published_counts.py", "estimator_suite_reference.py"),
+      ("port_file", "_verify/check_published_counts.py", "gcm_categorical_reference.py"))
 claim("Verification", "", "every number of the README is bound to a measurement or named with the reason why it is not one",
       ("port_file", "_verify/check_number_coverage.py", r"neither a measurement nor named"),
       ("port_file", "_verify/check_number_coverage.py", r"names nothing of the README any more"))

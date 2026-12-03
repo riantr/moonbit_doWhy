@@ -150,14 +150,6 @@ EXEMPTIONS: list[tuple[str, str]] = [
         "the number of the equation of the paper",
     ),
     (
-        r"larger than `0\.01`",
-        "the threshold of the weight of an edge",
-    ),
-    (
-        r"\[zero, noise\(1\)\]",
-        "the transformation of the upstream",
-    ),
-    (
         r"labels \+1 and -1",
         "the labels of the dual of the loss",
     ),
@@ -192,10 +184,6 @@ EXEMPTIONS: list[tuple[str, str]] = [
     (
         r"np\.std\(t\)\[0\]",
         "the index of the standard deviation of numpy",
-    ),
-    (
-        r"the rows of the seed 42",
-        "the seed of the fixture of the upstream",
     ),
 ]
 

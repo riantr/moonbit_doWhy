@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **86 claims** of the README
+  `_verify/audit_readme.py` encodes the **88 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2437,6 +2437,11 @@ README makes, so they are tracked in the repository:
   The rule for a new number of the README: bind it to the tree or to an
   artefact of the repository, or name it in the table of the exemptions with
   the reason why it is not a measurement. A number that is neither is a defect.
+  The gate reads the **digits** of the document, so a count that the document
+  writes as a word is invisible to it. A count of the work of the port that is
+  written as a word is bound by a claim of the checker of the published counts,
+  whose patterns read the words as well, and a count that is a property of the
+  upstream is bound by the audit of the sentences.
 - **The digits of an agreement the reference scripts measure are constants of the
   scripts.** The port and the upstream do not agree exactly on every number --
   the dual of a loss that is not strictly convex, the order of the summations
