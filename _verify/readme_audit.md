@@ -95,41 +95,42 @@ claim below and checks it against the side it describes.
 | 66 | L59-181 | the rows of the upstream are asserted to the tolerance of the last bits | one file of the port matches the pattern; an artefact of the repository exists |
 | 67 | L59-181 | the cases of the backdoor identifier are its five functions over the graphs of its fixture | an artefact of the repository exists; one file of the port matches the pattern |
 | 68 | L59-181 | the notebook verdicts and the audit of the coverage | a probe of this file decides the claim |
+| 69 | L80 | the row of the notebooks names every notebook the port mirrors | one file of the port matches the pattern |
 ## Verification
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 69 | L1690-1791 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
-| 70 | L1690-1791 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
-| 71 | L1748 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
-| 72 | L1690-1791 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
-| 73 | L1690-1791 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
+| 70 | L1690-1791 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
+| 71 | L1690-1791 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
+| 72 | L1748 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
+| 73 | L1690-1791 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
+| 74 | L1690-1791 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
 ## Scope
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 74 | L13-46 | the causal prediction of the upstream depends on torch | a file of the upstream matches the pattern |
-| 75 | L13-46 | the REISZ refuter of the upstream needs the econml package | the source of the upstream holds the text |
-| 76 | L13-46 | the discovery libraries of the upstream are loaded by name | the source of the upstream holds the text |
-| 77 | L13-46 | the command line helpers of the upstream ask a question | the source of the upstream holds the text |
-| 78 | L13-46 | the partial linear sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
-| 79 | L13-46 | the non-parametric sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
-| 80 | L13-46 | the E-value analysis of the upstream is ported | the source of the upstream holds the text; one file of the port matches the pattern |
-| 81 | L13-46 | the natural direct effect of the upstream is not ported | the tree of the port holds no match of the pattern |
-| 82 | L13-46 | the readers of a CSV and of a DOT of the upstream are ported | one file of the port matches the pattern |
-| 83 | L13-46 | the Bayesian Gaussian mixture of the upstream is ported as a density estimator | the source of the upstream holds the text; one file of the port matches the pattern |
-| 84 | L13-46 | the upstream test file allows the tolerance of the stratification estimator | a test file of the upstream holds the text; one file of the port matches the pattern |
-| 85 | L13-46 | the contribution of the root cause of the first sample is the number of the upstream | one file of the port matches the pattern |
+| 75 | L13-46 | the causal prediction of the upstream depends on torch | a file of the upstream matches the pattern |
+| 76 | L13-46 | the REISZ refuter of the upstream needs the econml package | the source of the upstream holds the text |
+| 77 | L13-46 | the discovery libraries of the upstream are loaded by name | the source of the upstream holds the text |
+| 78 | L13-46 | the command line helpers of the upstream ask a question | the source of the upstream holds the text |
+| 79 | L13-46 | the partial linear sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
+| 80 | L13-46 | the non-parametric sensitivity analyzer of the upstream is not ported | the source of the upstream holds the text; the tree of the port holds no match of the pattern |
+| 81 | L13-46 | the E-value analysis of the upstream is ported | the source of the upstream holds the text; one file of the port matches the pattern |
+| 82 | L13-46 | the natural direct effect of the upstream is not ported | the tree of the port holds no match of the pattern |
+| 83 | L13-46 | the readers of a CSV and of a DOT of the upstream are ported | one file of the port matches the pattern |
+| 84 | L13-46 | the Bayesian Gaussian mixture of the upstream is ported as a density estimator | the source of the upstream holds the text; one file of the port matches the pattern |
+| 85 | L13-46 | the upstream test file allows the tolerance of the stratification estimator | a test file of the upstream holds the text; one file of the port matches the pattern |
+| 86 | L13-46 | the contribution of the root cause of the first sample is the number of the upstream | one file of the port matches the pattern |
 ## Requirements
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 86 | L47-58 | the floor of the toolchain is the one the workflow of the gate holds | one file of the port matches the pattern |
+| 87 | L47-58 | the floor of the toolchain is the one the workflow of the gate holds | one file of the port matches the pattern |
 ## Quick start
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 87 | L202-270 | the example of the README is the one the package ships | one file of the port matches the pattern |
-| 88 | L261 | the README states the tolerance of the numbers of the example | one file of the port matches the pattern |
+| 88 | L202-270 | the example of the README is the one the package ships | one file of the port matches the pattern |
+| 89 | L261 | the README states the tolerance of the numbers of the example | one file of the port matches the pattern |
 
-The claims in the table: 88
+The claims in the table: 89

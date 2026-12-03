@@ -114,12 +114,18 @@ WORDS = {
 }
 
 
-def number_of(word: str) -> int:
-    """The number a word spells, with the compound words of two words."""
+def number_of(word: str) -> int | None:
+    """The number a word spells, with the compound words of two words.
+
+    A word that spells no number has no number, and the caller reports it
+    rather than stopping with a traceback.
+    """
     if "-" in word:
         head, _, tail = word.partition("-")
-        return WORDS[head] + WORDS[tail]
-    return WORDS[word]
+        if head in WORDS and tail in WORDS:
+            return WORDS[head] + WORDS[tail]
+        return None
+    return WORDS.get(word)
 
 
 # A number of a document: either digits or the words of the numbers.
@@ -416,6 +422,54 @@ def a_number_of_a_file(path: Path, pattern: str) -> float:
     if found is None:
         raise SystemExit("the file %s holds no number of %s" % (path, pattern))
     return float(found.group(1))
+
+
+def the_count_of_a_block(path: Path, start: str, pattern: str) -> int:
+    """The number of the matches of a pattern in one test case of a file.
+
+    The block starts at the text of `start` and ends at the next test case of
+    the file, so the count is the count of one test case and not the count of
+    the whole file.
+    """
+    if not path.exists():
+        raise SystemExit("the file of the port is missing: %s" % path)
+    text = path.read_text(encoding="utf-8")
+    begin = text.find(start)
+    if begin < 0:
+        raise SystemExit("the file %s holds no %r" % (path, start))
+    end = text.find("\ntest ", begin + len(start))
+    block = text[begin : end if end > 0 else len(text)]
+    return len(re.findall(pattern, block))
+
+
+def _is_a_count(name: str) -> bool:
+    """Whether a name of the row is a count of the row and not a notebook."""
+    if name in WORDS:
+        return True
+    if "-" in name:
+        head, _, tail = name.partition("-")
+        return head in WORDS and tail in WORDS
+    return False
+
+
+def the_notebooks_named_by_the_readme() -> list[str]:
+    """The names of the notebooks the row of the notebooks of the README holds.
+
+    The row names every notebook the port mirrors in bold, and it names the
+    two counts of the row in bold as well.  A name that is a count is not a
+    notebook, so the counts are left out.
+    """
+    text = README.read_text(encoding="utf-8")
+    names: list[str] = []
+    for line in text.splitlines():
+        if not line.startswith("| Notebooks |"):
+            continue
+        for found in re.findall(r"\*\*([^*]+)\*\*", line):
+            if _is_a_count(found):
+                continue
+            names.append(found)
+        break
+    return names
 
 
 def measurements() -> dict[str, int]:
@@ -990,6 +1044,16 @@ def measurements() -> dict[str, int]:
         a_number_of_a_file(
             PORT / "refuters" / "dummy_outcome.mbt",
             r"Transformation::noise\(([0-9.]+)\)",
+        )
+    )
+    # The number of the estimators the notebook of the estimation methods of
+    # the upstream runs. The test of the port runs them one by one, so the
+    # count of the file is the count of the notebook.
+    measured["the estimators of the notebook of the estimation methods"] = (
+        the_count_of_a_block(
+            PORT / "tests" / "notebook_cases.mbt",
+            'test "the estimation methods notebook of the upstream runs',
+            r"estimate_effect\(",
         )
     )
     # The numbers of the upstream that the tests of the port hold as the
@@ -2238,6 +2302,11 @@ CLAIMS: list[tuple[str, str, str]] = [
         "the standard deviation of the noise of the dummy outcome",
         r"\[zero, noise\(([0-9.]+)\)\]",
     ),
+    (
+        "README.mbt.md",
+        "the estimators of the notebook of the estimation methods",
+        r"the \*\*([a-z]+) estimators\*\*, the",
+    ),
 ]
 
 
@@ -2315,6 +2384,12 @@ def main() -> int:
                     )
                 continue
             stated = int(value) if value.isdigit() else number_of(value)
+            if stated is None:
+                failures.append(
+                    f"{name}: the document states {value!r} for {key}, and that "
+                    "spells no number"
+                )
+                continue
             if arguments.falsify:
                 if stated == expected:
                     failures.append(
@@ -2332,6 +2407,23 @@ def main() -> int:
     for key, value in measured.items():
         print(f"  {value:>5}  {key}")
     print()
+
+    # The row of the notebooks of the README has to name every notebook the
+    # port mirrors. The count of the names is the count of the notebooks, so
+    # a list that misses one is a list that drifts.
+    named = the_notebooks_named_by_the_readme()
+    mirrored = len(set(notebooks_of_the_port()) & set(notebooks_of_the_upstream()))
+    if len(named) != mirrored:
+        failures.append(
+            "the row of the notebooks of the README names %d notebook(s) and "
+            "the port mirrors %d: %s"
+            % (len(named), mirrored, ", ".join(named))
+        )
+    else:
+        print(
+            "the row of the notebooks names the %d notebook(s) the port mirrors"
+            % mirrored
+        )
 
     if failures:
         print(f"--- {len(failures)} failure(s)")

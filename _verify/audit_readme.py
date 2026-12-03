@@ -526,6 +526,13 @@ claim("Status", "L70-79", "the cases of the backdoor identifier are its five fun
 claim("Status", "L81-126", "the notebook verdicts and the audit of the coverage",
       ("probe", "coverage_audit"),
       ("probe", "checker_sources"))
+claim("Status", "@the scenarios of **twenty** of the notebooks run as test cases",
+      "the row of the notebooks names every notebook the port mirrors",
+      ("port_file", "src/tests/notebook_cases.mbt", "dowhy-simple-iv-example.ipynb"),
+      ("port_file", "src/tests/notebook_cases.mbt",
+       "runs the eight estimators of its scenario"),
+      ("port_file", "_verify/check_published_counts.py",
+       "the row of the notebooks of the README names"))
 claim("Verification", "", "the gate of the verification section is the gate of the repository",
       ("probe", "gate_of_the_development_section"))
 claim("Verification", "", "the check of the summary of the package holds the description of the manifest against the README",

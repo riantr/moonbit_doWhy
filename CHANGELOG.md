@@ -5,6 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.107] - 2026-12-03
+
+### Fixed
+
+- **The row of the notebooks of the README named nineteen of the twenty
+  notebooks the port mirrors.** The list held the causal API, the interpreter,
+  the basic graphical causal model, the eight estimators, the simple example,
+  the dummy outcome refuter, the do sampler, the hidden confounder, the
+  efficient backdoor, the ID algorithm, the complete adjustment, the
+  mediation, the samples of a graphical causal model, the falsification, the
+  readers of the graphs, the sales data set, the sensitivity analysis, the
+  refuter of the conditional independences and the optimized backdoor, and the
+  notebook of the simple instrumental variable example was not among them. The
+  row names it now, and the checker of the published counts compares the
+  number of the names with the number of the notebooks the port mirrors, so a
+  list that misses a name is a list that goes red.
+
+### Changed
+
+- **The eight estimators of the notebook of the estimation methods are bound to
+  a measurement now.** The notebook of the upstream calls `estimate_effect`
+  eight times, and the test of the port runs the eight estimators of that
+  scenario one by one. The checker of the published counts reads the count out
+  of the test of the port and requires the README to state it.
+- **A word that spells no number is a failure and not a traceback.** The
+  checker of the published counts reads the number of a document that spells it
+  as a word, and a word that spells no number took the script down with a
+  `KeyError` before. The checker reports it as the failure it is now.
+- **A new working agreement of the repository.** The row of the notebooks of
+  the README names every notebook the port mirrors, and the checker of the
+  published counts compares the number of the names with the measured number
+  of the notebooks.
+
 ## [0.0.106] - 2026-12-03
 
 ### Changed

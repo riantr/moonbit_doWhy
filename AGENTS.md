@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **88 claims** of the README
+  `_verify/audit_readme.py` encodes the **89 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2421,6 +2421,14 @@ README makes, so they are tracked in the repository:
   argument `--falsify` of the check requires the documents to state a wrong
   number, so that a run of it proves that the check fails when the documents
   drift.
+- **The row of the notebooks of the README names every notebook the port
+  mirrors.** The row of the table of the *Status* section names the notebooks
+  whose scenarios run as test cases, one name each, and the checker of the
+  published counts compares the number of the names with the number of the
+  notebooks the port mirrors, which it measures from the headers of the test
+  files of the port and from the file of the collected cases of the upstream.
+  A list that misses a name is a list that drifts, and the count of the list
+  is the count of the notebooks.
 - **Every number of a document is bound to a measurement or named with the reason
   why it is not one.** The README publishes a number of numbers, and every one
   of them is either a **measurement** -- a number that the checker of the
