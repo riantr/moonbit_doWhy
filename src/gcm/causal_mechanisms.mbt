@@ -33,8 +33,8 @@ pub enum StochasticModelKind {
 ///
 /// This is the port of `dowhy.gcm.stochastic_models.StochasticModel`. The
 /// upstream has a parametric distribution of every scipy family and a Bayesian
-/// Gaussian mixture; the port has the empirical distribution and three
-/// parametric families.
+/// Gaussian mixture; the port has the empirical distribution, the empirical
+/// distribution of the categories and four parametric families.
 pub struct StochasticModel {
   kind : StochasticModelKind
   /// The samples of an empirical distribution.

@@ -612,7 +612,7 @@ claim("Scope", "@its readers of a CSV and of a DOT", "the readers of a CSV and o
 claim("Scope", "@- The Gaussian mixture of the `gcm` package is the port of", "the Bayesian Gaussian mixture of the upstream is ported as a density estimator",
       ("up", "gcm/stochastic_models.py", "BayesianGaussianMixture"),
       ("port_file", "src/gcm/density_estimators.mbt", "pub struct GaussianMixtureDensityEstimator"))
-claim("Scope", "@that the upstream test file allows for that estimator,", "the upstream test file allows the tolerance of the stratification estimator",
+claim("Scope", "@MEASURED: the estimate of the stratification estimator of the port and the", "the upstream test file allows the tolerance of the stratification estimator",
       ("up_test", "causal_estimators/test_propensity_score_stratification_estimator.py", "0.1"),
       ("port_file", "src/tests/estimator_suites.mbt", "0.1"))
 claim("Scope", "@MEASURED: the contribution of `X0` for the first sample of the", "the contribution of the root cause of the first sample is the number of the upstream",
@@ -648,6 +648,123 @@ claim("Source and license", "@The [changelog](CHANGELOG.md) of the repository",
       "the changelog of the repository records what every release changed",
       ("note", "CHANGELOG.md"),
       ("port_file", "moon.mod", r'version = "0\.0\.'))
+
+claim("Status", "@script `_verify/upstream_test_coverage.py` maps the two lists. A test file of",
+      "the test files that mirror no file of the upstream name none of them",
+      ("port_file", "src/utils/ordered_set_test.mbt", "no test file for"),
+      ("port_file", "src/interpreters/textual_test.mbt", "no test file for"),
+      ("port_file", "_verify/upstream_test_coverage.py", '_test\\.mbt'))
+claim("Numerical conventions", "@estimator use the raw scores, so the trimming moves neither the matches of",
+      "the trimming moves neither the matches nor the strata",
+      ("up", "causal_estimators/propensity_score_weighting_estimator.py", "min_ps_score: float = 0.05"),
+      ("up", "causal_estimators/doubly_robust_estimator.py", "min_ps_score: float = 0.01"),
+      ("port_file", "src/estimators/propensity_score.mbt", "The scores are the raw ones"))
+claim("Numerical conventions", "@fails when the distribution of the root node has not been fitted, because the",
+      "the approximate branch of the upstream fails on an unfitted distribution",
+      ("up", "gcm/stochastic_models.py", 'raise RuntimeError("%s has not been fitted!" % self.__class__.__name__)'),
+      ("up", "gcm/causal_models.py", "self.graph.nodes[node][CAUSAL_MECHANISM] = mechanism"),
+      ("up", "graph.py", "nx.induced_subgraph"),
+      ("port_file", "src/gcm/influence.mbt", "copy_mechanisms_into"))
+claim("Differences", "@- The upstream raises an error when the estimand holds more than one treatment",
+      "the upstream has no check for more than one outcome variable",
+      ("up", "causal_estimators/two_stage_regression_estimator.py", "cannot handle more than one treatment variable"),
+      ("up", "causal_estimators/doubly_robust_estimator.py", "cannot handle more than one outcome variable"),
+      ("port_file", "src/estimators/two_stage.mbt", "two_stage_error|TWO_STAGE_OUTCOME_ERROR"))
+claim("Differences", "@- The summary of the model is **returned** by `summary` instead of being",
+      "the upstream prints the summary only on request",
+      ("up", "causal_model.py", "print_to_stdout"),
+      ("port_file", "src/causal_model.mbt", "pub fn CausalModel::summary"))
+claim("Differences", "@- `gcm` selects the model of the automatic assignment by cross validation out",
+      "the automatic assignment selects its model by cross validation",
+      ("up", "gcm/auto.py", "def select_model"),
+      ("port_file", "src/gcm/auto_selection.mbt", "cross"),
+      ("port_file", "src/gcm/validation_test.mbt", "invertible"))
+claim("Differences", "@- `gcm` has four parametric noise distributions -- the normal, the Laplace,",
+      "the port has four parametric noise families and two empirical ones",
+      ("port_file", "src/gcm/causal_mechanisms.mbt", "Beta"),
+      ("port_file", "src/gcm/causal_mechanisms.mbt", "EmpiricalCategorical"),
+      ("up", "gcm/stochastic_models.py", "scipy"))
+claim("Differences", "@- `gcm` does not select the distribution of a root node automatically. The",
+      "the upstream keeps the first family below the threshold of its divergence",
+      ("up", "gcm/stochastic_models.py", "divergence_threshold: float = 10**-2"),
+      ("up", "gcm/stochastic_models.py", "break"))
+claim("Differences", "@- `gcm` controls the false discovery rate with the Benjamini-Hochberg step-up",
+      "the port knows the procedure of Benjamini and Hochberg and the Bonferroni",
+      ("up", "gcm/validation.py", "multipletests"),
+      ("up", "gcm/validation.py", 'fdr_control_method: Optional[str] = "fdr_bh"'),
+      ("port", "FdrBonferroni"))
+claim("Differences", "@before the call, and its F-test fits both models with an ordinary least",
+      "the F-test fits its models with an intercept it computes from the offsets",
+      ("port_file", "src/gcm/stats.mbt", "centered_ols_fit"),
+      ("up", "gcm/stats.py", "LinearRegression"))
+claim("Differences", "@`scipy.stats`. The numbers are the same for the expressions both understand,",
+      "the round of the port and the round of numpy differ on a half",
+      ("port_file", "src/gcm/equation_parser.mbt", '"round" => map_equation_values'),
+      ("port_file", "src/gcm/equation_parser.mbt", 'value\\.round\\(\\)'),
+      ("up", "gcm/equation_parser.py", "round"))
+claim("Differences", "@- `gcm` has the port of the `attribute_anomaly_scores` of the upstream, whose",
+      "the port has the scorer that scores several variables at once",
+      ("up", "gcm/anomaly.py", "def attribute_anomaly_scores"),
+      ("port", "attribute_anomaly_scores"))
+claim("Differences", "@- `gcm` uses the generalised covariance measure as the independence test of the",
+      "the kernel test of the upstream draws from the global generator of numpy",
+      ("up", "gcm/independence_test/kernel.py", "np.random.randint"),
+      ("port", "kernel_independence_test"))
+claim("Differences", "@- `gcm` **does not plot** the result of a falsification. The plotting",
+      "the plotting of the upstream is not ported because the toolchain has none",
+      ("up", "gcm/falsify.py", "import matplotlib.pyplot as plt"),
+      ("port_file", "src/plotting/graphviz.mbt", "pub fn"))
+claim("Differences", "@- `gcm` takes its independence tests of the falsification layer in **one**",
+      "the falsification layer takes two tests of one type in the port and two callables of two signatures in the upstream",
+      ("port_file", "src/gcm/falsify.mbt", "independence_test : IndependenceTest"),
+      ("port_file", "src/gcm/falsify.mbt", "conditional_independence_test : IndependenceTest"),
+      ("up", "gcm/validation.py", "independence_test: Callable[[np.ndarray, np.ndarray], float]"),
+      ("up", "gcm/validation.py", "conditional_independence_test: Callable[[np.ndarray, np.ndarray, np.ndarray], float]"))
+claim("Differences", "@- `gcm` has the `unit_change` dispatcher of the upstream. It picks between the",
+      "the port picks the linear branch when its mechanism is fitted and is not the nearest neighbour",
+      ("port_file", "src/gcm/unit_change.mbt", 'mechanism\\.is_fitted\\(\\) && !mechanism\\.is_nearest_neighbour\\(\\)'),
+      ("up", "gcm/unit_change.py", "isinstance(background_mechanism, LinearPredictionModel)"))
+claim("Verification", "@A warning is a failure: the check and the test of every backend run with",
+      "the check and the test of every backend run with the flag and two steps do not",
+      ("port_file", ".github/workflows/check.yml", "moon check .*--deny-warn"),
+      ("port_file", ".github/workflows/check.yml", "moon test .*--deny-warn"),
+      ("port_file", ".github/workflows/check.yml", "moon build --target all --release"),
+      ("port_file", ".github/workflows/publish.yml", "moon run src/examples"))
+claim("Verification", "@upstream is reported. It reads the upstream out of an absolute path, so it",
+      "the audit reads the upstream out of an absolute path",
+      ("port_file", "_verify/audit_readme.py", 'UPSTREAM = Path\\(r'))
+claim("Differences", "@`refute_linear_sensitivity` of the model. The E-value analysis is ported.",
+      "the linear-partial-R2 of the upstream needs the linear sensitivity analyzer",
+      ("up", "causal_refuters/add_unobserved_common_cause.py", "-> LinearSensitivityAnalyzer:"),
+      ("up", "causal_refuters/add_unobserved_common_cause.py", "NonParametricSensitivityAnalyzer"),
+      ("port_file", "src/causal_model.mbt", "refute_linear_sensitivity"))
+claim("Differences", "@- The reference samples of the support rules are drawn with the generator of the",
+      "the upstream draws its reference samples with a generator of its own",
+      ("up", "causal_refuters/overrule/utils.py", "np.random.default_rng"),
+      ("up", "causal_refuters/overrule/utils.py", "seed=counter"),
+      ("port_file", "src/overrule/ruleset.mbt", '@utils\\.Random::new'))
+claim("Differences", "@of its test files fail that way, and **69** of its cases do. They are the",
+      "the files that fail in the upstream are the ones the script names",
+      ("port_file", "_verify/upstream_verdicts.py", "BINARY_TREATMENT_FILES"),
+      ("port_file", "_verify/upstream_verdicts.py", "test_econml_estimator"))
+claim("Differences", "@- The estimator of the upstream keeps the name of the running variable, the",
+      "the test file of the upstream passes the values of the estimator itself",
+      ("up", "causal_estimators/regression_discontinuity_estimator.py", "rd_variable_name: Optional[str] = None"),
+      ("up", "causal_estimators/regression_discontinuity_estimator.py", "self.rd_variable = data[self.rd_variable_name]"),
+      ("up_test", "causal_estimators/test_regression_discontinuity_estimator.py", 'method_params={"rd_variable_name": "Z0"'))
+claim("Differences", "@- `gcm` runs the estimate of the strength of an edge for one edge at a time,",
+      "the upstream draws a seed for every edge and the port one generator for all",
+      ("up", "gcm/influence.py", "random_seeds = np.random.randint"),
+      ("up", "gcm/influence.py", "set_random_seed(parallel_random_seed)"),
+      ("port_file", "_verify/gcm_influence_reference.py", "not equal"))
+claim("Differences", "@- The upstream keeps the strengths of a plot in one dictionary, whose keys are",
+      "the upstream keeps the strengths and the colours in two dictionaries",
+      ("up", "gcm/util/plotting.py", "causal_strengths: Optional[Dict[Tuple[Any, Any], float]]"),
+      ("up", "gcm/util/plotting.py", "colors: Optional[Dict[Union[Any, Tuple[Any, Any]], str]]"))
+claim("Differences", "@- `timeseries` refuses a row of a CSV that holds fewer fields than the header",
+      "the port refuses a row with too few fields and reads an empty field as an empty name",
+      ("port_file", "src/timeseries/temporal_readers.mbt", "fn csv_field"),
+      ("up", "utils/timeseries.py", "pd.read_csv(file_path)"))
 
 # ---------------------------------------------------------------- probes ----
 

@@ -54,8 +54,10 @@ fn TwoStageModel::new(
 const TWO_STAGE_TREATMENT_ERROR : String = "The estimator cannot handle more than one treatment variable"
 
 ///|
-/// The message of the error the upstream raises when the estimand holds more
-/// than one outcome variable.
+/// The message of the error the port raises when the estimand holds more than
+/// one outcome variable. The two stage regression estimator of the upstream has
+/// no such check; the doubly robust estimator of the upstream raises an error
+/// of that name.
 const TWO_STAGE_OUTCOME_ERROR : String = "The estimator cannot handle more than one outcome variable"
 
 ///|
@@ -205,7 +207,8 @@ pub fn CausalEstimator::two_stage_features(
 ///
 /// The upstream raises a `ValueError` when the estimand holds no mediator
 /// variable or more than one, and it raises an `Exception` when the estimand
-/// holds more than one treatment variable or more than one outcome variable.
+/// holds more than one treatment variable. It has no check for more than one
+/// outcome variable, so the port adds one.
 /// MoonBit cannot catch an error, so the port aborts with the message of the
 /// upstream; this function reports the message of the error the upstream
 /// raises, so that a caller can check for it before it fits the estimator.

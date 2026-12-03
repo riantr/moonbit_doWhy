@@ -7,13 +7,9 @@ same rows.
 
 The fixture is a linear chain `X -> Y -> Z`: the relation of every link is
 linear, so the invertible model assumption of the upstream holds for the right
-graph and fails for the wrong ones. The non-linear fixture of
-`gen_validation_testdata.py` cannot be used for that, because the automatic
-assignment of the port has one model per kind of data and therefore always
-picks a linear regressor, which cannot capture the non-linear relation of the
-fixture. The upstream picks its model by cross validation out of a zoo of
-estimators, so it can capture the relation, and the two answer the validation
-of the non-linear fixture differently.
+graph and fails for the wrong ones. The fixtures of
+`gen_validation_testdata.py` are the ones of the validation of the causal
+structure, so they are a file of their own.
 
 The script also prints the numbers the upstream computes on the fixture, which
 is the evidence the test of the port is compared against.

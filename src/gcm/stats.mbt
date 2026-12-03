@@ -392,8 +392,10 @@ pub fn marginal_expectation_matrix(
 /// p-value is the survival function of the F distribution.
 ///
 /// The upstream code fits the models with `sklearn.linear_model.LinearRegression`,
-/// which adds an intercept to the design matrix. The port does the same, by
-/// putting a column of ones in front of the columns of the samples.
+/// which adds an intercept to the design matrix. The port fits its two models
+/// with an ordinary least squares fit that has an intercept, which it computes
+/// from the offsets of the centred design matrix, because the least squares
+/// fit of the `utils` package has none.
 ///
 /// A model without any parameter is the matrix without any column, and the
 /// error of such a model is the sum of the squared deviations of the test

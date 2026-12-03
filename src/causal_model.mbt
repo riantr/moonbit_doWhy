@@ -300,7 +300,8 @@ pub fn CausalModel::get_effect_modifiers(self : CausalModel) -> Array[String] {
 /// The summary of the model.
 ///
 /// This is the port of `dowhy.causal_model.CausalModel.summary`. The upstream
-/// prints the summary and logs it; the port returns it.
+/// logs the summary and returns it, and it prints it only when the caller
+/// asks for it with `print_to_stdout`; the port returns it.
 pub fn CausalModel::summary(self : CausalModel) -> String {
   "Model to find the causal effect of treatment " +
   render_names(self.treatment) +

@@ -5,6 +5,48 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.115] - 2026-12-03
+
+### Changed
+
+- **Every sentence of the README that no claim of the audit covers was read
+  against the upstream and against the tree.** The audit of the README holds a
+  claim for the sentences it can check, and the sentences it does not name and
+  that hold no bound number were the blind spot of the audit. The release
+  reviewed every one of them and corrected **twenty-five**: the upstream has
+  no check for more than one outcome variable in the two stage regression
+  estimator, the summary of the upstream is printed only on request, the
+  automatic assignment of the port selects its model by cross validation, the
+  port has four parametric noise families and two empirical ones, the upstream
+  keeps the first family whose divergence is below its threshold, the port
+  knows the Bonferroni correction as well, the F-test of the port fits its
+  models with an intercept it computes from the offsets, the round of the port
+  and the round of numpy differ on a half, the port has the scorer that scores
+  several variables at once, the kernel test of the upstream draws from the
+  global generator of numpy, the plotting of the upstream is not ported
+  because the toolchain has neither matplotlib nor Graphviz, the falsification
+  layer takes two tests of one type in the port and two callables of two
+  signatures in the upstream, the unit change dispatcher of the port reads
+  `is_fitted` and `is_nearest_neighbour`, two steps of the gate do not take
+  the flag of the warnings, the audit reads the upstream out of an absolute
+  path, the `linear-partial-R2` of the upstream needs the linear sensitivity
+  analyzer, the reference samples of the upstream are drawn with a generator of
+  their own, the list of the files of the upstream that fail is the one of the
+  script, the test file of the upstream of the regression discontinuity
+  estimator is not broken a second time, the upstream draws a seed for every
+  edge of the arrow strength, the upstream keeps the strengths and the colours
+  of a plot in two dictionaries, the port refuses a row of a CSV with too few
+  fields and reads an empty field as an empty name, and the trimming of the
+  propensity scores moves neither the matches nor the strata.
+- **Every corrected sentence holds a claim of the audit now.** The audit of the
+  README holds **122 claims** instead of 97, and each one of the new claims
+  names the text of the sentence it describes and the evidence that the
+  sentence holds, so that the sentence is checked from now on.
+- **The tree says the same thing as the document.** The docstring of the two
+  stage regression estimator, of the summary of the model, of the noise models
+  of the `gcm` package and of the F-test of the `gcm` package, and the
+  generator of the fixture of the invertible model, state the corrected facts.
+
 ## [0.0.114] - 2026-12-03
 
 ### Added

@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.114.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.115.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -92,14 +92,9 @@ than a missing one.
 
 The port mirrors every test file of the upstream: the header of every test
 file of the port that mirrors a file of the upstream names that file, and the
-script `_verify/upstream_test_coverage.py` maps the two lists. Two groups of
-files name a mirror that is not a file of the upstream: the tests of the
-chi-square and the F distribution and the tests of the error function and of
-the normal distribution name `scipy.stats`, `scipy.special` and the reference
-script `_verify/distributions_reference.py`, because the upstream they mirror
-is SciPy; and the tests of the primitives of the graph and the generator of
-the linear Gaussian DAG of the `cm` package are tests of the port itself,
-which no test file of the upstream holds.
+script `_verify/upstream_test_coverage.py` maps the two lists. A test file of
+the port that mirrors no file of the upstream names none of them, so the
+header of the file alone is enough to tell them apart.
 
 The script checks the test **cases** as well, and the number of the cases of
 the upstream is the number of the cases pytest collects in it, which is not
@@ -363,13 +358,13 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   upstream trims them: the inverse propensity score weighting estimator trims
   them to `0.05` and `0.95` and the doubly robust estimator trims them to
   `0.01` and `0.99`, while the matching estimator and the stratification
-  estimator use the raw scores. The trimming groups the scores of many rows
-  together, which moves the matches of the matching estimator and the strata
-  of the stratification estimator. MEASURED: the estimate of the stratification
-  estimator of the port and the estimate of the upstream are both inside the
-  tolerance of `0.1` that the upstream test file allows for that estimator,
-  and the estimates of the weighting estimator are inside the tolerance of
-  `0.4` that the same file allows for that one.
+  estimator use the raw scores, so the trimming moves neither the matches of
+  the matching estimator nor the strata of the stratification estimator.
+  MEASURED: the estimate of the stratification estimator of the port and the
+  estimate of the upstream are both inside the tolerance of `0.1` that the
+  upstream test file allows for that estimator, and the estimates of the
+  weighting estimator are inside the tolerance of `0.4` that the same file
+  allows for that one.
 - The number of strata of the propensity score stratification estimator is
   either given or searched for, the way the upstream searches for it: the
   search starts with `0.5 * rows / clipping_threshold` strata and halves the
@@ -409,9 +404,12 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   `dowhy.gcm._noise.get_noise_dependent_function`: the noise is propagated
   through the graph of the target node, so that every node that has no path to
   the target node is left out of it. The approximate branch of the upstream
-  fails on a model whose root node has a fitted distribution, because the view
-  of the graph does not carry the distribution of the root node; the port copies
-  the mechanisms into the view, so its approximate branch works.
+  fails when the distribution of the root node has not been fitted, because the
+  noise of the root node is drawn from that distribution; the view of the graph
+  keeps the mechanisms of the nodes, so a distribution that has been fitted is
+  carried into it. The port keeps the mechanisms in the model and not in the
+  nodes of the graph, so it copies them into the view, and its approximate
+  branch works.
 - The one-hot encoder drops the first category of every column, like
   `pandas.get_dummies` and like the `Encoders` helper of upstream, and it
   learns its categories in lexicographic order, like `numpy.unique`.
@@ -776,10 +774,11 @@ Four behaviours of the mediation differ on purpose:
   third model, the total effect, and subtracts the natural indirect effect
   from it.
 - The upstream raises an error when the estimand holds more than one treatment
-  variable or more than one outcome variable, and when it holds no mediator
-  variable or no frontdoor variable. The port aborts with the message of the
-  upstream, and `CausalEstimator::two_stage_error` reports that message
-  before the fit, because MoonBit cannot catch an abort.
+  variable, and when it holds no mediator variable or no frontdoor variable. It
+  has no check for more than one outcome variable, so the port adds one. The
+  port aborts with the message of the upstream, and the method
+  `CausalEstimator::two_stage_error` reports that message before the fit,
+  because MoonBit cannot catch an abort.
 
 - The check of a backdoor set and of a frontdoor set take the algorithm of
   the upstream as an enumeration, `DseparationAlgorithm`, instead of the string
@@ -861,7 +860,8 @@ ways:
   warned about. The port has no warning system, and the names of the variables
   are the names the upstream warns about.
 - The summary of the model is **returned** by `summary` instead of being
-  printed. The upstream prints it and logs it.
+  printed. The upstream logs it and returns it, and prints it only when the
+  caller asks for it with `print_to_stdout`.
 - The effect modifiers of an estimate are the effect modifiers of the graph
   when the caller names none, the way the upstream does it. The argument is a
   labelled optional one, so it is written `effect_modifier_names=[...]` or
@@ -990,10 +990,12 @@ The `refuters` package differs from upstream in the following ways:
   strengths are the two arguments of the port. The three `..._range_...` cases of
   the upstream test file are therefore not mirrored either, because they pass a
   list of strengths and draw a matrix of refutations for a plot. Of the
-  sensitivity analyzers of the same upstream module, the **partial linear** one
-  (`linear-partial-R2`) and the **non-parametric** one
-  (`non-parametric-partial-R2`) are not ported; the linear sensitivity analysis
-  and the E-value analysis are.
+  sensitivity analyzers of the same upstream module, the **non-parametric** one
+  (`non-parametric-partial-R2`), which needs the non-parametric analyzer and,
+  for the `LinearDML` estimator of the upstream, the partial linear one, is
+  not ported. The `linear-partial-R2` of the upstream needs the linear
+  sensitivity analyzer, which the port has: it is the method
+  `refute_linear_sensitivity` of the model. The E-value analysis is ported.
 - The **linear sensitivity analysis** of an unobserved confounder is ported, and
   it is a method of the model, `refute_linear_sensitivity`, because the upstream
   returns the analyzer of the analysis from its `refute_estimate` while the
@@ -1028,10 +1030,11 @@ The `overrule` package differs from upstream in the following ways:
   `cvxpy` and the solver `CLARABEL`. The value of the program and the weights
   of the rules are the same numbers.
 - The reference samples of the support rules are drawn with the generator of the
-  port, which is a hand written xorshift64, and not with the global generator
-  of numpy, so the rules of the support are not always the rules of the
-  upstream. The upstream test file accepts a set of equivalent rule sets for
-  the same reason.
+  port, which is a hand written xorshift64, and not with the generator of the
+  upstream, which is a `numpy.random.default_rng` of its own whose seed is the
+  seed of the estimator and is not given by default, so the rules of the
+  support are not always the rules of the upstream. The upstream test file
+  accepts a set of equivalent rule sets for the same reason.
 - The refuter of the overlap is a method of the model, `refute_assess_overlap`,
   which returns the analyzer of the rules. Upstream returns the analyzer from
   its `refute_estimate`, whose result is a refutation of the estimate.
@@ -1154,7 +1157,10 @@ following ways:
   `asin`, `atan`, `ceil`, `cos`, `cosh`, `exp`, `floor`, `log`, `log10`, `log2`,
   `pow`, `round`, `sign`, `sin`, `sinh`, `sqrt`, `tan`, `tanh` and `trunc` --
   where upstream lets an expression call every function of numpy and of
-  `scipy.stats`. The numbers are the same for the expressions both understand.
+  `scipy.stats`. The numbers are the same for the expressions both understand,
+  with the exception of `round`: the port rounds a half away from zero, the
+  way `Double::round` of the toolchain does it, while `numpy.round` of the
+  upstream rounds a half to the even neighbour.
 - `gcm` reads the arguments of a noise model as numbers only, where upstream
   reads them with the `literal_eval` of Python. The noise models of the port
   take numbers only.
@@ -1164,7 +1170,8 @@ following ways:
 - `gcm` controls the false discovery rate with the Benjamini-Hochberg step-up
   procedure of `statsmodels`, which is the method the upstream validation uses
   by default. Upstream passes the name of the method to `multipletests`, which
-  knows several of them; the port has the one the upstream uses.
+  knows several of them; the port knows the procedure of Benjamini and
+  Hochberg and the Bonferroni correction.
 - `gcm` computes the inverse of the regressor of the conditional kernel test
   with the Gauss-Jordan elimination of the `utils` package, where upstream
   computes it with the singular value decomposition of `numpy.linalg.pinv`. The
@@ -1172,15 +1179,18 @@ following ways:
   decomposition of the port pairs them wrongly and the pseudo inverse turns
   its absolute error into a relative error of `6.6e-06`. The elimination
   solves the system directly and agrees with the upstream to `8e-12`.
-- `gcm` always fits a linear regressor for the automatic assignment of a
-  mechanism, so the validation of the invertible model of a non-linear
-  relation rejects the model in the port and does not in upstream, which picks
-  its model by cross validation out of a zoo of estimators and can capture the
-  relation. The validation of a linear relation agrees in both.
+- `gcm` selects the model of the automatic assignment by cross validation out
+  of its own zoo of models, the way the upstream does, so the validation of the
+  invertible model of a non-linear relation is not rejected in the port either:
+  the nearest neighbour regression of the port captures the relation, the way
+  the histogram gradient boosting regression of the upstream does. The
+  validation of a linear relation agrees in both.
 - `gcm` draws a seed for every bootstrap resample and hands it to the
   estimation function, instead of seeding the global generator of numpy
-  before the call, and its F-test adds the intercept column itself, because
-  the least squares fit of the `utils` package has none.
+  before the call, and its F-test fits both models with an ordinary least
+  squares fit that has an intercept, which it computes from the offsets of the
+  centred design matrix, because the least squares fit of the `utils` package
+  has none.
 - `gcm` has **one zoo of the models**: the linear regression, the polynomial
   regression and the nearest neighbour regression, and the decision tree, the
   logistic regression and the polynomial logistic regression. Upstream
@@ -1236,11 +1246,13 @@ following ways:
   of `dowhy.utils.encoding` drops the first category instead, because that is
   what the upstream helper of the estimators does.
 - `gcm` does not select the distribution of a root node automatically. The
-  upstream compares every continuous family of scipy against the data and
-  keeps the one with the smallest divergence; the port uses the distribution
-  it was given.
-- `gcm` has three parametric noise distributions -- the normal, the Laplace
-  and the uniform -- and the empirical one. Upstream has a parametric
+  upstream fits the continuous families of scipy one after another and keeps
+  the first one whose Kullback-Leibler divergence is below its threshold -- the
+  one with the smallest divergence only when no family reaches the threshold;
+  the port uses the distribution it was given.
+- `gcm` has four parametric noise distributions -- the normal, the Laplace,
+  the uniform and the beta -- and two empirical ones, the one of the samples
+  and the one of the categories. Upstream has a parametric
   distribution of every family of scipy and a Bayesian Gaussian mixture as a
   **noise distribution** as well; the port has the mixture as a density
   estimator, in `GaussianMixtureDensityEstimator`, but not as a family of the
@@ -1257,11 +1269,14 @@ following ways:
   and the upstream `bootstrap_sampling` alias is a `functools.partial`; the port
   has neither, because the `confidence_intervals` of the port hands the seed of
   the resample to the estimation function already.
-- `gcm` takes **one** independence test for the falsification layer, of the type
-  `IndependenceTest`, whose third argument is the optional conditioning
-  variable. Upstream takes two callables there, one for the marginal test and
-  one for the conditional test; the marginal test of the port is the one that is
-  called without the conditioning variable.
+- `gcm` takes its independence tests of the falsification layer in **one**
+  type, `IndependenceTest`, whose third argument is the optional conditioning
+  variable, and it takes two of them, one for the marginal test and one for the
+  conditional test. Upstream takes two callables there as well, but of two
+  different signatures: the marginal test takes a pair of arrays and the
+  conditional test takes a triple of arrays. The marginal test of the port is
+  the one that is called
+  without the conditioning variable.
 - `gcm` builds the set of the non-descendants of a node in the order of the
   graph. Upstream builds it in an arbitrary order, because it iterates over a
   Python `set`; the triples of the parental d-separations are the same.
@@ -1275,7 +1290,9 @@ following ways:
   parameters of a method with a `partial` object; the port passes the methods
   and the data separately.
 - `gcm` **does not plot** the result of a falsification. The plotting
-  functions of the upstream are not ported, because the port has no plotting.
+  functions of the upstream are not ported, because MoonBit has neither
+  matplotlib nor Graphviz: the port computes the attributes of the two
+  backends of the upstream and writes a DOT document, but it draws nothing.
 - The falsification layer of the `gcm` package encodes the columns that hold
   categories with the one-hot encoder, the way the upstream encodes every
   matrix of its independence test on its own: the categories of a column are
@@ -1301,11 +1318,12 @@ following ways:
   evaluation of a model. The plotting of the upstream is not ported.
 - `gcm` uses the generalised covariance measure as the independence test of the
   invertibility assumption and of the falsification by default. Upstream uses
-  the kernel based test, which takes a generator and is cubic in the number of
-  the samples; `kernel_independence_test` builds one, and the test of the
-  invertibility assumption of a node with more than one parent needs it,
-  because the generalised covariance measure needs one dimensional variables
-  only.
+  the kernel based test, which draws its randomness from the global generator
+  of numpy and is cubic in the number of the samples; the kernel based test of
+  the port takes a generator, `kernel_independence_test` builds one, and the
+  test of the invertibility assumption of a node with more than one parent
+  needs it, because the generalised covariance measure needs one dimensional
+  variables only.
 - `gcm` falsifies the graph of a model whose data holds a categorical column:
   the falsification layer encodes the categorical columns before it builds the
   design matrix of a test. The p-values of the port and of the upstream agree
@@ -1335,13 +1353,13 @@ following ways:
   numpy, so the scores of the port and of the upstream differ on the same rows;
   they agree on the node with the largest score, which is what the upstream test
   asserts.
-- `gcm` does **not** attribute the anomalies of a sample with a scorer that scores
-  several variables at once. The upstream `attribute_anomaly_scores` takes such a
-  scorer and scores the multivariate samples of the distribution, which needs
-  the density estimator of the upstream; the scorers of the port score one
-  dimensional samples, so the port attributes the anomalies with the
-  `attribute_anomalies` of the upstream, which reduces the samples of the
-  distribution to the values of the target before it scores them.
+- `gcm` has the port of the `attribute_anomaly_scores` of the upstream, whose
+  scoring function takes a matrix, so the inverse density of the multivariate
+  Gaussian mixture of the port scores several variables at once, the way the
+  upstream does. The scorers the port builds itself score one dimensional
+  samples, so the port attributes the anomalies with the `attribute_anomalies`
+  of the upstream, which reduces the samples of the distribution to the values
+  of the target before it scores them.
 - `gcm` computes the Shapley values of the attribution of one anomaly sample at
   a time. The upstream computes the values of every sample at once, with a set
   function that returns an array; the Shapley estimator of the port takes one
@@ -1351,9 +1369,10 @@ following ways:
 - `gcm` has the `unit_change` dispatcher of the upstream. It picks between the
   linear and the non-linear attribution with the type of its mechanism, and it
   attributes the change to the mechanism only when a foreground mechanism is
-  given. The port picks the linear branch when its mechanism has coefficients,
-  which means every model of the port but the nearest neighbour one, because
-  the linear attribution reads the coefficients of the mechanism.
+  given. The port picks the linear branch when its mechanism is fitted and is
+  not the nearest neighbour model, which means every model of the port but the
+  nearest neighbour one, because the linear attribution reads the coefficients
+  of the mechanism.
 - `gcm` computes the Shapley values of the unit change of one row at a time.
   The upstream computes the values of every row at once, with a set function
   that returns an array; the Shapley estimator of the port takes one set
@@ -1436,8 +1455,12 @@ following ways:
   target. For a categorical target the upstream measures the Kullback-Leibler
   divergence of the class probabilities, and the port does the same.
 - `gcm` runs the estimate of the strength of an edge for one edge at a time,
-  while the upstream runs it for every edge in a process pool. The estimate of
-  one edge does not depend on the others, so the strengths are the same numbers.
+  while the upstream runs it for every edge in a process pool. The upstream
+  draws a seed for every edge and sets it before the estimate of that edge, so
+  the estimate of one edge does not depend on the others; the port draws from
+  one generator for all of them, so the estimate of an edge depends on the
+  edges before it, and the strengths are close to the numbers of the upstream
+  and not equal to them.
 - `gcm` has neither a calibrator nor sample weights for the multiply-robust
   change attribution. The upstream can calibrate the probabilities of its
   classifier on a calibration set and can weigh the samples; the models of the
@@ -1450,15 +1473,12 @@ following ways:
   upstream test file that uses a binary treatment therefore fails in the
   upstream itself. Measured by running the upstream's own suite: **fifteen**
   of its test files fail that way, and **69** of its cases do. They are the
-  files of the linear regression, the propensity score matching, the
-  propensity score weighting, the propensity score stratification, the doubly
-  robust, the generalised linear model, the instrumental variable and the
-  regression discontinuity estimators, the files of the add unobserved common
-  cause, of the placebo and of the dummy outcome refuters, the file of the
-  pandas do sampler, and the files of the causal graph and of the causal
-  model. The script `_verify/upstream_verdicts.py` runs the upstream's suite
-  and checks that list against the run, so the claim cannot rot. The port
-  draws its rows with its own generator, so the port runs the cases; the
+  files of the estimators, the files of the refuters that add an unobserved
+  common cause and of the placebo and of the dummy outcome refuters, the file
+  of the pandas do sampler, and the files of the causal graph and of the
+  causal model. The script `_verify/upstream_verdicts.py` runs the upstream's
+  suite and checks that list against the run, so the claim cannot rot. The
+  port draws its rows with its own generator, so the port runs the cases; the
   reference scripts hand the upstream the rows of the port, so the upstream
   runs on them as well.
 - The upstream permutes the outcome of the dummy outcome refuter in place: it
@@ -1475,12 +1495,14 @@ following ways:
   argument, so the two cases of the upstream that use a discrete cause fail
   with `TypeError: LogisticRegression.__init__() got an unexpected keyword
   argument 'multi_class'`. The port's do sampler does not pass the argument.
-- The upstream test file of the regression discontinuity estimator is broken a
-  second time. The estimator of the upstream keeps the name of the running
-  variable, the threshold and the bandwidth at `None` when the caller does not
-  give them, and its fit reads `data[None]`, which is a column of the data
-  frame that does not exist. The estimator of the port takes the three values
-  as arguments.
+- The estimator of the upstream keeps the name of the running variable, the
+  threshold and the bandwidth at `None` when the caller does not give them, and
+  its fit reads `data[None]`, which is a column of the data frame that does
+  not exist. The estimator of the port takes the three values as arguments. The
+  test file of the upstream of the estimator passes the name of the running
+  variable, the threshold and the bandwidth itself, so the file is not broken a
+  second time: its one case fails with the binary treatment of numpy 2, like
+  the files of the other estimators.
 - `refuters` computes the E-value of an estimate the way the upstream does,
   and it benchmarks it against the measured confounders the way the
   upstream does: every measured confounder is dropped, the estimator is
@@ -1505,8 +1527,9 @@ following ways:
 - `timeseries` reads a CSV in its plain form, where the fields are separated by
   commas and no field is quoted. The upstream reads the file with
   `pandas.read_csv`, which understands the quoted fields as well.
-- `timeseries` refuses a row of a CSV whose node names are missing. The
-  upstream names them "nan", the name numpy gives to a missing value.
+- `timeseries` refuses a row of a CSV that holds fewer fields than the header
+  names, and it reads an empty field as an empty node name. The upstream reads
+  a missing value as "nan", the name numpy gives to it.
 - `timeseries` keeps the order of the entries when it merges the entries of
   one edge of a DOT file. The upstream merges them with a set, whose order is
   the order of the set of the interpreter, so the two differ when the entries
@@ -1573,11 +1596,11 @@ following ways:
   nor matplotlib, so the port computes the attributes the two backends
   of the upstream compute and writes the attributes of the Graphviz
   backend as a Graphviz DOT document, which Graphviz reads and draws.
-- The upstream keeps the strengths and the colours of a plot in one
-  dictionary, whose keys are the name of a node and the pair of the
-  names of an edge. The port keeps them apart, in a map of the nodes
-  and in a map of the edges, because MoonBit has no type that holds two
-  kinds of keys.
+- The upstream keeps the strengths of a plot in one dictionary, whose keys are
+  the pair of the names of an edge, and the colours of a plot in another one,
+  whose keys are the name of a node or the pair of the names of an edge. The
+  port keeps them apart, in a map of the nodes and in a map of the edges,
+  because MoonBit has no type that holds two kinds of keys.
 - The upstream takes the strength of an edge from the `CAUSAL_STRENGTH`
   attribute of the edge when the caller gave none. The graph of the port
   holds no attribute on its edges, so the strength of an edge is the one
@@ -1757,7 +1780,9 @@ python3 _verify/check_published_counts.py
 python3 _verify/check_number_coverage.py
 ```
 
-A warning is a failure: every step of the toolchain runs with `--deny-warn`.
+A warning is a failure: the check and the test of every backend run with
+`--deny-warn`. Neither the release build of the four targets nor the run of
+the example takes the flag.
 MEASURED: every one of the four backends passes the 890 test cases of the
 package, and the release build of the four targets succeeds.
 
@@ -1799,9 +1824,8 @@ one of the four backends passes its 890 tests.
   names a text this document does not hold. It reads the modules of the
   upstream out of the table of the layout of the packages and requires the
   checkout to hold every one of them, so a module of an older version of the
-  upstream is reported. It needs the checkout of the upstream beside the
-  repository, so it runs on the machine of the repository and not on the runner
-  of the CI.
+  upstream is reported. It reads the upstream out of an absolute path, so it
+  runs on the machine of the repository and not on the runner of the CI.
 - **The reference numbers of the upstream.** The scripts under `_verify/` that
   run the upstream need its checkout beside the repository, so they run on the
   machine of the repository and not on the runner of the CI. The CI reads the

@@ -252,6 +252,19 @@ and costly to debug.
   red when a needle is a text that no line of the README holds. A claim whose
   sentence lies outside its own section names the text that states it, wherever
   that text is.
+- **A sentence of the README that no claim of the audit names and that holds no
+  bound number is a sentence no check holds.** The review of the sentences of
+  the README that the claims do not cover reads every one of them against the
+  checkout of the upstream and against the tree of the port, and every sentence
+  it corrects gets a claim of the audit, so that the sentence is checked from
+  then on. The sentences are joined into paragraphs before they are cut,
+  because the README is wrapped: a cut that ignores the fold cuts an
+  identifier in half and measures nothing.
+- **A sentence that is wrong in the README is often wrong in the tree as well.**
+  The correction of such a sentence is made in the README, in the docstring of
+  the source that says the same thing and in this file, because the tree and
+  the document are read by the same people, and a document that corrects a
+  sentence the tree still states wrong is a document nobody can trust.
 
 ## Aliasing hazards
 
@@ -466,9 +479,12 @@ statsmodels / scikit-learn conventions are deliberate:
   the **global generator of numpy**, while the port draws them from the
   generator it is given. The upstream raises
   `RuntimeError: EmpiricalDistribution has not been fitted!` on a model whose
-  root node has a fitted distribution, because the view of the graph of the
-  target node does not carry the distribution of the root node; the port copies
-  the mechanisms of the model into the view, so its approximate branch works.
+  root node holds a distribution that has not been fitted, because the noise
+  of the root node is drawn from that distribution; the view of the graph of
+  the target node keeps the mechanisms of the nodes, so a distribution that has
+  been fitted is carried into it. The port keeps the mechanisms in the model
+  and not in the nodes of the graph, so it copies the mechanisms of the model
+  into the view, and its approximate branch works.
 - The **noise of a root node with a categorical distribution** is the category
   of the node itself, the way the upstream draws it: the upstream copies the
   column of the noise into the column of the node, so the noise of a
@@ -775,9 +791,11 @@ statsmodels / scikit-learn conventions are deliberate:
   - **the errors of the upstream are reported, not raised.** The upstream
     raises a `ValueError` when the estimand holds no mediator variable or more
     than one, and it raises an `Exception` when the estimand holds more than
-    one treatment variable or more than one outcome variable. MoonBit cannot
-    catch an error, so the port aborts with the message of the upstream, and
-    `CausalEstimator::two_stage_error` reports that message before the fit.
+    one treatment variable. The two stage regression estimator of the upstream
+    has no check for more than one outcome variable, so the port adds one.
+    MoonBit cannot catch an error, so the port aborts with the message of the
+    upstream, and `CausalEstimator::two_stage_error` reports that message
+    before the fit.
     The messages live in the constants of `src/estimators/two_stage.mbt`, so
     that the fit and the accessor cannot drift apart.
 - The synthetic data of the `datasets` package is drawn with a hand written
@@ -1584,10 +1602,11 @@ README makes, so they are tracked in the repository:
   expected p-values cannot be mistranscribed.
 - `gen_validation_invertible_testdata.py` generates
   `src/gcm/validation_invertible_testdata.mbt`, the linear fixture of the
-  invertible model tests. It is a file of its own, because the non-linear
-  fixture of `gen_validation_testdata.py` cannot be used for that: the
-  automatic assignment of the port always fits a linear regressor and therefore
-  cannot capture a non-linear relation.
+  invertible model tests. It is a file of its own, because the fixtures of
+  `gen_validation_testdata.py` are the ones of the validation of the causal
+  structure: the automatic assignment of the port selects its model by cross
+  validation out of its own zoo, so it captures a non-linear relation as well,
+  and the invertible model of the non-linear chain is not rejected either.
 - `gcm_stats_reference.py` computes the numbers of the statistics -- the
   merging of the p-values with the three methods, the p-value of the F-test,
   the marginal expectation of a linear model and of a classifier and the
@@ -2044,7 +2063,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **97 claims** of the README
+  `_verify/audit_readme.py` encodes the **122 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2061,6 +2080,35 @@ README makes, so they are tracked in the repository:
   The rule for a new claim: say what the code does, cite where it does it,
   and let the audit check the citation; a claim the audit cannot reach is a
   claim the reader cannot check.
+  The sentences of the README that no claim names and that hold no bound
+  number are the blind spot of the audit, and the release of 0.0.115 reviewed
+  every one of them against the upstream and against the tree. The review
+  corrected **twenty-five** of them, and every one of the corrected sentences
+  holds a claim of the audit now, so that the blind spot does not grow back:
+  the upstream has no check for more than one outcome variable in the two stage
+  regression estimator, the summary of the upstream is printed only on request,
+  the automatic assignment of the port selects its model by cross validation,
+  the port has four parametric noise families and two empirical ones, the
+  upstream keeps the first family whose divergence is below its threshold, the
+  port knows the Bonferroni correction as well, the F-test of the port fits
+  its models with an intercept it computes from the offsets, the round of the
+  port and the round of numpy differ on a half, the port has the scorer that
+  scores several variables at once, the kernel test of the upstream draws from
+  the global generator of numpy, the plotting of the upstream is not ported
+  because the toolchain has neither matplotlib nor Graphviz, the falsification
+  layer takes two tests of one type in the port and two callables of two
+  signatures in the upstream, the unit change dispatcher of the port reads
+  `is_fitted` and `is_nearest_neighbour`, two steps of the gate do not take
+  the flag of the warnings, the audit reads the upstream out of an absolute
+  path, the `linear-partial-R2` of the upstream needs the linear sensitivity
+  analyzer, the reference samples of the upstream are drawn with a generator of
+  their own, the list of the files of the upstream that fail is the one of the
+  script, the test file of the upstream of the regression discontinuity
+  estimator is not broken a second time, the upstream draws a seed for every
+  edge of the arrow strength, the upstream keeps the strengths and the colours
+  of a plot in two dictionaries, the port refuses a row of a CSV with too few
+  fields and reads an empty field as an empty name, and the trimming of the
+  propensity scores moves neither the matches nor the strata.
   The table of the layout of the packages is audited as well: a probe reads the
   names of the modules of the upstream out of the third column of the table and
   requires the checkout of the upstream to hold every one of them, the class of
