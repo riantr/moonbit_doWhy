@@ -246,10 +246,12 @@ and costly to debug.
   text of the document is rewrapped from time to time, so a needle that spans a
   line break is a needle that is not a text of the README any more, and a
   claim whose needle is such a text points at no line at all. The needle of a
-  claim is therefore the text of the first line of the bullet group the claim
-  describes, it is unique in the README, and the audit is red when a needle is
-  a text that no line of the README holds. A claim whose sentence lies outside
-  its own section names the text that states it, wherever that text is.
+  claim is therefore the first line of the bullet group the claim describes, or
+  the part of the line that holds the sentence when that sentence is a row of a
+  table, and it is a text that no other line of the README holds. The audit is
+  red when a needle is a text that no line of the README holds. A claim whose
+  sentence lies outside its own section names the text that states it, wherever
+  that text is.
 
 ## Aliasing hazards
 
