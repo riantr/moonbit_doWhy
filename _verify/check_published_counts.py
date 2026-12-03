@@ -478,6 +478,30 @@ def the_slice_of_the_script(script: str, pattern: str) -> int:
     return int(found.group(1))
 
 
+def the_targets_of_the_manifest() -> int:
+    """The number of the targets the manifest of the package names.
+
+    The manifest holds the list of the targets the package runs on, and the
+    gate builds and tests every one of them.
+    """
+    path = ROOT / "moon.mod"
+    if not path.exists():
+        raise SystemExit(f"the file {path} is missing")
+    text = path.read_text(encoding="utf-8")
+    found = re.search(r"supported_targets\s*=\s*\[([^\]]*)\]", text)
+    if found is None:
+        raise SystemExit(f"the file {path} holds no list of the targets")
+    return len([name for name in found.group(1).split(",") if name.strip()])
+
+
+def the_count_of_a_file(path: Path, pattern: str) -> int:
+    """The number of the matches of a pattern in a file of the port."""
+    if not path.exists():
+        raise SystemExit(f"the file of the port is missing: {path}")
+    text = path.read_text(encoding="utf-8")
+    return len(re.findall(pattern, text))
+
+
 def _is_a_count(name: str) -> bool:
     """Whether a name of the row is a count of the row and not a notebook."""
     if name in WORDS:
@@ -1161,6 +1185,24 @@ def measurements() -> dict[str, int]:
             "upstream_test_coverage.py", r"margins\[:([0-9]+)\]"
         ),
         collected()["files"],
+    )
+    # The targets of the manifest are the targets the gate builds and tests.
+    measured["the targets of the manifest"] = the_targets_of_the_manifest()
+    # The loops that mirror the cases of the backdoor identifier of the
+    # upstream are the loops of the test of the port.
+    measured["the loops that mirror the cases of the backdoor identifier"] = (
+        the_count_of_a_file(
+            PORT / "identifiers" / "identify_test.mbt",
+            r"for case in @identifiers\.backdoor_cases\(\) \{",
+        )
+    )
+    # The number of the simulations of the estimator suite is the constant of
+    # the test of the port.
+    measured["the simulations of the estimator suite"] = int(
+        a_number_of_a_file(
+            PORT / "tests" / "estimator_suites.mbt",
+            r"NumStrata::auto\(\),\s+(\d+),",
+        )
     )
     # The number of the cases the file of the backdoor identifier of the
     # upstream holds is the product of the number of its test functions and the
@@ -2387,6 +2429,26 @@ CLAIMS: list[tuple[str, str, str]] = [
         "README.mbt.md",
         "the digits the upstream writes",
         r"agree to the ([a-z]+) digits that the upstream writes",
+    ),
+    (
+        "README.mbt.md",
+        "the targets of the manifest",
+        r"every one of the ([a-z]+) backends",
+    ),
+    (
+        "README.mbt.md",
+        "the targets of the manifest",
+        r"the release build of the ([a-z]+) targets",
+    ),
+    (
+        "README.mbt.md",
+        "the loops that mirror the cases of the backdoor identifier",
+        r"with ([a-z]+) loops over a table",
+    ),
+    (
+        "README.mbt.md",
+        "the simulations of the estimator suite",
+        r"(?:with |and )([a-z]+) (?:bootstrap )?simulations",
     ),
 ]
 

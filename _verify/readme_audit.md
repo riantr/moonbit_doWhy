@@ -101,11 +101,11 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 71 | L1691-1792 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
-| 72 | L1691-1792 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
+| 71 | L1691-1795 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
+| 72 | L1691-1795 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
 | 73 | L1749 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
-| 74 | L1691-1792 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
-| 75 | L1691-1792 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
+| 74 | L1691-1795 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
+| 75 | L1691-1795 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
 ## Scope
 
 | # | Line | Claim | Evidence |

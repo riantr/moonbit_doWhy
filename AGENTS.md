@@ -2455,11 +2455,29 @@ README makes, so they are tracked in the repository:
   The rule for a new number of the README: bind it to the tree or to an
   artefact of the repository, or name it in the table of the exemptions with
   the reason why it is not a measurement. A number that is neither is a defect.
-  The gate reads the **digits** of the document, so a count that the document
-  writes as a word is invisible to it. A count of the work of the port that is
-  written as a word is bound by a claim of the checker of the published counts,
-  whose patterns read the words as well, and a count that is a property of the
-  upstream is bound by the audit of the sentences.
+- **The counts that a document spells as a word are the counts that hide, and
+  a spelling can be wrong as well.** The sentence of the test of a linear
+  relationship published six fixtures of the upstream file
+  `tests/gcm/test_auto.py`, and six is the number of the *calls* of the test of
+  the relationship and not the number of its cases: the file
+  `src/gcm/auto_test.mbt` calls the test six times in four test blocks, and the
+  four test functions of the upstream hold six calls as well. The spelling
+  itself can be wrong: the sentence of the list of the transformations of the
+  dummy outcome read `a list with one buckets the treatment`, and the upstream
+  asks whether the list holds an estimator, so the sentence reads `a list with
+  an estimator buckets the treatment` now. The rule for a count of a document:
+  count the cases and not the calls, and read the sentence itself, because a
+  count that no gate sees is a count that drifts.
+  The gate reads the **digits** of the document and the **counts that the
+  document spells as a word** as well: a spelled count is a count, and a count
+  that is spelled drifts the same way a count of digits drifts. The table of
+  the spelled exemptions names every spelled count that is not a measurement,
+  with the reason why it is not one, and the `--falsify` mode of the script
+  adds a spelled count that no claim covers, drifts the number of a spelled
+  count and removes a spelled exemption, and the check has to go red every
+  time. A count of the work of the port that is written as a word is bound by
+  a claim of the checker of the published counts, whose patterns read the
+  words as well.
 - **The digits of an agreement the reference scripts measure are constants of the
   scripts.** The port and the upstream do not agree exactly on every number --
   the dual of a loss that is not strictly convex, the order of the summations

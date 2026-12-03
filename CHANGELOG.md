@@ -5,6 +5,37 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.109] - 2026-12-03
+
+### Fixed
+
+- **A sentence of the README read "a list with one buckets the treatment".**
+  The upstream asks whether the list of the transformations holds an estimator,
+  and the sentence reads "a list with an estimator buckets the treatment" now.
+
+### Changed
+
+- **The gate of the coverage reads the counts that the document spells as a
+  word.** The script `_verify/check_number_coverage.py` read the digits of the
+  README only, so a count that the document spells -- the number of the
+  notebooks, the number of the backends -- was invisible to it, and the
+  numbers that hide a wrong count are exactly the spelled ones: the number of
+  the fixtures of the upstream that test the relationship was published as six
+  by mistake. The script reads the spelled counts now: the README holds
+  ninety-six of them, fourteen of them are bound to a measurement, and the
+  table of the spelled exemptions names the other eighty-two with the reason
+  why they are not a measurement of the port. The `--falsify` mode of the
+  script adds a spelled count that no claim covers, drifts the number of a
+  spelled count and removes a spelled exemption, and the check has to go red
+  every time.
+- **Three counts of the port are bound to a measurement now.** The four
+  targets of the manifest, the five loops that mirror the cases of the
+  backdoor identifier and the ten simulations of the estimator suite are read
+  out of the tree of the port.
+- **A new working agreement of the repository.** The counts that a document
+  spells as a word are the counts that hide, and a spelling can be wrong as
+  well.
+
 ## [0.0.108] - 2026-12-03
 
 ### Fixed

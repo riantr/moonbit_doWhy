@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.108.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.109.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -868,8 +868,8 @@ The `refuters` package differs from upstream in the following ways:
   noise, and not the uniform draw of `[0, 1]` the port used before 0.0.37.
 - The list decides the branch, the way the `_has_estimator` of the upstream
   does: a list without an estimator simulates the whole data at once and
-  reports one refutation, a list with one buckets the treatment and reports
-  one refutation per bucket, so `refuters.refute_dummy_outcome` returns an
+  reports one refutation, a list with an estimator buckets the treatment and
+  reports one refutation per bucket, so `refuters.refute_dummy_outcome` returns an
   array. `CausalModel::refute_estimate` reports the first refutation of the
   array.
 - The buckets of the estimator branch keep the quirk of the upstream: the
@@ -1770,7 +1770,10 @@ one of the four backends passes its 889 tests.
   upstream, the convention of numpy, the year of a paper -- which the script
   names in a table with the reason why it is not a measurement of the port. A
   number that is neither is a number that drifts without a warning, and the
-  script is red about it.
+  script is red about it. The script reads the counts that this document
+  spells as a word as well, because a count that is spelled is a count that
+  drifts the same way, and the table of the spelled counts names every one of
+  them with the reason why it is not a measurement.
 - **The agreements of this document are bounds.** Where this document states
   how far the port and the upstream agree, the figure is a bound on the
   measured difference: the test of the port holds the two numbers to it, so
