@@ -2063,7 +2063,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **122 claims** of the README
+  `_verify/audit_readme.py` encodes the **125 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2081,10 +2081,13 @@ README makes, so they are tracked in the repository:
   and let the audit check the citation; a claim the audit cannot reach is a
   claim the reader cannot check.
   The sentences of the README that no claim names and that hold no bound
-  number are the blind spot of the audit, and the release of 0.0.115 reviewed
-  every one of them against the upstream and against the tree. The review
-  corrected **twenty-five** of them, and every one of the corrected sentences
-  holds a claim of the audit now, so that the blind spot does not grow back:
+  number are the blind spot of the audit. The release of 0.0.115 reviewed the
+  390 sentences of the 441 that the slices held against the upstream and
+  against the tree, and the release of 0.0.116 read the 51 sentences of the
+  tail of the differences that the first review did not reach. The two reviews
+  corrected **twenty-five** and **three** of them, and every one of the
+  corrected sentences holds a claim of the audit now, so that the corrected
+  sentences are checked from then on:
   the upstream has no check for more than one outcome variable in the two stage
   regression estimator, the summary of the upstream is printed only on request,
   the automatic assignment of the port selects its model by cross validation,
@@ -2107,8 +2110,11 @@ README makes, so they are tracked in the repository:
   estimator is not broken a second time, the upstream draws a seed for every
   edge of the arrow strength, the upstream keeps the strengths and the colours
   of a plot in two dictionaries, the port refuses a row of a CSV with too few
-  fields and reads an empty field as an empty name, and the trimming of the
-  propensity scores moves neither the matches nor the strata.
+  fields and reads an empty field as an empty name, the trimming of the
+  propensity scores moves neither the matches nor the strata, the do operator
+  of the model of the upstream cannot run, the base classes of the upstream
+  leave the operations of their subclasses to them, and the public do operator
+  of the upstream calls the `_do` of the estimator.
   The table of the layout of the packages is audited as well: a probe reads the
   names of the modules of the upstream out of the third column of the table and
   requires the checkout of the upstream to hold every one of them, the class of

@@ -87,7 +87,7 @@ claim below and checks it against the side it describes.
 | 62 | L1406 | the matrices, the neighbours, the divergences and the model surface | the tree of the port matches the pattern; a file of the upstream matches the pattern; an artefact of the repository exists; one file of the port matches the pattern |
 | 63 | L1438 | the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment | the source of the upstream holds the text; an artefact of the repository exists; one file of the port matches the pattern; the tree of the port matches the pattern; a file of the upstream matches the pattern |
 | 64 | L1595 | the plotting draws nothing and the interpreters return numbers | the tree of the port matches the pattern; an artefact of the repository exists; the source of the upstream holds the text |
-| 65 | L1664 | the generator of numpy, the interpreters and the conventions of the processes | one file of the port matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
+| 65 | L1670 | the generator of numpy, the interpreters and the conventions of the processes | one file of the port matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
 ## Status
 
 | # | Line | Claim | Evidence |
@@ -101,11 +101,11 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 71 | L1758 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
-| 72 | L1834 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
-| 73 | L1829 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
-| 74 | L1845 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
-| 75 | L1857 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
+| 71 | L1768 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
+| 72 | L1844 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
+| 73 | L1839 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
+| 74 | L1855 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
+| 75 | L1867 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
 ## Scope
 
 | # | Line | Claim | Evidence |
@@ -188,8 +188,8 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 114 | L1783 | the check and the test of every backend run with the flag and two steps do not | one file of the port matches the pattern |
-| 115 | L1827 | the audit reads the upstream out of an absolute path | one file of the port matches the pattern |
+| 114 | L1793 | the check and the test of every backend run with the flag and two steps do not | one file of the port matches the pattern |
+| 115 | L1837 | the audit reads the upstream out of an absolute path | one file of the port matches the pattern |
 ## Differences
 
 | # | Line | Claim | Evidence |
@@ -201,5 +201,8 @@ claim below and checks it against the side it describes.
 | 120 | L1457 | the upstream draws a seed for every edge and the port one generator for all | the source of the upstream holds the text; one file of the port matches the pattern |
 | 121 | L1599 | the upstream keeps the strengths and the colours in two dictionaries | the source of the upstream holds the text |
 | 122 | L1530 | the port refuses a row with too few fields and reads an empty field as an empty name | one file of the port matches the pattern; the source of the upstream holds the text |
+| 123 | L1649 | the do operator of the model of the upstream cannot run in 0.14 | the source of the upstream holds the text; one file of the port matches the pattern |
+| 124 | L1677 | the base classes of the upstream leave the operations of their subclasses to them | the source of the upstream holds the text; one file of the port matches the pattern |
+| 125 | L1685 | the public do operator of the upstream calls the `_do` of the estimator | the source of the upstream holds the text |
 
-The claims in the table: 122
+The claims in the table: 125

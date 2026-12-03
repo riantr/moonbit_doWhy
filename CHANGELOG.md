@@ -5,6 +5,34 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.116] - 2026-12-03
+
+### Changed
+
+- **The 51 sentences of the tail of the differences that the first review did
+  not reach were read against the upstream and against the tree.** The review
+  of the sentences of the README that the claims of the audit do not cover was
+  cut into slices, and the slice of the differences was cut into five parts; the
+  51 sentences after the five parts were never read by a reviewer. The release
+  read them and corrected **three**: the do operator of the model of the
+  upstream cannot run in 0.14, because it fits the estimator with the data,
+  the treatment and the outcome, while the fit of the estimators of the
+  upstream takes the data and the names of the effect modifiers, so the call
+  raises a `TypeError`; the base classes of the upstream leave the operations
+  of their subclasses to them, and only three placeholders of the class of the
+  estimator raise a `NotImplementedError`; and the public do operator of the
+  upstream calls the `_do` of the estimator, while the implementation in terms
+  of the coefficients of a regression estimator is the `_do` of the class
+  `RegressionEstimator`, and the class of the doubly robust estimator defines
+  a `_do` of its own.
+- **The statement that the first review reached every sentence is corrected.**
+  The release of 0.0.115 published that the release reviewed every sentence of
+  the README that no claim of the audit names; it reviewed the 390 sentences of
+  the 441 that the slices held, and the sentence of the tree and the entry
+  of this change log now say so.
+- **Every corrected sentence holds a claim of the audit now.** The audit of the
+  README holds **125 claims** instead of 122.
+
 ## [0.0.115] - 2026-12-03
 
 ### Changed
@@ -13,7 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   against the upstream and against the tree.** The audit of the README holds a
   claim for the sentences it can check, and the sentences it does not name and
   that hold no bound number were the blind spot of the audit. The release
-  reviewed every one of them and corrected **twenty-five**: the upstream has
+  reviewed the 390 sentences of the 441 that the slices held and corrected
+  **twenty-five**: the upstream has
   no check for more than one outcome variable in the two stage regression
   estimator, the summary of the upstream is printed only on request, the
   automatic assignment of the port selects its model by cross validation, the

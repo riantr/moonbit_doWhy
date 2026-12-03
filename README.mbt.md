@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.115.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.116.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -1647,7 +1647,13 @@ following ways:
   identifier of the estimator before it is bound when the caller gives no name
   of a method, and it raises a `NameError`; the port takes the name of the
   method. The upstream documents the do operator of the model as an estimate
-  object and returns a number, and the port returns the number.
+  object, and the operator it calls returns a number; but the do operator of
+  the model cannot run in the upstream 0.14, because it fits the estimator
+  with the data, the treatment and the outcome, while the fit of the
+  estimators of the upstream takes the data and the names of the effect
+  modifiers, so the call raises a `TypeError`; the distance matching estimator
+  takes a third argument of its own, and the outcome binds to it there instead
+  of raising. The port returns the number.
 - The interpreter of the upstream writes the name of the outcome as the list it
   holds it in, so its sentence holds `[['y']]`. The port holds one name, so its
   sentence holds `[y]`.
@@ -1669,17 +1675,21 @@ following ways:
   refuters and the `gcm` package still use, so their numbers are the numbers
   of the port and not the numbers of the upstream.
 - The two base classes of the upstream, the class `CausalEstimator` and the class
-  `DimensionalityReducer`, implement nothing, and they raise a
-  `NotImplementedError` when a placeholder method is called. The port holds
+  `DimensionalityReducer`, leave the operations of their subclasses to them: the
+  class of the estimator raises a `NotImplementedError` when the effect, the do
+  operator or the symbolic estimator is asked for, and the class of the reducer
+  raises a `NotImplementedError` when the reduction is asked for. The port holds
   them as the kinds `Base` of the estimator and of the reducer, and it reports
   the placeholders with a predicate and with a `None` return, because MoonBit
   cannot catch the abort of a method.
-- The upstream defines the do operator once, in the class `CausalEstimator`
-  of `dowhy/causal_estimator.py`, where it is written in terms of the
-  coefficients of a regression estimator; the class of the linear regression
-  estimator and the class of the doubly robust estimator define none of their
-  own. MEASURED: the string `def do(` appears in the base class, in the causal
-  model and in the accessor of pandas, and in no estimator. The port exposes
+- The upstream defines the public do operator once, in the class
+  `CausalEstimator` of `dowhy/causal_estimator.py`, where it calls the `_do` of
+  the estimator; the implementation in terms of the coefficients of a regression
+  estimator is the `_do` of the class `RegressionEstimator` of
+  `dowhy/causal_estimators/regression_estimator.py`, and the class of the doubly
+  robust estimator defines a `_do` of its own. MEASURED: the string `def do(`
+  appears in the base class, in the causal model and in the accessor of pandas,
+  and in no estimator. The port exposes
   the do operator as a method of the model and of the estimators that hold
   coefficients, and the predicate `supports_do_operator` tells which of them
   can answer it.

@@ -766,6 +766,24 @@ claim("Differences", "@- `timeseries` refuses a row of a CSV that holds fewer fi
       ("port_file", "src/timeseries/temporal_readers.mbt", "fn csv_field"),
       ("up", "utils/timeseries.py", "pd.read_csv(file_path)"))
 
+claim("Differences", "@The upstream documents the do operator of the model as an estimate",
+      "the do operator of the model of the upstream cannot run in 0.14",
+      ("up", "causal_model.py", "self.causal_estimator.fit("),
+      ("up", "causal_estimators/linear_regression_estimator.py", "def fit("),
+      ("up", "causal_estimators/distance_matching_estimator.py", "exact_match_cols=None"),
+      ("port_file", "src/causal_model.mbt", "pub fn CausalModel::do_operator"))
+claim("Differences", "@- The two base classes of the upstream, the class `CausalEstimator` and the class",
+      "the base classes of the upstream leave the operations of their subclasses to them",
+      ("up", "causal_estimator.py", "def construct_symbolic_estimator"),
+      ("up", "data_transformer.py", "raise NotImplementedError"),
+      ("port_file", "src/estimators/estimator.mbt", "supports_do_operator"),
+      ("port_file", "src/data_transformers/reducer.mbt", "supports_reduction"))
+claim("Differences", "@- The upstream defines the public do operator once, in the class",
+      "the public do operator of the upstream calls the `_do` of the estimator",
+      ("up", "causal_estimator.py", "est = self._do(x, data_df)"),
+      ("up", "causal_estimators/regression_estimator.py", "def _do("),
+      ("up", "causal_estimators/doubly_robust_estimator.py", "def _do("))
+
 # ---------------------------------------------------------------- probes ----
 
 

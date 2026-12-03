@@ -1,8 +1,8 @@
 {
- "claims": 122,
+ "claims": 125,
  "failures": [],
  "sections": {
-  "Differences": 38,
+  "Differences": 41,
   "Install": 2,
   "Numerical conventions": 27,
   "Package layout": 3,
