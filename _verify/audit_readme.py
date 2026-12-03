@@ -259,7 +259,8 @@ claim("Status", "@The upstream does not run its notebooks in this environment as
 claim("Install", "@The imports of a package live in the `moon.pkg` of the package that uses", "the manifest snippet of the README compiles",
       ("probe", "install_snippet"))
 claim("Quick start", "@The script `_verify/consumer_smoke.py` takes the two blocks above out of this", "the quick start of the README is the one the smoke runs",
-      ("probe", "quick_start_numbers"))
+      ("probe", "quick_start_numbers"),
+      ("probe", "consumer_smoke"))
 
 # ----------------------------------------------------- numerical conventions --
 claim("Numerical conventions", "@- `variance` uses `ddof = 0` unless another degree of freedom is asked for;", "variance ddof 0, cov ddof 1, linear percentile, mean rank",
@@ -620,9 +621,11 @@ claim("Requirements", "@The CI gate installs the latest release of", "the floor 
       ("port_file", ".github/workflows/check.yml", "MOON_VERSION"))
 claim("Quick start", "@The program of the snippet is compiled by the tree", "the program of the README is compiled by the tree",
       ("probe", "readme_snippet"))
-claim("Quick start", "@A runnable version of this snippet lives in", "the example of the README is the one the package ships",
+claim("Quick start", "@The example of the repository begins with the program of this snippet and goes", "the example of the README is the one the package ships",
       ("port_file", "src/examples/quick_start.mbt", "fn main"),
       ("port_file", "src/examples/quick_start.mbt", "moon run src/examples"))
+claim("Quick start", "@script `_verify/check_readme_snippet.py` requires the file to hold the program", "the example of the repository begins with the program of the README",
+      ("probe", "readme_snippet"))
 claim("Quick start", "@the CI compares the run of the example",
       "the README states the tolerance of the numbers of the example",
       ("port_file", "_verify/collect_port_measurements.py", "RELATIVE_TOLERANCE"))

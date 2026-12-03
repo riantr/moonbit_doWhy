@@ -2044,7 +2044,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **96 claims** of the README
+  `_verify/audit_readme.py` encodes the **97 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2696,12 +2696,16 @@ README makes, so they are tracked in the repository:
   the README, so that the two cannot drift apart. The two are compared by their
   code and not by their layout, because the formatter of the toolchain writes
   the program of the tree in its own layout and the README lays it out for a
-  reader. The script is a step of the
-  gate and of the workflow of the check, so a quick start that does not compile
-  is a failure of the gate and not only of a script that needs the network.
-  The script `_verify/consumer_smoke.py` takes the two blocks of the README out
-  of it and runs them against the **published** package of the registry, which
-  the gate cannot do: it needs the network and the release of the package.
+  reader. The example of the repository, `src/examples/quick_start.mbt`,
+  begins with the program of the README and goes on with a placebo refutation
+  and a binary outcome, and the same script requires that too, so that the
+  program a reader copies and the program the repository runs are the same
+  program. The script is a step of the gate and of the workflow of the check,
+  so a quick start that does not compile is a failure of the gate and not only
+  of a script that needs the network. The script `_verify/consumer_smoke.py`
+  takes the two blocks of the README out of it and runs them against the
+  **published** package of the registry, which the gate cannot do: it needs
+  the network and the release of the package.
 - The **imports of a package live in its `moon.pkg` and not in its `.mbt`
   files**, and the toolchain of this repository ignores an import statement
   in a `.mbt` file: the compiler reports that the package is not imported.

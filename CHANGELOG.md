@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.114] - 2026-12-03
+
+### Added
+
+- **The example of the repository holds the program of the README.** The file
+  `src/examples/quick_start.mbt` began with the program of the quick start,
+  but with two comments of its own and with the `effect_modifier_names`
+  argument of the estimator spelled out, and nothing required the two to be
+  the same program. The example now begins with the program of the README and
+  goes on with a placebo refutation and a binary outcome, and the script
+  `_verify/check_readme_snippet.py` requires that, so that the program a reader
+  copies and the program the repository runs cannot drift apart. The
+  `effect_modifier_names` argument is the default of the estimator, so the
+  numbers of the example do not change.
+
+### Changed
+
+- **The audit of the sentences holds 97 claims.** The new one is the example of
+  the repository, and the probe that decides it runs the checker of the twin
+  and of the example. The probe of the smoke of the consumer was defined and
+  bound to no claim, and it is bound to one now.
+- **The README states that the quick start was run against the published
+  package.** MEASURED: the script `_verify/consumer_smoke.py` builds the
+  program of the README and runs it on the four targets against the published
+  package of the registry, and the native backend prints the lines the README
+  publishes.
+
 ## [0.0.113] - 2026-12-03
 
 ### Added

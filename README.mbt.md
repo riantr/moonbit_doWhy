@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.113.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.114.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -261,7 +261,8 @@ fn main {
 }
 ```
 
-A runnable version of this snippet lives in
+The example of the repository begins with the program of this snippet and goes
+on with a placebo refutation and a binary outcome. It is the file
 [`src/examples/quick_start.mbt`](src/examples/quick_start.mbt), and a checkout
 of the repository runs it with `moon run src/examples`. The first lines it
 prints on the native backend are:
@@ -280,7 +281,8 @@ The program of the snippet is compiled by the tree: the file
 [`src/tests/readme_quick_start_test.mbt`](src/tests/readme_quick_start_test.mbt)
 holds it as a function, every one of the four backends runs it, and the
 script `_verify/check_readme_snippet.py` requires the file to hold the program
-of this document, so that the two cannot drift apart.
+of this document and the example to begin with it, so that the document and
+the tree cannot drift apart.
 
 The last digits of the estimate depend on the backend that computes them, so
 the CI compares the run of the example with the artefact of the repository
@@ -291,7 +293,9 @@ The script `_verify/consumer_smoke.py` takes the two blocks above out of this
 file, installs the published package of the registry into a throwaway project
 and runs the program on the four targets of the package, so that this quick
 start is checked against the package a user gets and not only against the
-source tree.
+source tree. MEASURED: it builds the program and runs it on every target of
+the package against the published package of the registry, and the native
+backend prints the lines above.
 
 ## Package layout
 

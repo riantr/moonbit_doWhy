@@ -5,14 +5,14 @@
 ///|
 /// The entry point of the example.
 fn main {
-  // A confounded data set: `W0 -> v0`, `W0 -> y` and `v0 -> y`.
+  // Build a confounded data set: `W0 -> v0`, `W0 -> y`, `v0 -> y`.
   let dataset = @datasets.linear_dataset(
     42,
     1000,
     @datasets.LinearConfig::confounded(),
   )
 
-  // The model. The causal graph is derived from the semantic roles of the
+  // Build the model. The graph is derived from the semantic roles of the
   // variables when no explicit graph is given.
   let model = @moonbit_dowhy.CausalModel::new(
     dataset.frame(),
@@ -32,11 +32,7 @@ fn main {
 
   // Estimate the average treatment effect.
   let estimate = model.estimate_effect(
-    "backdoor.linear_regression",
-    1.0,
-    0.0,
-    "ate",
-    effect_modifier_names=[],
+    "backdoor.linear_regression", 1.0, 0.0, "ate",
   )
   println("ATE: " + estimate.estimate().to_string())
   println(
@@ -73,11 +69,7 @@ fn main {
     binary.frontdoor_variables(),
   )
   let binomial = binary_model.estimate_effect(
-    "backdoor.generalized_linear_model.binomial",
-    1.0,
-    0.0,
-    "ate",
-    effect_modifier_names=[],
+    "backdoor.generalized_linear_model.binomial", 1.0, 0.0, "ate",
   )
   println("binomial ATE: " + binomial.estimate().to_string())
   println("true ATE: " + binary.average_treatment_effect().to_string())

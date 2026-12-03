@@ -36,63 +36,63 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 22 | L290 | the quick start of the README is the one the smoke runs | a probe of this file decides the claim |
+| 22 | L292 | the quick start of the README is the one the smoke runs | a probe of this file decides the claim |
 ## Numerical conventions
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 23 | L339 | variance ddof 0, cov ddof 1, linear percentile, mean rank | the tree of the port matches the pattern |
-| 24 | L345 | partial correlation conventions | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 25 | L350 | the conditional mutual information reads the names | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 26 | L354 | the do operator returns the mean of the outcomes | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 27 | L358 | the trim thresholds and the strata search of the propensity estimators | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 28 | L374 | the pinv, the residual degrees of freedom, the logistic regression and the GLM convention | the tree of the port matches the pattern |
-| 29 | L385 | the randomised independence test is the one of Strobl | the tree of the port matches the pattern; the source of the upstream holds the text |
-| 30 | L394 | the beta fit and the family selection of the stochastic models | the tree of the port matches the pattern; the source of the upstream holds the text |
-| 31 | L403 | the noise dependent function | the tree of the port matches the pattern; the source of the upstream holds the text |
-| 32 | L411 | the one-hot order and the centred fit of the prediction model | the source of the upstream holds the text; a file of the upstream matches the pattern; the tree of the port matches the pattern |
-| 33 | L421 | the eigen decomposition stops relative to the matrix | the tree of the port matches the pattern; one file of the port matches the pattern |
-| 34 | L429 | the parents are taken in the sorted order | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 35 | L434 | the two stage estimator and the rows of the port | the source of the upstream holds the text; the tree of the port matches the pattern; one file of the port matches the pattern; an artefact of the repository exists |
-| 36 | L452 | the default adjustment set holds the fewest instruments | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 37 | L456 | the generalised covariance measure and the evaluation layer | the source of the upstream matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text; one file of the port matches the pattern; an artefact of the repository exists |
-| 38 | L476 | the median absolute deviation, the bandwidth and the uniform | the tree of the port matches the pattern; the source of the upstream holds the text |
-| 39 | L492 | the anomaly scorers, the attribution, the unit change and the entropy | the tree of the port matches the pattern; the source of the upstream holds the text; one file of the port matches the pattern; an artefact of the repository exists |
-| 40 | L521 | the Kozachenko-Leonenko estimator | a file of the upstream matches the pattern; the tree of the port matches the pattern |
-| 41 | L529 | the placebo rules and the significance test | the source of the upstream holds the text |
-| 42 | L545 | the resampling of the bootstrap and of the subset refuter | the source of the upstream holds the text |
-| 43 | L559 | the weighted normal equations and the aggregated program | the tree of the port matches the pattern; a file of the upstream matches the pattern; one file of the port matches the pattern |
-| 44 | L576 | the overlap region, the program value and the multiply robust conventions | a file of the upstream matches the pattern; an artefact of the repository exists; the source of the upstream holds the text; one file of the port matches the pattern; the tree of the port matches the pattern |
-| 45 | L611 | the sales set, the Gaussian mixture and its unreproducible fit | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 46 | L648 | the attribution without a model, the what-if, the CatBoost encoder and the one-hot of the kernel test | the source of the upstream holds the text; a file of the upstream matches the pattern; the tree of the port matches the pattern; one file of the port matches the pattern |
-| 47 | L700 | the order of the draws and the graph operations | the source of the upstream holds the text; one file of the port matches the pattern; the tree of the port matches the pattern |
+| 23 | L343 | variance ddof 0, cov ddof 1, linear percentile, mean rank | the tree of the port matches the pattern |
+| 24 | L349 | partial correlation conventions | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 25 | L354 | the conditional mutual information reads the names | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 26 | L358 | the do operator returns the mean of the outcomes | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 27 | L362 | the trim thresholds and the strata search of the propensity estimators | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 28 | L378 | the pinv, the residual degrees of freedom, the logistic regression and the GLM convention | the tree of the port matches the pattern |
+| 29 | L389 | the randomised independence test is the one of Strobl | the tree of the port matches the pattern; the source of the upstream holds the text |
+| 30 | L398 | the beta fit and the family selection of the stochastic models | the tree of the port matches the pattern; the source of the upstream holds the text |
+| 31 | L407 | the noise dependent function | the tree of the port matches the pattern; the source of the upstream holds the text |
+| 32 | L415 | the one-hot order and the centred fit of the prediction model | the source of the upstream holds the text; a file of the upstream matches the pattern; the tree of the port matches the pattern |
+| 33 | L425 | the eigen decomposition stops relative to the matrix | the tree of the port matches the pattern; one file of the port matches the pattern |
+| 34 | L433 | the parents are taken in the sorted order | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 35 | L438 | the two stage estimator and the rows of the port | the source of the upstream holds the text; the tree of the port matches the pattern; one file of the port matches the pattern; an artefact of the repository exists |
+| 36 | L456 | the default adjustment set holds the fewest instruments | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 37 | L460 | the generalised covariance measure and the evaluation layer | the source of the upstream matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text; one file of the port matches the pattern; an artefact of the repository exists |
+| 38 | L480 | the median absolute deviation, the bandwidth and the uniform | the tree of the port matches the pattern; the source of the upstream holds the text |
+| 39 | L496 | the anomaly scorers, the attribution, the unit change and the entropy | the tree of the port matches the pattern; the source of the upstream holds the text; one file of the port matches the pattern; an artefact of the repository exists |
+| 40 | L525 | the Kozachenko-Leonenko estimator | a file of the upstream matches the pattern; the tree of the port matches the pattern |
+| 41 | L533 | the placebo rules and the significance test | the source of the upstream holds the text |
+| 42 | L549 | the resampling of the bootstrap and of the subset refuter | the source of the upstream holds the text |
+| 43 | L563 | the weighted normal equations and the aggregated program | the tree of the port matches the pattern; a file of the upstream matches the pattern; one file of the port matches the pattern |
+| 44 | L580 | the overlap region, the program value and the multiply robust conventions | a file of the upstream matches the pattern; an artefact of the repository exists; the source of the upstream holds the text; one file of the port matches the pattern; the tree of the port matches the pattern |
+| 45 | L615 | the sales set, the Gaussian mixture and its unreproducible fit | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 46 | L652 | the attribution without a model, the what-if, the CatBoost encoder and the one-hot of the kernel test | the source of the upstream holds the text; a file of the upstream matches the pattern; the tree of the port matches the pattern; one file of the port matches the pattern |
+| 47 | L704 | the order of the draws and the graph operations | the source of the upstream holds the text; one file of the port matches the pattern; the tree of the port matches the pattern |
 ## Differences
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 48 | L726 | the backdoor enumeration is sorted and the frontdoor takes the largest set | the source of the upstream holds the text; the source of the upstream matches the pattern; a range of a file of the upstream holds the shape |
-| 49 | L738 | the efficient backdoor reports a message and the optimized search breaks ties by name | the source of the upstream holds the text; one file of the port matches the pattern |
-| 50 | L747 | the ID algorithm order, the propensity assignment and the GLM interval | the source of the upstream holds the text; the tree of the port matches the pattern |
-| 51 | L766 | the mediation, the error of the two stage and the d-separation enumeration | one file of the port matches the pattern; the source of the upstream holds the text; the tree of the port matches the pattern |
-| 52 | L799 | the strata enumeration, the suite rows, the distance matching, the graph string and the model surface | the tree of the port matches the pattern; the source of the upstream holds the text; an artefact of the repository exists; the source of the upstream matches the pattern; one file of the port matches the pattern |
-| 53 | L870 | the placebo, the treatment kind, the simulation free refuter and the dummy outcome | one file of the port matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
-| 54 | L803 | the seed of the estimator suite and the cases the draw decides | one file of the port matches the pattern |
-| 55 | L911 | the buckets, the boolean treatment, the svm and the unobserved common cause | the source of the upstream holds the text; one file of the port matches the pattern; an artefact of the repository exists; the tree of the port matches the pattern |
-| 56 | L1017 | the overrule surface, the do samplers and the gcm settings | a file of the upstream matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
-| 57 | L1066 | the folds of the tests, the influence and its noise | an artefact of the repository exists; the source of the upstream holds the text; the tree of the port matches the pattern; one file of the port matches the pattern |
-| 58 | L1147 | the equation parser, the false discovery rate and the zoo of models | the tree of the port matches the pattern; the source of the upstream holds the text; a file of the upstream matches the pattern |
-| 59 | L1194 | the fixtures of the upstream that test the relationship | the source of the upstream holds the text; a test file of the upstream holds the text; one file of the port matches the pattern |
-| 60 | L1245 | the single valued intervention, the falsification surface and its encoding | the tree of the port matches the pattern; the source of the upstream holds the text; an artefact of the repository exists; one file of the port matches the pattern |
-| 61 | L1311 | the report decimals, the scorers and the Shapley values | the source of the upstream matches the pattern; the tree of the port matches the pattern; an artefact of the repository exists; the source of the upstream holds the text |
-| 62 | L1383 | the matrices, the neighbours, the divergences and the model surface | the tree of the port matches the pattern; a file of the upstream matches the pattern; an artefact of the repository exists; one file of the port matches the pattern |
-| 63 | L1415 | the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment | the source of the upstream holds the text; an artefact of the repository exists; one file of the port matches the pattern; the tree of the port matches the pattern; a file of the upstream matches the pattern |
-| 64 | L1568 | the plotting draws nothing and the interpreters return numbers | the tree of the port matches the pattern; an artefact of the repository exists; the source of the upstream holds the text |
-| 65 | L1637 | the generator of numpy, the interpreters and the conventions of the processes | one file of the port matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
+| 48 | L730 | the backdoor enumeration is sorted and the frontdoor takes the largest set | the source of the upstream holds the text; the source of the upstream matches the pattern; a range of a file of the upstream holds the shape |
+| 49 | L742 | the efficient backdoor reports a message and the optimized search breaks ties by name | the source of the upstream holds the text; one file of the port matches the pattern |
+| 50 | L751 | the ID algorithm order, the propensity assignment and the GLM interval | the source of the upstream holds the text; the tree of the port matches the pattern |
+| 51 | L770 | the mediation, the error of the two stage and the d-separation enumeration | one file of the port matches the pattern; the source of the upstream holds the text; the tree of the port matches the pattern |
+| 52 | L803 | the strata enumeration, the suite rows, the distance matching, the graph string and the model surface | the tree of the port matches the pattern; the source of the upstream holds the text; an artefact of the repository exists; the source of the upstream matches the pattern; one file of the port matches the pattern |
+| 53 | L874 | the placebo, the treatment kind, the simulation free refuter and the dummy outcome | one file of the port matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
+| 54 | L807 | the seed of the estimator suite and the cases the draw decides | one file of the port matches the pattern |
+| 55 | L915 | the buckets, the boolean treatment, the svm and the unobserved common cause | the source of the upstream holds the text; one file of the port matches the pattern; an artefact of the repository exists; the tree of the port matches the pattern |
+| 56 | L1021 | the overrule surface, the do samplers and the gcm settings | a file of the upstream matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
+| 57 | L1070 | the folds of the tests, the influence and its noise | an artefact of the repository exists; the source of the upstream holds the text; the tree of the port matches the pattern; one file of the port matches the pattern |
+| 58 | L1151 | the equation parser, the false discovery rate and the zoo of models | the tree of the port matches the pattern; the source of the upstream holds the text; a file of the upstream matches the pattern |
+| 59 | L1198 | the fixtures of the upstream that test the relationship | the source of the upstream holds the text; a test file of the upstream holds the text; one file of the port matches the pattern |
+| 60 | L1249 | the single valued intervention, the falsification surface and its encoding | the tree of the port matches the pattern; the source of the upstream holds the text; an artefact of the repository exists; one file of the port matches the pattern |
+| 61 | L1315 | the report decimals, the scorers and the Shapley values | the source of the upstream matches the pattern; the tree of the port matches the pattern; an artefact of the repository exists; the source of the upstream holds the text |
+| 62 | L1387 | the matrices, the neighbours, the divergences and the model surface | the tree of the port matches the pattern; a file of the upstream matches the pattern; an artefact of the repository exists; one file of the port matches the pattern |
+| 63 | L1419 | the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment | the source of the upstream holds the text; an artefact of the repository exists; one file of the port matches the pattern; the tree of the port matches the pattern; a file of the upstream matches the pattern |
+| 64 | L1572 | the plotting draws nothing and the interpreters return numbers | the tree of the port matches the pattern; an artefact of the repository exists; the source of the upstream holds the text |
+| 65 | L1641 | the generator of numpy, the interpreters and the conventions of the processes | one file of the port matches the pattern; the tree of the port matches the pattern; the source of the upstream holds the text |
 ## Status
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 66 | a text of the README that no line of it holds | the test headers name their mirror, the distributions name scipy | a probe of this file decides the claim |
+| 66 | L93 | the test headers name their mirror, the distributions name scipy | a probe of this file decides the claim |
 | 67 | L117 | the rows of the upstream are asserted to the tolerance of the last bits | one file of the port matches the pattern; an artefact of the repository exists |
 | 68 | L131 | the cases of the backdoor identifier are its five functions over the graphs of its fixture | an artefact of the repository exists; one file of the port matches the pattern |
 | 69 | L165 | the notebook verdicts and the audit of the coverage | a probe of this file decides the claim |
@@ -101,11 +101,11 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 71 | L1731 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
-| 72 | L1806 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
-| 73 | L1801 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
-| 74 | L1817 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
-| 75 | L1829 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
+| 71 | L1735 | the gate of the verification section is the gate of the repository | a probe of this file decides the claim |
+| 72 | L1810 | the check of the summary of the package holds the description of the manifest against the README | one file of the port matches the pattern |
+| 73 | L1805 | the reference numbers of the upstream are measured on the machine of the repository | one file of the port matches the pattern |
+| 74 | L1821 | every number of the README is bound to a measurement or named with the reason why it is not one | one file of the port matches the pattern |
+| 75 | L1833 | an agreement of the README is a bound that the test of the port asserts | one file of the port matches the pattern |
 ## Scope
 
 | # | Line | Claim | Evidence |
@@ -119,9 +119,9 @@ claim below and checks it against the side it describes.
 | 82 | L41 | the E-value analysis of the upstream is ported | the source of the upstream holds the text; one file of the port matches the pattern |
 | 83 | L43 | the natural direct effect of the upstream is not ported | the tree of the port holds no match of the pattern |
 | 84 | L80 | the readers of a CSV and of a DOT of the upstream are ported | one file of the port matches the pattern |
-| 85 | L638 | the Bayesian Gaussian mixture of the upstream is ported as a density estimator | the source of the upstream holds the text; one file of the port matches the pattern |
-| 86 | L366 | the upstream test file allows the tolerance of the stratification estimator | a test file of the upstream holds the text; one file of the port matches the pattern |
-| 87 | L673 | the contribution of the root cause of the first sample is the number of the upstream | one file of the port matches the pattern |
+| 85 | L642 | the Bayesian Gaussian mixture of the upstream is ported as a density estimator | the source of the upstream holds the text; one file of the port matches the pattern |
+| 86 | L370 | the upstream test file allows the tolerance of the stratification estimator | a test file of the upstream holds the text; one file of the port matches the pattern |
+| 87 | L677 | the contribution of the root cause of the first sample is the number of the upstream | one file of the port matches the pattern |
 ## Requirements
 
 | # | Line | Claim | Evidence |
@@ -131,29 +131,30 @@ claim below and checks it against the side it describes.
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 89 | L279 | the program of the README is compiled by the tree | a probe of this file decides the claim |
+| 89 | L280 | the program of the README is compiled by the tree | a probe of this file decides the claim |
 | 90 | L264 | the example of the README is the one the package ships | one file of the port matches the pattern |
-| 91 | L286 | the README states the tolerance of the numbers of the example | one file of the port matches the pattern |
+| 91 | L283 | the example of the repository begins with the program of the README | a probe of this file decides the claim |
+| 92 | L288 | the README states the tolerance of the numbers of the example | one file of the port matches the pattern |
 ## Package layout
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 92 | L314 | the base class of the upstream and the PC algorithm with its Fisher-z test are in the cm package of the port | the source of the upstream holds the text; one file of the port matches the pattern |
-| 93 | L298 | every module of the upstream that the table of the layout names is a module of the upstream | a probe of this file decides the claim |
+| 93 | L318 | the base class of the upstream and the PC algorithm with its Fisher-z test are in the cm package of the port | the source of the upstream holds the text; one file of the port matches the pattern |
+| 94 | L302 | every module of the upstream that the table of the layout names is a module of the upstream | a probe of this file decides the claim |
 ## Install
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 94 | L190 | the registry of the toolchain is a git checkout, so git has to be on the PATH | a probe of this file decides the claim |
+| 95 | L190 | the registry of the toolchain is a git checkout, so git has to be on the PATH | a probe of this file decides the claim |
 ## Package layout
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 95 | L323 | every public symbol of the port carries its documentation | a probe of this file decides the claim |
+| 96 | L327 | every public symbol of the port carries its documentation | a probe of this file decides the claim |
 ## Source and license
 
 | # | Line | Claim | Evidence |
 |---|------|-------|----------|
-| 96 | L14 | the changelog of the repository records what every release changed | an artefact of the repository exists; one file of the port matches the pattern |
+| 97 | L14 | the changelog of the repository records what every release changed | an artefact of the repository exists; one file of the port matches the pattern |
 
-The claims in the table: 96
+The claims in the table: 97
