@@ -923,8 +923,35 @@ def measurements() -> dict[str, int]:
     measured[
         "the agreement of the two encodings of the generalised covariance measure"
     ] = a_number_of_a_file(
-        PORT / "gcm" / "independence.mbt",
-        r"agree to about `([0-9.eE+-]+)`",
+        HERE / "gcm_categorical_reference.py",
+        r'PUBLISHED_AGREEMENT = "([0-9.eE+-]+)"',
+    )
+    # The agreements the port holds its numbers to. The port test holds the two
+    # numbers to the published agreement, so the constant of the test is the
+    # measurement as far as the checker of the counts is concerned.
+    measured[
+        "the agreement of the sum of the contributions and the anomaly score"
+    ] = a_number_of_a_file(
+        PORT / "gcm" / "anomaly_attribution_test.mbt",
+        r"const ANOMALY_TOTAL_AGREEMENT : Double = ([0-9.eE+-]+)",
+    )
+    measured[
+        "the agreement of the classifier based divergence"
+    ] = a_number_of_a_file(
+        PORT / "gcm" / "divergence_test.mbt",
+        r"const DIVERGENCE_AGREEMENT : Double = ([0-9.eE+-]+)",
+    )
+    measured[
+        "the agreement of the change attribution of the mean"
+    ] = a_number_of_a_file(
+        PORT / "gcm" / "distribution_change_robust_test.mbt",
+        r"const CHANGE_ATTRIBUTION_MEAN_TOLERANCE : Double = ([0-9.eE+-]+)",
+    )
+    measured[
+        "the agreement of the change attribution of the variance"
+    ] = a_number_of_a_file(
+        PORT / "gcm" / "distribution_change_robust_test.mbt",
+        r"const CHANGE_ATTRIBUTION_VARIANCE_TOLERANCE : Double = ([0-9.eE+-]+)",
     )
     # The numbers of the upstream that the tests of the port hold as the
     # constants of their assertions.
@@ -1990,7 +2017,29 @@ CLAIMS: list[tuple[str, str, str]] = [
     (
         "README.mbt.md",
         "the agreement of the two encodings of the generalised covariance measure",
-        r"agree to about `([0-9.eE+-]+)` on the fixture of the upstream test file",
+        r"two routes agree to `([0-9.eE+-]+)` on the fixture of the upstream "
+        r"test file",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the sum of the contributions and the anomaly score",
+        r"which is the anomaly score of the target, and the two agree to "
+        r"`([0-9.eE+-]+)`",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the classifier based divergence",
+        r"they agree to `([0-9.eE+-]+)` on the rows of the fixtures of the port",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the change attribution of the mean",
+        r"they agree to `([0-9.eE+-]+)` for the mean",
+    ),
+    (
+        "README.mbt.md",
+        "the agreement of the change attribution of the variance",
+        r"to `([0-9.eE+-]+)` for the variance",
     ),
     (
         "AGENTS.md",

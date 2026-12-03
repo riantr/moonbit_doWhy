@@ -197,23 +197,6 @@ EXEMPTIONS: list[tuple[str, str]] = [
         r"the rows of the seed 42",
         "the seed of the fixture of the upstream",
     ),
-    (
-        r"the two agree to `2e-15`",
-        "the agreement of the sum of the contributions with the anomaly score; "
-        "the test of the port asserts it with the tolerance of the upstream",
-    ),
-    (
-        r"agree to about `1e-3`",
-        "the agreement the port and the upstream reach on the samples of the "
-        "test file of the upstream; the test of the port asserts the numbers "
-        "of the upstream with a tolerance",
-    ),
-    (
-        r"agree to `0\.004` for the mean and to `0\.05` for the variance",
-        "the agreement the port and the upstream reach on the rows of the test "
-        "file of the upstream; the test of the port asserts the numbers of the "
-        "upstream with a tolerance",
-    ),
 ]
 
 

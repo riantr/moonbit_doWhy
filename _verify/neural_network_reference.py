@@ -28,7 +28,7 @@ from sklearn.neural_network import MLPRegressor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from agreement import report  # noqa: E402
+from agreement import report_bound  # noqa: E402
 
 # The published forms of the agreement of the port with scikit-learn. The
 # README states them, the checker of the published counts reads them from this
@@ -183,9 +183,9 @@ def main():
     print("loss: sklearn {!r} port {!r}".format(loss, PORT_LOSS))
     loss_difference = abs(loss - PORT_LOSS)
     difference = float(np.max(np.abs(np.asarray(gradient) - np.asarray(PORT_GRADIENT))))
-    if not report(
+    if not report_bound(
         "difference of the loss", loss_difference, PUBLISHED_LOSS_AGREEMENT
-    ) or not report(
+    ) or not report_bound(
         "difference of the gradient", difference, PUBLISHED_GRADIENT_AGREEMENT
     ):
         print("THE MEASUREMENT AND THE PUBLISHED NUMBER DIFFER")

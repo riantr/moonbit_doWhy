@@ -5,6 +5,40 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.105] - 2026-12-03
+
+### Changed
+
+- **The agreements that the documents published without a measurement are
+  measured and bound now.** The three numbers that the coverage gate of the
+  release of 0.0.104 had to name in its table of the exemptions -- the
+  agreement of the sum of the contributions with the anomaly score, the
+  agreement of the classifier based divergence, and the agreement of the
+  change attribution of the mean and of the variance -- are measurements now,
+  and the tests of the port assert them. Two of them were published tighter
+  than the measurement: the divergence was published as `1e-3`, while the port
+  and the upstream differ by 0.0014100534537693221, and the two routes of the
+  generalised covariance measure were published as `1e-3`, while they differ
+  by 0.004098965340153415. The published figures are `0.0015` and `0.0041`
+  now, the agreement of the sum of the contributions is `1.8e-15` where it was
+  `2e-15`, and the agreement of the change attribution of the variance is
+  `0.048` where it was `0.05`. The tests of the port hold the numbers to the
+  published figures now, where the divergence asserted a tolerance of `0.05`
+  and the change attribution asserted the tolerances of `0.05` and `0.15`.
+- **A published agreement is a bound on a measurement.** The module
+  `_verify/agreement.py` holds the rule as `bound`: the smallest number with
+  two significant digits that is not below the measurement, so that the
+  figure a document publishes can be the tolerance a test asserts. The
+  reference scripts compare their constant with the bound of the measurement
+  of their run, and the constants of the tests of the port are the bounds the
+  tests assert.
+- **Two sentences of the README name the rows they compare.** The agreement of
+  the classifier based divergence and the agreement of the change attribution
+  were published on the samples of the test files of the upstream, but the
+  fixtures of the port are drawn from the generator of the port and the
+  reference scripts reproduce that generator, so the rows are the rows of the
+  port.
+
 ## [0.0.104] - 2026-12-03
 
 ### Added

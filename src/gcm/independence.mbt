@@ -351,10 +351,11 @@ pub fn generalised_cov_based(
 /// regression based test of this package uses, and then runs the test of the
 /// numeric matrices.
 ///
-/// The two routes give the same p-value: on the fixture of the upstream test
-/// file `tests/gcm/independence_test/test_generalised_cov_measure.py` the
-/// explicit encoding and the automatic one agree to about `1e-3`, which is the
-/// spread of the automatic model selection, and they lead to the same decision.
+/// The two routes lead to the same decision: on the fixture of the upstream
+/// test file `tests/gcm/independence_test/test_generalised_cov_measure.py` the
+/// explicit encoding and the automatic one agree to `0.0041`, which is the
+/// spread of the automatic model selection over the six seeds the reference
+/// script of the layer draws.
 pub fn generalised_cov_based_with_categorical(
   x : @utils.Matrix,
   y : @utils.Matrix,

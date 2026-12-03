@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **85 claims** of the README
+  `_verify/audit_readme.py` encodes the **86 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2462,6 +2462,26 @@ README makes, so they are tracked in the repository:
   numbers that are the output of a reference script are tied to that script by
   the audit of the README. A number that is neither is a number of the
   document, and a number of a document is a number that drifts.
+- **A published agreement is a bound on a measurement, and the bound is the
+  smallest number with two significant digits that is not below the
+  measurement.** The port test holds the two numbers to the published figure,
+  so the figure has to hold the measurement and cannot be tighter than it: the
+  ordinary rounding of the digits rounds 0.00141005 down to 0.0014, which is
+  below the measurement and therefore cannot be a bound on it. The module
+  `_verify/agreement.py` holds the rule as `bound`, the reference scripts
+  compare their constant with the bound of the measurement of their run, and
+  the constants of the tests of the port are the bounds that the tests assert.
+  The release of 0.0.105 measured the agreements that the documents published
+  without a measurement -- the sum of the contributions with the anomaly score,
+  the classifier based divergence, the two routes of the generalised covariance
+  measure, and the change attribution of the mean and of the variance -- and
+  bound them. Two of them were published tighter than the measurement: the
+  divergence was published as `1e-3`, while the port and the upstream differ
+  by 0.0014100534537693221, and the two routes of the generalised covariance
+  measure were published as `1e-3`, while they differ by 0.004098965340153415.
+  The bounds of the two are `0.0015` and `0.0041`, and the tests of the port
+  assert the bounds now, where they asserted the tolerances of `0.05` and
+  `0.15` before.
 - `permute` of the upstream refuter writes into the array it is given, so a case
   that permutes a read-only array raises `ValueError: output array is read-only`
   on numpy 2.x, and the case of the permuted custom model raises `ValueError:

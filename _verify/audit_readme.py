@@ -316,7 +316,9 @@ claim("Numerical conventions", "L345-364", "the generalised covariance measure a
       ("up", "gcm\\model_evaluation.py", "f1_score"),
       ("port", r"crps|continuous ranked probability"),
       ("port_file", "src/gcm/falsify_test.mbt", "1e-12"),
-      ("port_file", "src/gcm/kernel_test.mbt", "KERNEL_TOLERANCE"))
+      ("port_file", "src/gcm/kernel_test.mbt", "KERNEL_TOLERANCE"),
+      ("note", "_verify/gcm_categorical_reference.py"),
+      ("port_file", "src/gcm/independence.mbt", "0.0041"))
 claim("Numerical conventions", "L365-380", "the median absolute deviation, the bandwidth and the uniform",
       ("port", r"0\.6744897501960817"),
       ("port", r"silverman|1\.0 / 5\.0|0\.2"),
@@ -329,6 +331,7 @@ claim("Numerical conventions", "L381-402", "the anomaly scorers, the attribution
       ("port", r"digamma"),
       ("port_file", "src/utils/stats.mbt", "2e-15"),
       ("note", "_verify/gcm_anomaly_attribution_reference.py"),
+      ("port_file", "src/gcm/anomaly_attribution_test.mbt", "ANOMALY_TOTAL_AGREEMENT"),
       ("port_file", "src/gcm/anomaly_attribution_test.mbt", "9.628884479119142"))
 claim("Numerical conventions", "L410-417", "the Kozachenko-Leonenko estimator",
       ("up_tree", "gcm", "NearestNeighbors"),
@@ -353,6 +356,10 @@ claim("Numerical conventions", "L465-498", "the overlap region, the program valu
       ("up_tree", "causal_refuters", "RandomForestClassifier"),
       ("note", "_verify/overrule_reference.py"),
       ("up", "gcm\\distribution_change_robust.py", "DescrStatsW"),
+      ("port_file", "src/gcm/distribution_change_robust_test.mbt",
+       "CHANGE_ATTRIBUTION_MEAN_TOLERANCE"),
+      ("port_file", "src/gcm/distribution_change_robust_test.mbt",
+       "CHANGE_ATTRIBUTION_VARIANCE_TOLERANCE"),
       ("port", r"multiply"))
 claim("Numerical conventions", "L500-535", "the sales set, the Gaussian mixture and its unreproducible fit",
       ("up", "datasets.py", "sales_dataset"),
@@ -472,6 +479,7 @@ claim("Differences", "L1249-1310", "the matrices, the neighbours, the divergence
       ("up_tree", "gcm", "joblib"),
       ("up_tree", "gcm", "CalibratedClassifierCV"),
       ("note", "_verify/gcm_divergence_reference.py"),
+      ("port_file", "src/gcm/divergence_test.mbt", "DIVERGENCE_AGREEMENT"),
       ("port", r"calibrat"))
 claim("Differences", "L1303-1432", "the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment",
       ("up", "datasets.py", "np.vectorize(convert_to_binary)"),
@@ -519,6 +527,13 @@ claim("Verification", "", "the check of the summary of the package holds the des
 claim("Verification", "", "every number of the README is bound to a measurement or named with the reason why it is not one",
       ("port_file", "_verify/check_number_coverage.py", r"neither a measurement nor named"),
       ("port_file", "_verify/check_number_coverage.py", r"names nothing of the README any more"))
+claim("Verification", "", "an agreement of the README is a bound that the test of the port asserts",
+      ("port_file", "_verify/agreement.py", r"def bound"),
+      ("port_file", "_verify/agreement.py", r"cannot be a bound on it"),
+      ("port_file", "src/gcm/anomaly_attribution_test.mbt", "ANOMALY_TOTAL_AGREEMENT"),
+      ("port_file", "src/gcm/divergence_test.mbt", "DIVERGENCE_AGREEMENT"),
+      ("port_file", "src/gcm/distribution_change_robust_test.mbt",
+       "CHANGE_ATTRIBUTION_MEAN_TOLERANCE"))
 
 # ------------------------------------------------- the scope of the release --
 claim("Scope", "", "the causal prediction of the upstream depends on torch",

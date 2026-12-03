@@ -37,6 +37,17 @@ const MIXED_SEED : UInt64 = 2028UL
 const SPLIT_SEED : UInt64 = 99UL
 
 ///|
+/// The agreement of the estimates of the port and of the upstream.
+///
+/// The classifier estimator draws the folds of its cross validation with the
+/// generator it is given, and the upstream draws them with the global
+/// generator of numpy, so the two estimates of the same rows differ. The
+/// largest difference of the fixtures of the layer is 0.0014100534537693221,
+/// which is the estimate of two columns, so the layer publishes the agreement
+/// of `0.0015`.
+const DIVERGENCE_AGREEMENT : Double = 0.0015
+
+///|
 /// Whether two numbers agree to the tolerance of the comparison.
 fn nearly_equal(a : Double, b : Double) -> Bool {
   (a - b).abs() < 1.0e-9
@@ -388,7 +399,7 @@ test "the classifier divergence of one column" {
     @gcm.EPS,
     @utils.Random::new(SPLIT_SEED),
   )
-  assert_true((different - 0.507958598473).abs() < 0.05)
+  assert_true((different - 0.507958598473).abs() <= DIVERGENCE_AGREEMENT)
 }
 
 ///|
@@ -413,7 +424,7 @@ test "the classifier divergence of several columns" {
     @gcm.EPS,
     @utils.Random::new(SPLIT_SEED),
   )
-  assert_true((different - 1.038373424250).abs() < 0.05)
+  assert_true((different - 1.038373424250).abs() <= DIVERGENCE_AGREEMENT)
 }
 
 ///|
@@ -459,7 +470,7 @@ test "the classifier divergence of a sample of a gaussian and a categorical colu
     @gcm.EPS,
     @utils.Random::new(SPLIT_SEED),
   )
-  assert_true((gaussian_only - 0.428117499590).abs() < 0.05)
+  assert_true((gaussian_only - 0.428117499590).abs() <= DIVERGENCE_AGREEMENT)
   // Both columns changed.
   let both = @gcm.estimate_kl_divergence_continuous_clf(
     x_four,
@@ -468,7 +479,7 @@ test "the classifier divergence of a sample of a gaussian and a categorical colu
     @gcm.EPS,
     @utils.Random::new(SPLIT_SEED),
   )
-  assert_true((both - 0.712343342538).abs() < 0.05)
+  assert_true((both - 0.712343342538).abs() <= DIVERGENCE_AGREEMENT)
 }
 
 ///|
@@ -487,7 +498,7 @@ test "the classifier divergence of an exponential sample" {
     @gcm.EPS,
     @utils.Random::new(SPLIT_SEED),
   )
-  assert_true((different - 0.179842361671).abs() < 0.05)
+  assert_true((different - 0.179842361671).abs() <= DIVERGENCE_AGREEMENT)
   let nearest = @gcm.estimate_kl_divergence_continuous_knn(x, y, 1, true)
   assert_true(nearly_equal(nearest, 0.188760628415))
 }

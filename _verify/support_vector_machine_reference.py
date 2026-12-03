@@ -24,7 +24,7 @@ from sklearn.svm import SVR
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from agreement import report  # noqa: E402
+from agreement import report_bound  # noqa: E402
 
 # The fixture of the port: forty rows, two features and the outcome.
 N = 40
@@ -116,7 +116,7 @@ def main() -> int:
     print("the bias: scikit-learn {!r} port {!r}".format(model.intercept_[0], PORT_BIAS))
     print("the bias difference = {!r}".format(abs(model.intercept_[0] - PORT_BIAS)))
     difference = float(np.max(np.abs(prediction - port)))
-    if not report(
+    if not report_bound(
         "largest difference of the predictions", difference, PUBLISHED_AGREEMENT
     ):
         print("THE MEASUREMENT AND THE PUBLISHED NUMBER DIFFER")

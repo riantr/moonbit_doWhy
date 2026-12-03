@@ -13,8 +13,9 @@ column itself with the one-hot encoding of the `gcm` package.
 This script checks that the two routes lead to the same answer: it computes the
 p-value of the case through the upstream's own function and, on the very same
 rows, through the upstream's function on an explicitly one-hot encoded
-conditioning variable. The two agree to about `1e-3`, which is the spread of the
-automatic model selection, and the decision is the same on every seed.
+conditioning variable. The two agree to `0.0041`, which is the spread of the
+automatic model selection over the six seeds of the script, and the decision is
+the same on every seed.
 
 The upstream marks both cases as flaky and draws the fixture from the global
 generator of numpy; the port draws its own rows from its own generator, so its
@@ -35,13 +36,21 @@ UPSTREAM_ROOT = os.environ.get(
 )
 if UPSTREAM_ROOT not in sys.path:
     sys.path.insert(0, UPSTREAM_ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import numpy as np  # noqa: E402
 
 from dowhy.gcm import generalised_cov_based  # noqa: E402
 
+from agreement import report_bound  # noqa: E402
+
 NUM_SAMPLES = 1000
 NUM_SEEDS = 6
+
+# The published form of the agreement of the two routes. The README states it,
+# the checker of the published counts reads it from this file, and every run of
+# this script compares it with the measurement of the run.
+PUBLISHED_AGREEMENT = "0.0041"
 
 
 def categorical_fixture(seed: int):
@@ -64,8 +73,9 @@ def one_hot(labels: np.ndarray) -> np.ndarray:
     )
 
 
-def main() -> None:
+def main() -> int:
     print("seed   upstream(indep)  one-hot(indep)  upstream(perm)  one-hot(perm)")
+    worst = 0.0
     for seed in range(NUM_SEEDS):
         x, y, labels = categorical_fixture(seed)
         permuted = labels[np.random.choice(labels.shape[0], labels.shape[0], replace=False)]
@@ -90,6 +100,22 @@ def main() -> None:
         assert (upstream_independent > 0.05) == (encoded_independent > 0.05)
         assert (upstream_permuted > 0.05) == (encoded_permuted > 0.05)
 
+        worst = float(
+            max(
+                worst,
+                abs(upstream_independent - encoded_independent),
+                abs(upstream_permuted - encoded_permuted),
+            )
+        )
+
+    print()
+    if not report_bound(
+        "largest spread of the two routes", worst, PUBLISHED_AGREEMENT
+    ):
+        print("THE MEASUREMENT AND THE PUBLISHED NUMBER DIFFER")
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

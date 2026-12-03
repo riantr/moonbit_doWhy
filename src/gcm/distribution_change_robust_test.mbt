@@ -41,16 +41,20 @@ const CHANGE_ATTRIBUTION_NUM_ROWS : Int32 = 10000
 ///|
 /// The tolerance of the attribution of the mean.
 ///
-/// The difference of the attribution of the port and the attribution of the
-/// upstream is a twentieth of the tolerance.
-const CHANGE_ATTRIBUTION_MEAN_TOLERANCE : Double = 0.05
+/// The attribution of the port and the attribution of the upstream differ,
+/// because the two split the rows of the cross fitting with a shuffle of their
+/// own. The largest difference of the fixtures of the layer is
+/// 0.003943552429190932, which is the attribution of the first variable of the
+/// multiply-robust method, so the layer publishes the agreement of `0.004`.
+const CHANGE_ATTRIBUTION_MEAN_TOLERANCE : Double = 0.004
 
 ///|
 /// The tolerance of the attribution of the variance.
 ///
-/// The difference of the attribution of the port and the attribution of the
-/// upstream is a third of the tolerance.
-const CHANGE_ATTRIBUTION_VARIANCE_TOLERANCE : Double = 0.15
+/// The largest difference of the fixtures of the layer is 0.04774756199157393,
+/// which is the attribution of the second variable of the multiply-robust
+/// method, so the layer publishes the agreement of `0.048`.
+const CHANGE_ATTRIBUTION_VARIANCE_TOLERANCE : Double = 0.048
 
 ///|
 /// The two data sets of the test, the old one and the new one.

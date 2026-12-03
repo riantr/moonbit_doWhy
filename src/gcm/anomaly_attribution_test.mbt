@@ -28,6 +28,19 @@
 const ANOMALY_NUM_ROWS_CHAIN : Int32 = 5000
 
 ///|
+/// The agreement of the sum of the contributions and the anomaly score of the
+/// target.
+///
+/// The sum of the contributions is the logarithm of the inverse of the relative
+/// frequency of the scores of the distribution that are at least the score of
+/// the anomaly sample, and the anomaly score of the target is the same
+/// logarithm, but the two are computed with a different order of the
+/// operations. The difference of the fixture of the layer is
+/// 1.7763568394002505e-15, which is one unit in the last place of the score of
+/// the fixture, so the layer publishes the agreement of `1.8e-15`.
+const ANOMALY_TOTAL_AGREEMENT : Double = 1.8e-15
+
+///|
 /// The training data, the anomaly data and the causal model of the fixture of
 /// the causal chain.
 ///
@@ -192,7 +205,10 @@ test "given a causal chain with linear relationships when attributing the anomal
       training_data,
       anomaly_data.numeric("X3")[i],
     )
-    assert_true((anomaly_sum_of(attribution, i) - expected).abs() <= 0.001)
+    assert_true(
+      (anomaly_sum_of(attribution, i) - expected).abs() <=
+      ANOMALY_TOTAL_AGREEMENT,
+    )
   }
   // The contributions are the numbers of the upstream reference.
   anomaly_assert_contribution(attribution, "X0", 0, 0.005084005184103595)

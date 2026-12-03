@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.104.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.105.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -466,7 +466,7 @@ statsmodels and scikit-learn are deliberate rather than accidental:
   that are at least the score of the anomaly sample. The sum of the
   contributions is therefore the logarithm of the inverse of that relative
   frequency, which is the anomaly score of the target, and the two agree to
-  `2e-15`.
+  `1.8e-15`.
 - The unit change layer of the `gcm` package puts the difference of the
   intercepts of the two mechanisms into the contribution of the mechanism. The
   upstream drops it, because the linear model of its fixtures is fitted without
@@ -1171,8 +1171,8 @@ following ways:
 - `gcm` encodes the categorical conditioning variable of the generalised
   covariance measure itself, with the one-hot encoding of its own encoding
   layer, where the upstream hands the conditioning variable to the automatic
-  model selection of `dowhy.gcm.auto`, which encodes it. The two routes agree to
-  about `1e-3` on the fixture of the upstream test file and lead to the same
+  model selection of `dowhy.gcm.auto`, which encodes it. The two routes agree
+  to `0.0041` on the fixture of the upstream test file and lead to the same
   decision: the explicit encoding is how
   `generalised_cov_based_with_categorical` is exposed.
 - `gcm` decides whether a column is categorical from the kind of the column
@@ -1353,12 +1353,12 @@ following ways:
 - `gcm` draws the folds of the cross validation of the classifier based
   divergence with the generator it is given, and the upstream draws them with
   the global generator of numpy. The two estimates therefore differ on the
-  same rows, and they agree to about `1e-3` on the samples of the upstream test
-  file `tests/gcm/test_divergence.py`. The classifier itself is fitted with the
-  penalty of the upstream, the `L2` penalty of
-  `sklearn.linear_model.LogisticRegression` with its default `C = 1.0`; the
-  penalty is what keeps the fit of a sample with a categorical column stable,
-  because the one-hot encoding of the column and the intercept are collinear.
+  same rows, and they agree to `0.0015` on the rows of the fixtures of the
+  port. The classifier itself is fitted with the penalty of the upstream, the
+  `L2` penalty of `sklearn.linear_model.LogisticRegression` with its default
+  `C = 1.0`; the penalty is what keeps the fit of a sample with a categorical
+  column stable, because the one-hot encoding of the column and the intercept
+  are collinear.
 - `gcm` computes the entropy of a sample of discrete values by counting the
   distinct rows, like `numpy.unique(x, axis=0)`. The rows are identified by
   their values, so two rows that hold the same numbers are the same row.
@@ -1450,8 +1450,8 @@ following ways:
   attribution with its own shuffle, and the upstream splits them with the
   `StratifiedKFold` of scikit-learn. The two splits differ, so the attribution
   of the port and the attribution of the upstream are close to each other and
-  not equal to each other: on the ten thousand rows of the upstream test file
-  they agree to `0.004` for the mean and to `0.05` for the variance.
+  not equal to each other: on the ten thousand rows of the fixture of the port
+  they agree to `0.004` for the mean and to `0.048` for the variance.
 - `timeseries` reads the temporal graphs of a CSV and of a DOT from the text
   of the files, because the library has no file system. The upstream reads the
   files themselves.
@@ -1759,6 +1759,12 @@ one of the four backends passes its 889 tests.
   names in a table with the reason why it is not a measurement of the port. A
   number that is neither is a number that drifts without a warning, and the
   script is red about it.
+- **The agreements of this document are bounds.** Where this document states
+  how far the port and the upstream agree, the figure is a bound on the
+  measured difference: the test of the port holds the two numbers to it, so
+  the figure has to hold the measurement and cannot be tighter than it. The
+  bound is the smallest number with two significant digits that is not below
+  the measurement, and the module `_verify/agreement.py` holds the rule.
 
 The cross-package tests live in `src/tests/` rather than inside the
 implementation packages, so that a published package never carries a test-only
