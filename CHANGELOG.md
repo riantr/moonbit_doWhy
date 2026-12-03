@@ -5,6 +5,29 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.112] - 2026-12-03
+
+### Changed
+
+- **Every claim of the audit of the sentences names a text of the README.** The
+  audit held the line range of the README for every claim, and those ranges were
+  the ranges of an older README: forty-nine of them pointed at lines the
+  document has moved away from and nineteen were empty, so the report of the
+  audit pointed every claim of a section at the whole section. Every claim names
+  now the text of the sentence it is about -- the first line of the bullet group
+  it describes -- and the line of the claim is computed from the README, so a
+  document that grows does not move a claim away from its sentence. The audit is
+  red when a claim names a text the README does not hold, and the section of the
+  verification says so.
+
+### Fixed
+
+- **One needle of the audit was a text the README does not hold.** The needle of
+  the claim of the seed of the estimator suite spanned a line break of the
+  README, which the text of the document has been rewrapped over, so the claim
+  pointed at no line at all. The audit did not report it, because it reported
+  only the claims whose evidence had failed. It reports it now.
+
 ## [0.0.111] - 2026-12-03
 
 ### Fixed

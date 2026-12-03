@@ -242,6 +242,14 @@ and costly to debug.
   the claim is about and every other hint is the name of the section of the
   claim. A line number written in the audit is a line number that goes stale
   the moment the README grows.
+- **The needle of a claim is a text that one line of the README holds.** The
+  text of the document is rewrapped from time to time, so a needle that spans a
+  line break is a needle that is not a text of the README any more, and a
+  claim whose needle is such a text points at no line at all. The needle of a
+  claim is therefore the text of the first line of the bullet group the claim
+  describes, it is unique in the README, and the audit is red when a needle is
+  a text that no line of the README holds. A claim whose sentence lies outside
+  its own section names the text that states it, wherever that text is.
 
 ## Aliasing hazards
 

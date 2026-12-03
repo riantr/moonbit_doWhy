@@ -117,6 +117,14 @@ def range_of_the_section(heading: str) -> str:
     return "L%d-%d" % (start, end)
 
 
+def line_of_the_needle(needle: str) -> int:
+    """The line of the README that holds the needle, or zero when it holds none."""
+    for number, line in enumerate(readme_lines(), start=1):
+        if needle in line:
+            return number
+    return 0
+
+
 def line_hint(section: str, hint: str) -> str:
     """The line of the README a claim belongs to.
 
@@ -129,18 +137,18 @@ def line_hint(section: str, hint: str) -> str:
     """
     if hint.startswith("@"):
         needle = hint[1:]
-        for number, line in enumerate(readme_lines(), start=1):
-            if needle in line:
-                return "L%d" % number
+        number = line_of_the_needle(needle)
+        if number:
+            return "L%d" % number
         return needle
     heading = SECTIONS.get(section, section)
     return range_of_the_section(heading) or hint
 
 
 # ------------------------------------------------------------------ numbers --
-claim("Status", "L36-126", "the numbers of the README are the measured ones",
+claim("Status", "@The numbers this README publishes are measurements as well, so they are", "the numbers of the README are the measured ones",
       ("probe", "published_counts"))
-claim("Status", "L10-11", "the four targets of the manifest are the ones of the tests",
+claim("Status", "@The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,", "the four targets of the manifest are the ones of the tests",
       ("port_file", "moon.mod", "supported_targets"))
 claim("Status", "@| Causal graph, d-separation | `dowhy.graph`, `dowhy.causal_graph` |", "the graph row of the table ports the three readers",
       ("up_re", "causal_graph.py", r"re\.match\(r\"\^dag\""),
@@ -240,7 +248,7 @@ claim("Status", "@| Causal prediction | `dowhy.causal_prediction` |", "the causa
       ("up_tree", "causal_prediction", "torch"))
 claim("Status", "@| Notebooks | `docs/source/example_notebooks` |", "the notebook verdicts are committed",
       ("note", "_verify/upstream_notebook_verdicts.json"))
-claim("Status", "", "the paragraph of the notebooks names the places the upstream breaks and the script that repairs them",
+claim("Status", "@The upstream does not run its notebooks in this environment as they are:", "the paragraph of the notebooks names the places the upstream breaks and the script that repairs them",
       ("note", "_verify/upstream_notebook_verdicts.py"),
       ("up", "datasets.py", "def convert_to_binary"),
       ("up", "datasets.py", "def stochastically_convert_to_three_level_categorical"),
@@ -248,27 +256,27 @@ claim("Status", "", "the paragraph of the notebooks names the places the upstrea
       ("up", "causal_refuters\\add_unobserved_common_cause.py", "def _include_confounders_effect"))
 
 # ------------------------------------------------------------ snippets -------
-claim("Install", "L134-146", "the manifest snippet of the README compiles",
+claim("Install", "@The imports of a package live in the `moon.pkg` of the package that uses", "the manifest snippet of the README compiles",
       ("probe", "install_snippet"))
-claim("Quick start", "L152-198", "the quick start of the README is the one the smoke runs",
+claim("Quick start", "@The script `_verify/consumer_smoke.py` takes the two blocks above out of this", "the quick start of the README is the one the smoke runs",
       ("probe", "quick_start_numbers"))
 
 # ----------------------------------------------------- numerical conventions --
-claim("Numerical conventions", "L231-236", "variance ddof 0, cov ddof 1, linear percentile, mean rank",
+claim("Numerical conventions", "@- `variance` uses `ddof = 0` unless another degree of freedom is asked for;", "variance ddof 0, cov ddof 1, linear percentile, mean rank",
       ("port", r"pub fn variance"), ("port", r"pub fn cov"),
       ("port", r"pub fn percentile"), ("port", r"pub fn average_rank"))
-claim("Numerical conventions", "L237-241", "partial correlation conventions",
+claim("Numerical conventions", "@- The partial correlation of the `utils` package is the one of the upstream:", "partial correlation conventions",
       ("up", "utils\\cit.py", "def partial_corr"),
       ("port", r"partial_corr|partial correlation"))
-claim("Numerical conventions", "L242-245", "the conditional mutual information reads the names",
+claim("Numerical conventions", "@- The conditional mutual information of the upstream reads the *names* of the", "the conditional mutual information reads the names",
       ("up", "utils\\cit.py", "def conditional_MI"),
       ("up", "utils\\cit.py", "def entropy"),
       ("port", r"conditional_mutual_information|negative entropy"))
-claim("Numerical conventions", "L246-249", "the do operator returns the mean of the outcomes",
+claim("Numerical conventions", "@- The do operator of the upstream returns the mean of the interventional", "the do operator returns the mean of the outcomes",
       ("up", "causal_estimator.py", "def do("),
       ("up", "causal_model.py", "def do("),
       ("port", r"do_operator"))
-claim("Numerical conventions", "L250-264", "the trim thresholds and the strata search of the propensity estimators",
+claim("Numerical conventions", "@- The propensity score estimators trim the scores of the data only where the", "the trim thresholds and the strata search of the propensity estimators",
       ("up", "causal_estimators\\propensity_score_weighting_estimator.py", "min_ps_score: float = 0.05"),
       ("up", "causal_estimators\\propensity_score_weighting_estimator.py", "max_ps_score: float = 0.95"),
       ("up", "causal_estimators\\doubly_robust_estimator.py", "min_ps_score: float = 0.01"),
@@ -276,44 +284,44 @@ claim("Numerical conventions", "L250-264", "the trim thresholds and the strata s
       ("up", "causal_estimators\\propensity_score_stratification_estimator.py",
        "0.5 * data.shape[0] / clipping_t"),
       ("port", r"0\.05"))
-claim("Numerical conventions", "L265-275", "the pinv, the residual degrees of freedom, the logistic regression and the GLM convention",
+claim("Numerical conventions", "@- A rank deficient design is solved with the Moore-Penrose pseudo inverse,", "the pinv, the residual degrees of freedom, the logistic regression and the GLM convention",
       ("port", r"pinv|pseudo.inverse|pseudo_inverse"),
       ("port", r"logistic"), ("port", r"irls|iteratively"))
-claim("Numerical conventions", "L276-284", "the randomised independence test is the one of Strobl",
+claim("Numerical conventions", "@- The randomised independence test of the `gcm` package is the randomised", "the randomised independence test is the one of Strobl",
       ("port", r"Strobl"),
       ("up", "gcm\\independence_test\\__init__.py", "approx_kernel_based"))
-claim("Numerical conventions", "L285-293", "the beta fit and the family selection of the stochastic models",
+claim("Numerical conventions", "@- The stochastic models of the `gcm` package are the port of the distributions of", "the beta fit and the family selection of the stochastic models",
       ("port", r"moments"),
       ("up", "gcm\\stochastic_models.py", "scipy"))
-claim("Numerical conventions", "L294-301", "the noise dependent function",
+claim("Numerical conventions", "@- The function of the `gcm` package that gives the value of a target node from", "the noise dependent function",
       ("port", r"get_noise_dependent_function"),
       ("up", "gcm\\_noise.py", "get_noise_dependent_function"))
-claim("Numerical conventions", "L302-311", "the one-hot order and the centred fit of the prediction model",
+claim("Numerical conventions", "@- The one-hot encoder drops the first category of every column, like", "the one-hot order and the centred fit of the prediction model",
       ("up", "utils\\encoding.py", "class Encoders"),
       ("up", "gcm\\util\\general.py", "OneHotEncoder"),
       ("up_tree", "gcm", "LinearRegression"),
       ("port", r"one_hot_encode_frame"),
       ("port", r"centr"))
-claim("Numerical conventions", "L312-319", "the eigen decomposition stops relative to the matrix",
+claim("Numerical conventions", "@- The eigen decomposition of the `utils` package stops when the off-diagonal", "the eigen decomposition stops relative to the matrix",
       ("port", r"jacobi_eigen"),
       ("port_file", "src/utils/linalg.mbt", "3e-8"),
       ("port_file", "src/utils/linalg.mbt", "1e-9"),
       ("port_file", "src/gcm/kernel_test.mbt", "8e-12"),
       ("port_file", "src/gcm/kernel_test.mbt", "1.6e-09"))
-claim("Numerical conventions", "L320-324", "the parents are taken in the sorted order",
+claim("Numerical conventions", "@- The parents of a node are taken in the **sorted** order everywhere a design", "the parents are taken in the sorted order",
       ("up", "graph.py", "def get_ordered_predecessors"),
       ("port", r"get_ordered_predecessors"))
-claim("Numerical conventions", "L325-340", "the two stage estimator and the rows of the port",
+claim("Numerical conventions", "@- The two stage regression estimator fits two ordinary least squares models and", "the two stage estimator and the rows of the port",
       ("up", "causal_estimators\\two_stage_regression_estimator.py", "first_stage_model"),
       ("up", "causal_estimators\\two_stage_regression_estimator.py", "second_stage_model"),
       ("port", r"xorshift"),
       ("port_file", "src/tests/book_test.mbt", "5e-14"),
       ("port_file", "src/tests/two_stage_estimator.mbt", "TWO_STAGE_TOLERANCE"),
       ("note", "_verify/port_linear_dataset.py"))
-claim("Numerical conventions", "L341-344", "the default adjustment set holds the fewest instruments",
+claim("Numerical conventions", "@- The default adjustment set of the backdoor search is the set with the fewest", "the default adjustment set holds the fewest instruments",
       ("up", "causal_identifier\\auto_identifier.py", "minimum possible number of instrumental variables"),
       ("port", r"instrument"))
-claim("Numerical conventions", "L345-364", "the generalised covariance measure and the evaluation layer",
+claim("Numerical conventions", "@- The generalised covariance measure of the `gcm` package regresses X and Y on", "the generalised covariance measure and the evaluation layer",
       ("up_re", "gcm\\independence_test\\generalised_cov_measure.py", r"select_model|PredictionModel"),
       ("port", r"generalised_cov"),
       ("up", "gcm\\model_evaluation.py", "f1_score"),
@@ -323,11 +331,11 @@ claim("Numerical conventions", "L345-364", "the generalised covariance measure a
       ("note", "_verify/gcm_categorical_reference.py"),
       ("port_file", "_verify/gcm_categorical_reference.py", "PUBLISHED_AGREEMENT"),
       ("port_file", "src/gcm/independence.mbt", "0.0041"))
-claim("Numerical conventions", "L365-380", "the median absolute deviation, the bandwidth and the uniform",
+claim("Numerical conventions", "@- The median absolute deviation of the `gcm` package is the median of the", "the median absolute deviation, the bandwidth and the uniform",
       ("port", r"0\.6744897501960817"),
       ("port", r"silverman|1\.0 / 5\.0|0\.2"),
       ("up", "gcm\\stochastic_models.py", "class ScipyDistribution"))
-claim("Numerical conventions", "L381-402", "the anomaly scorers, the attribution, the unit change and the entropy",
+claim("Numerical conventions", "@- The anomaly scorers of the `gcm` package count the samples of the distribution", "the anomaly scorers, the attribution, the unit change and the entropy",
       ("port", r"binary search|bisect"),
       ("up", "gcm\\anomaly.py", "attribute_anomaly_scores"),
       ("up", "gcm\\uncertainty.py", "digamma"),
@@ -337,10 +345,10 @@ claim("Numerical conventions", "L381-402", "the anomaly scorers, the attribution
       ("note", "_verify/gcm_anomaly_attribution_reference.py"),
       ("port_file", "src/gcm/anomaly_attribution_test.mbt", "ANOMALY_TOTAL_AGREEMENT"),
       ("port_file", "src/gcm/anomaly_attribution_test.mbt", "9.628884479119142"))
-claim("Numerical conventions", "L410-417", "the Kozachenko-Leonenko estimator",
+claim("Numerical conventions", "@- The estimator of Kozachenko-Leonenko of the `gcm` package uses the distance", "the Kozachenko-Leonenko estimator",
       ("up_tree", "gcm", "NearestNeighbors"),
       ("port", r"kozachenko|Kozachenko"))
-claim("Numerical conventions", "L418-433", "the placebo rules and the significance test",
+claim("Numerical conventions", "@- The placebo of the placebo treatment refuter is built the way the upstream", "the placebo rules and the significance test",
       ("up", "causal_refuters\\placebo_treatment_refuter.py", "DEFAULT_STD_DEV_OF_NORMAL = 0"),
       ("up", "causal_refuters\\placebo_treatment_refuter.py", "np.random.binomial"),
       ("up", "causal_refuters\\placebo_treatment_refuter.py", "np.random.choice(categories"),
@@ -348,15 +356,15 @@ claim("Numerical conventions", "L418-433", "the placebo rules and the significan
       ("up", "causal_refuter.py", "half_p_value"),
       ("up", "causal_refuter.py", "def perform_bootstrap_test"),
       ("up", "causal_refuter.py", "def perform_normal_distribution_test"))
-claim("Numerical conventions", "L434-447", "the resampling of the bootstrap and of the subset refuter",
+claim("Numerical conventions", "@- The bootstrap refuter resamples the rows of the data **with** replacement and", "the resampling of the bootstrap and of the subset refuter",
       ("up", "causal_refuters\\bootstrap_refuter.py", "resample(data, n_samples=sample_size)"),
       ("up", "causal_refuters\\data_subset_refuter.py", "sample(frac=subset_fraction)"),
       ("up", "causal_estimators\\propensity_score_matching_estimator.py", "NearestNeighbors"))
-claim("Numerical conventions", "L448-464", "the weighted normal equations and the aggregated program",
+claim("Numerical conventions", "@- The logistic regression of the `utils` package minimises", "the weighted normal equations and the aggregated program",
       ("port", r"glm"),
       ("up_tree", "causal_refuters", "cvxpy"),
       ("port_file", "src/overrule/boolean_rule.mbt", "RowGroup"))
-claim("Numerical conventions", "L465-498", "the overlap region, the program value and the multiply robust conventions",
+claim("Numerical conventions", "@- The propensity model of the overlap region of the `overrule` package is a", "the overlap region, the program value and the multiply robust conventions",
       ("up_tree", "causal_refuters", "RandomForestClassifier"),
       ("note", "_verify/overrule_reference.py"),
       ("up", "gcm\\distribution_change_robust.py", "DescrStatsW"),
@@ -365,48 +373,48 @@ claim("Numerical conventions", "L465-498", "the overlap region, the program valu
       ("port_file", "src/gcm/distribution_change_robust_test.mbt",
        "CHANGE_ATTRIBUTION_VARIANCE_TOLERANCE"),
       ("port", r"multiply"))
-claim("Numerical conventions", "L500-535", "the sales set, the Gaussian mixture and its unreproducible fit",
+claim("Numerical conventions", "@- The sales data set of the `datasets` package is the port of", "the sales set, the Gaussian mixture and its unreproducible fit",
       ("up", "datasets.py", "sales_dataset"),
       ("port", r"sales_dataset"),
       ("up", "gcm\\density_estimators.py", "BayesianGaussianMixture"),
       ("port", r"GaussianMixtureDensityEstimator"))
-claim("Numerical conventions", "L537-586", "the attribution without a model, the what-if, the CatBoost encoder and the one-hot of the kernel test",
+claim("Numerical conventions", "@- The attribution of the anomalies without a causal model of the `gcm` package", "the attribution without a model, the what-if, the CatBoost encoder and the one-hot of the kernel test",
       ("up", "gcm\\anomaly.py", "attribute_anomaly_scores"),
       ("up_tree", "gcm", "HistGradient"),
       ("up", "gcm\\util\\catboost_encoder.py", "class CatBoostEncoder"),
       ("port", r"catboost_encoder|CatBoostEncoder"),
       ("port_file", "src/gcm/encoding.mbt", "one_hot_encode"))
-claim("Numerical conventions", "L587-606", "the order of the draws and the graph operations",
+claim("Numerical conventions", "@- The data generating processes of the `datasets` package are the port of", "the order of the draws and the graph operations",
       ("up", "utils\\dgp.py", "weights"),
       ("port_file", "src/datasets/dgp.mbt", "weights_of_powers"),
       ("up", "utils\\graph_operations.py", "def get_random_node_pair"),
       ("port", r"0\.01"))
 
 # ------------------------------------------------- deliberate differences ----
-claim("Differences", "L613-620", "the backdoor enumeration is sorted and the frontdoor takes the largest set",
+claim("Differences", "@- The backdoor identifier enumerates its candidate adjustment variables in", "the backdoor enumeration is sorted and the frontdoor takes the largest set",
       ("up", "causal_identifier\\auto_identifier.py", "filt_eligible_variables = set()"),
       ("up_re", "causal_identifier\\auto_identifier.py",
        r"itertools\.combinations\(filt_eligible_variables"),
       ("up_gap", "causal_identifier\\auto_identifier.py",
        "def identify_frontdoor", "def identify_generalized_adjustment_set"))
-claim("Differences", "L621-627", "the efficient backdoor reports a message and the optimized search breaks ties by name",
+claim("Differences", "@- The efficient backdoor criterion (the Smucler-Sapienza-Rotnitzky min-cut) is", "the efficient backdoor reports a message and the optimized search breaks ties by name",
       ("up", "causal_identifier\\efficient_backdoor.py", "EXCEPTION_NO_ADJ"),
       ("port_file", "src/identifiers/efficient_backdoor.mbt", "message"),
       ("port_file", "src/identifiers/optimized_backdoor.mbt", "sort"))
-claim("Differences", "L628-641", "the ID algorithm order, the propensity assignment and the GLM interval",
+claim("Differences", "@- The ID algorithm keeps the variables of a sum in the order of the nodes of", "the ID algorithm order, the propensity assignment and the GLM interval",
       ("up", "causal_identifier\\id_identifier.py", "OrderedSet"),
       ("port", r"id_identifier|IdIdentifier"),
       ("up", "causal_estimators\\propensity_score_estimator.py", "propensity_score_column"),
       ("port", r"propensity"),
       ("up", "causal_estimators\\generalized_linear_model_estimator.py", "confidence_intervals"),
       ("port", r"generalized_linear|glm"))
-claim("Differences", "L643-673", "the mediation, the error of the two stage and the d-separation enumeration",
+claim("Differences", "@- The mediator search enumerates its candidates in sorted order. Upstream", "the mediation, the error of the two stage and the d-separation enumeration",
       ("port_file", "src/identifiers/mediation.mbt", "identify_nie_effect"),
       ("up", "causal_identifier\\auto_identifier.py", "def identify_nie_effect"),
       ("port", r"two_stage_error"),
       ("port", r"DseparationAlgorithm"),
       ("up", "utils\\api.py", "def parse_state"))
-claim("Differences", "L674-740", "the strata enumeration, the suite rows, the distance matching, the graph string and the model surface",
+claim("Differences", "@- The number of strata of the propensity score stratification estimator is an", "the strata enumeration, the suite rows, the distance matching, the graph string and the model surface",
       ("port", r"NumStrata"),
       ("up", "causal_estimators\\propensity_score_stratification_estimator.py", "num_strata"),
       ("note", "_verify/estimator_suite_reference.py"),
@@ -418,7 +426,7 @@ claim("Differences", "L674-740", "the strata enumeration, the suite rows, the di
       ("port", r"unused_data_variables"),
       ("port_file", "src/causal_model.mbt", "summary"),
       ("port", r"effect_modifier_names"))
-claim("Differences", "L742-800", "the placebo, the treatment kind, the simulation free refuter and the dummy outcome",
+claim("Differences", "@- The placebo of the placebo treatment refuter is drawn with the generator of", "the placebo, the treatment kind, the simulation free refuter and the dummy outcome",
       ("port_file", "src/refuters/refuters.mbt", "placebo_constant"),
       ("port_file", "src/refuters/refuters.mbt", "placebo_binary"),
       ("port_file", "src/refuters/refuters.mbt", "placebo_categories"),
@@ -429,7 +437,7 @@ claim("Differences", "L742-800", "the placebo, the treatment kind, the simulatio
       ("up", "causal_refuters\\dummy_outcome_refuter.py", "DEFAULT_TRANSFORMATION"),
       ("up", "causal_refuters\\dummy_outcome_refuter.py", "DEFAULT_TRUE_CAUSAL_EFFECT"),
       ("port", r"Transformation"))
-claim("Differences", "@the estimator suite of the port takes the seed",
+claim("Differences", "@- The estimator test suite and the bootstrap refuter test suite of the port",
       "the seed of the estimator suite and the cases the draw decides",
       ("port_file", "src/tests/estimator_suites.mbt", "SUITE_SEED"),
       ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_SUITE_SEED"),
@@ -438,7 +446,7 @@ claim("Differences", "@the estimator suite of the port takes the seed",
       ("port_file", "_verify/estimator_suite_reference.py", "PUBLISHED_CASES_OUTSIDE"),
       ("port_file", "_verify/estimator_suite_reference.py",
        "CASES_OUTSIDE_ON_THE_OTHER_SEED"))
-claim("Differences", "L801-885", "the buckets, the boolean treatment, the svm and the unobserved common cause",
+claim("Differences", "@- The buckets of the estimator branch keep the quirk of the upstream:", "the buckets, the boolean treatment, the svm and the unobserved common cause",
       ("up", "causal_refuters\\dummy_outcome_refuter.py", "bucket_size_scale_factor"),
       ("port_file", "src/refuters/dummy_outcome.mbt", "bins must increase"),
       ("up", "datasets.py", "convert_to_binary"),
@@ -449,7 +457,7 @@ claim("Differences", "L801-885", "the buckets, the boolean treatment, the svm an
       ("port", r"kappa_t"),
       ("port", r"ConfoundersEffectOnT"),
       ("up", "causal_refuters\\add_unobserved_common_cause.py", "percent_change_estimate"))
-claim("Differences", "L887-949", "the overrule surface, the do samplers and the gcm settings",
+claim("Differences", "@- The propensity model of the overlap region is a logistic regression with a", "the overrule surface, the do samplers and the gcm settings",
       ("up_tree", "causal_refuters", "cvxpy"),
       ("port", r"refute_assess_overlap"),
       ("up", "do_samplers\\kernel_density_sampler.py", "KDEMultivariateConditional"),
@@ -457,7 +465,7 @@ claim("Differences", "L887-949", "the overrule surface, the do samplers and the 
       ("port", r"create_graph_from_edges"),
       ("port", r"Config"),
       ("up", "gcm\\config.py", "n_jobs"))
-claim("Differences", "L950-1016", "the folds of the tests, the influence and its noise",
+claim("Differences", "@- `gcm` draws the folds of the regression based independence test with its", "the folds of the tests, the influence and its noise",
       ("note", "_verify/upstream_verdicts.py"),
       ("up", "gcm\\independence_test\\kernel.py", "evaluate_kernel_test_on_samples"),
       ("port", r"fold"),
@@ -465,7 +473,7 @@ claim("Differences", "L950-1016", "the folds of the tests, the influence and its
       ("port", r"intrinsic"),
       ("port_file", "src/gcm/independence_categorical_test.mbt",
        "CATEGORICAL_INDEPENDENCE_NUM_SAMPLES"))
-claim("Differences", "L1017-1101", "the equation parser, the false discovery rate and the zoo of models",
+claim("Differences", "@- `gcm` parses the expression of an equation and evaluates it over the rows of", "the equation parser, the false discovery rate and the zoo of models",
       ("port", r"equation"),
       ("up", "gcm\\equation_parser.py", "literal_eval"),
       ("up", "gcm\\validation.py", "multipletests"),
@@ -473,7 +481,7 @@ claim("Differences", "L1017-1101", "the equation parser, the false discovery rat
       ("up_tree", "gcm\\ml", "PolynomialFeatures"),
       ("port", r"polynomial"),
       ("port", r"decision_tree"))
-claim("Differences", "@The decisions agree on the",
+claim("Differences", "@- `gcm` compares the linear model with the nearest neighbour model in the test",
       "the fixtures of the upstream that test the relationship",
       ("up", "gcm\\auto.py", "linear_mdl = LogisticRegression(max_iter=1000)"),
       ("up", "gcm\\auto.py", "nonlinear_mdl = create_hist_gradient_boost_classifier()"),
@@ -489,7 +497,7 @@ claim("Differences", "@The decisions agree on the",
        "test_given_data_with_rare_categorical_features_when_calling_has_linear_relationship_then_does_not_raise_exception"),
       ("port_file", "src/gcm/auto_linear_relationship.mbt", "pub fn has_linear_relationship"),
       ("port_file", "src/gcm/auto_test.mbt", r"@gcm\.has_linear_relationship\("))
-claim("Differences", "L1102-1176", "the single valued intervention, the falsification surface and its encoding",
+claim("Differences", "@- `gcm` keeps an intervention in a map of functions of a **single value**, not", "the single valued intervention, the falsification surface and its encoding",
       ("port", r"CausalValue"),
       ("port", r"IndependenceTest"),
       ("up", "gcm\\falsify.py", "FalsifyConst"),
@@ -497,20 +505,20 @@ claim("Differences", "L1102-1176", "the single valued intervention, the falsific
       ("port", r"data_covers_graph"),
       ("note", "_verify/compare_fit_on_upstream_matrices.py"),
       ("port_file", "src/gcm/encoding.mbt", "one_hot_encode"))
-claim("Differences", "L1177-1248", "the report decimals, the scorers and the Shapley values",
+claim("Differences", "@- `gcm` writes the numbers of the report of the falsification with the text of", "the report decimals, the scorers and the Shapley values",
       ("up_re", "gcm\\falsify.py", r"\.2f"),
       ("port", r"binary search|bisect"),
       ("port", r"shapley"),
       ("note", "_verify/gcm_feature_relevance_reference.py"),
       ("up", "gcm\\shapley.py", "def "))
-claim("Differences", "L1249-1310", "the matrices, the neighbours, the divergences and the model surface",
+claim("Differences", "@- `gcm` takes a matrix where the upstream takes a numpy array, because", "the matrices, the neighbours, the divergences and the model surface",
       ("port", r"Matrix"),
       ("up_tree", "gcm", "joblib"),
       ("up_tree", "gcm", "CalibratedClassifierCV"),
       ("note", "_verify/gcm_divergence_reference.py"),
       ("port_file", "src/gcm/divergence_test.mbt", "DIVERGENCE_AGREEMENT"),
       ("port", r"calibrat"))
-claim("Differences", "L1303-1432", "the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment",
+claim("Differences", "@- `gcm` exposes the distribution change layer with a configuration value and a", "the binary data set of the upstream, the E-value, the polynomial order, the readers and the assignment",
       ("up", "datasets.py", "np.vectorize(convert_to_binary)"),
       ("note", "_verify/upstream_verdicts.py"),
       ("up", "causal_refuters\\evalue_sensitivity_analyzer.py", "Observed"),
@@ -520,12 +528,12 @@ claim("Differences", "L1303-1432", "the binary data set of the upstream, the E-v
       ("port_file", "src/timeseries/temporal_readers.mbt", "create_graph_from_csv_text"),
       ("up_tree", "gcm", "AutoGluon"),
       ("port", r"cross"))
-claim("Differences", "L1433-1493", "the plotting draws nothing and the interpreters return numbers",
+claim("Differences", "@- The `plotting` package draws nothing: MoonBit has neither Graphviz", "the plotting draws nothing and the interpreters return numbers",
       ("port", r"to_dot"),
       ("port", r"supports_do_operator"),
       ("note", "_verify/gcm_distribution_change_reference.py"),
       ("up", "interpreters\\textual_effect_interpreter.py", "Increasing the treatment variable"))
-claim("Differences", "L1494-1580", "the generator of numpy, the interpreters and the conventions of the processes",
+claim("Differences", "@- The upstream draws its randomness from the global generator of numpy, so", "the generator of numpy, the interpreters and the conventions of the processes",
       ("port_file", "src/utils/numpy_random.mbt", "mt19937|Mersenne"),
       ("port", r"standardized mean difference|smd"),
       ("up", "utils\\dgp.py", "np.random.seed"),
@@ -533,16 +541,16 @@ claim("Differences", "L1494-1580", "the generator of numpy, the interpreters and
       ("port_file", "src/datasets/dgp.mbt", "weights_of_powers"))
 
 # ------------------------------------------------------------- procedures ----
-claim("Status", "L41-52", "the test headers name their mirror, the distributions name scipy",
+claim("Status", "@The port mirrors every test file of the upstream: the header of every test", "the test headers name their mirror, the distributions name scipy",
       ("probe", "test_headers"))
-claim("Status", "L58-68", "the rows of the upstream are asserted to the tolerance of the last bits",
+claim("Status", "@The port runs on the rows of the upstream as well. The script", "the rows of the upstream are asserted to the tolerance of the last bits",
       ("port_file", "src/tests/upstream_rows.mbt", "UPSTREAM_ROWS_TOLERANCE"),
       ("port_file", "src/tests/upstream_rows.mbt", "0.000000000001"),
       ("note", "_verify/gen_upstream_estimator_testdata.py"))
-claim("Status", "L70-79", "the cases of the backdoor identifier are its five functions over the graphs of its fixture",
+claim("Status", "@The file of the backdoor identifier holds five test functions that", "the cases of the backdoor identifier are its five functions over the graphs of its fixture",
       ("note", "_verify/upstream_test_coverage.py"),
       ("port_file", "src/identifiers/test_graphs.mbt", "backdoor_case"))
-claim("Status", "L81-126", "the notebook verdicts and the audit of the coverage",
+claim("Status", "@holds the verdict of every one of", "the notebook verdicts and the audit of the coverage",
       ("probe", "coverage_audit"),
       ("probe", "checker_sources"))
 claim("Status", "@the scenarios of **twenty** of the notebooks run as test cases",
@@ -552,9 +560,9 @@ claim("Status", "@the scenarios of **twenty** of the notebooks run as test cases
        "runs the eight estimators of its scenario"),
       ("port_file", "_verify/check_published_counts.py",
        "the row of the notebooks of the README names"))
-claim("Verification", "", "the gate of the verification section is the gate of the repository",
+claim("Verification", "@Every push to `master` runs the gate of `.github/workflows/check.yml` on", "the gate of the verification section is the gate of the repository",
       ("probe", "gate_of_the_development_section"))
-claim("Verification", "", "the check of the summary of the package holds the description of the manifest against the README",
+claim("Verification", "@- **The summary of the package.** The script", "the check of the summary of the package holds the description of the manifest against the README",
       ("port_file", ".github/scripts/check_readme_sync.py", r"the description names DoWhy"),
       ("port_file", ".github/scripts/check_readme_sync.py", r"the description and the README disagree"),
       ("port_file", ".github/scripts/check_readme_sync.py", r"a summary holds"),
@@ -566,10 +574,10 @@ claim("Verification", "@The reference numbers of the upstream",
       ("port_file", "_verify/gcm_categorical_reference.py", "PUBLISHED_AGREEMENT"),
       ("port_file", "_verify/check_published_counts.py", "estimator_suite_reference.py"),
       ("port_file", "_verify/check_published_counts.py", "gcm_categorical_reference.py"))
-claim("Verification", "", "every number of the README is bound to a measurement or named with the reason why it is not one",
+claim("Verification", "@- **The numbers of this document.** The script", "every number of the README is bound to a measurement or named with the reason why it is not one",
       ("port_file", "_verify/check_number_coverage.py", r"neither a measurement nor named"),
       ("port_file", "_verify/check_number_coverage.py", r"names nothing of the README any more"))
-claim("Verification", "", "an agreement of the README is a bound that the test of the port asserts",
+claim("Verification", "@- **The agreements of this document are bounds.** Where this document states", "an agreement of the README is a bound that the test of the port asserts",
       ("port_file", "_verify/agreement.py", r"def bound"),
       ("port_file", "_verify/agreement.py", r"cannot be a bound on it"),
       ("port_file", "src/gcm/anomaly_attribution_test.mbt", "ANOMALY_TOTAL_AGREEMENT"),
@@ -578,40 +586,41 @@ claim("Verification", "", "an agreement of the README is a bound that the test o
        "CHANGE_ATTRIBUTION_MEAN_TOLERANCE"))
 
 # ------------------------------------------------- the scope of the release --
-claim("Scope", "", "the causal prediction of the upstream depends on torch",
+claim("Scope", "@- the **causal prediction** of the upstream (`dowhy.causal_prediction`), which", "the causal prediction of the upstream depends on torch",
       ("up_tree", "causal_prediction", "torch"))
-claim("Scope", "", "the REISZ refuter of the upstream needs the econml package",
+claim("Scope", "@- the **REISZ refuter** of the upstream (`dowhy.causal_refuters.reisz`), which", "the REISZ refuter of the upstream needs the econml package",
       ("up", "causal_refuters/reisz.py", "from econml.grf._base_grf import BaseGRF"))
-claim("Scope", "", "the discovery libraries of the upstream are loaded by name",
+claim("Scope", "@- the **causal discovery** of the upstream that loads an external library --", "the discovery libraries of the upstream are loaded by name",
       ("up", "graph_learners/__init__.py", "import_module"))
-claim("Scope", "", "the command line helpers of the upstream ask a question",
+claim("Scope", "@- the **command line helpers** of the upstream, which ask a question on the", "the command line helpers of the upstream ask a question",
       ("up", "utils/cli_helpers.py", "def query_yes_no"))
-claim("Scope", "", "the partial linear sensitivity analyzer of the upstream is not ported",
+claim("Scope", "@- the **partial linear** and the **non-parametric** sensitivity analyzers of", "the partial linear sensitivity analyzer of the upstream is not ported",
       ("up", "causal_refuters/partial_linear_sensitivity_analyzer.py", "class"),
       ("port_absent", r"partial_linear_sensitivity"))
-claim("Scope", "", "the non-parametric sensitivity analyzer of the upstream is not ported",
+claim("Scope", "@- the **partial linear** and the **non-parametric** sensitivity analyzers of", "the non-parametric sensitivity analyzer of the upstream is not ported",
       ("up", "causal_refuters/non_parametric_sensitivity_analyzer.py", "class"),
       ("port_absent", r"non_parametric_sensitivity"))
-claim("Scope", "", "the E-value analysis of the upstream is ported",
+claim("Scope", "@The linear sensitivity analysis and the E-value analysis are", "the E-value analysis of the upstream is ported",
       ("up", "causal_refuters/evalue_sensitivity_analyzer.py", "class EValueSensitivityAnalyzer"),
       ("port_file", "src/refuters/evalue.mbt", "evalue_sensitivity_analyzer"))
-claim("Scope", "", "the natural direct effect of the upstream is not ported",
+claim("Scope", "@- the **natural direct effect** of the mediation. The natural indirect effect", "the natural direct effect of the upstream is not ported",
       ("port_absent", r"natural_direct_effect"))
-claim("Scope", "", "the readers of a CSV and of a DOT of the upstream are ported",
+claim("Scope", "@its readers of a CSV and of a DOT", "the readers of a CSV and of a DOT of the upstream are ported",
       ("port_file", "src/timeseries/temporal_readers.mbt", "fn create_graph_from_csv_text"),
       ("port_file", "src/timeseries/temporal_readers.mbt", "fn create_graph_from_dot_text"))
-claim("Scope", "", "the Bayesian Gaussian mixture of the upstream is ported as a density estimator",
+claim("Scope", "@- The Gaussian mixture of the `gcm` package is the port of", "the Bayesian Gaussian mixture of the upstream is ported as a density estimator",
       ("up", "gcm/stochastic_models.py", "BayesianGaussianMixture"),
       ("port_file", "src/gcm/density_estimators.mbt", "pub struct GaussianMixtureDensityEstimator"))
-claim("Scope", "", "the upstream test file allows the tolerance of the stratification estimator",
+claim("Scope", "@that the upstream test file allows for that estimator,", "the upstream test file allows the tolerance of the stratification estimator",
       ("up_test", "causal_estimators/test_propensity_score_stratification_estimator.py", "0.1"),
       ("port_file", "src/tests/estimator_suites.mbt", "0.1"))
-claim("Scope", "", "the contribution of the root cause of the first sample is the number of the upstream",
+claim("Scope", "@MEASURED: the contribution of `X0` for the first sample of the", "the contribution of the root cause of the first sample is the number of the upstream",
       ("port_file", "src/gcm/anomaly_attribution_test.mbt", "9.628884479119142"))
-claim("Requirements", "", "the floor of the toolchain is the one the workflow of the gate holds",
+claim("Requirements", "@The CI gate installs the latest release of", "the floor of the toolchain is the one the workflow of the gate holds",
       ("port_file", ".github/workflows/check.yml", "MOON_VERSION"))
-claim("Quick start", "", "the example of the README is the one the package ships",
-      ("port_file", "src/examples/quick_start.mbt", "fn main"))
+claim("Quick start", "@A runnable version of this snippet lives in", "the example of the README is the one the package ships",
+      ("port_file", "src/examples/quick_start.mbt", "fn main"),
+      ("port_file", "src/examples/quick_start.mbt", "moon run src/examples"))
 claim("Quick start", "@the CI compares the run of the example",
       "the README states the tolerance of the numbers of the example",
       ("port_file", "_verify/collect_port_measurements.py", "RELATIVE_TOLERANCE"))
@@ -630,7 +639,7 @@ claim("Install", "@Moon keeps the index of the registry of the packages",
 claim("Package layout", "@Every public symbol of the tree carries its documentation",
       "every public symbol of the port carries its documentation",
       ("probe", "documentation_of_the_api"))
-claim("Source and license", "@The package is published as a `0.0.x` release",
+claim("Source and license", "@The [changelog](CHANGELOG.md) of the repository",
       "the changelog of the repository records what every release changed",
       ("note", "CHANGELOG.md"),
       ("port_file", "moon.mod", r'version = "0\.0\.'))
@@ -1033,6 +1042,15 @@ def main() -> int:
         checked += 1
         ok = True
         reasons: list[str] = []
+        if line.startswith("@"):
+            # A claim names a text of the README, and the text has to be a text
+            # of the README: a needle that no line holds is a claim that has
+            # lost the sentence it describes.
+            if line_of_the_needle(line[1:]) == 0:
+                ok = False
+                reasons.append(
+                    "the needle of the claim is not a text of the README: " + line[1:]
+                )
         for check in checks:
             passed, reason = check_of(check[0], tuple(check[1:]))
             if not passed:
