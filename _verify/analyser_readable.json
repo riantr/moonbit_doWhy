@@ -4,7 +4,7 @@
   "split_headers": 4,
   "tuple_loops": 30
  },
- "files": 228,
+ "files": 229,
  "files_with_an_indexed_loop": 17,
  "indexed_loop_places": [
   "src/cm/pc.mbt:216",

@@ -1,12 +1,12 @@
 {
- "claims": 95,
+ "claims": 96,
  "failures": [],
  "sections": {
   "Differences": 18,
   "Install": 2,
   "Numerical conventions": 25,
   "Package layout": 3,
-  "Quick start": 3,
+  "Quick start": 4,
   "Requirements": 1,
   "Scope": 12,
   "Source and license": 1,

@@ -98,6 +98,11 @@ jobs:
           set -o pipefail
           moon run src/examples 2>&1 | tee "$RUNNER_TEMP/example.log"
 
+      # The program of the quick start of the README is compiled by the tree,
+      # and the twin of the program has to hold the program of the README.
+      - name: Check the program of the README is compiled by the tree
+        run: python3 _verify/check_readme_snippet.py
+
       # The number of the test cases is a number the README publishes too.
       # The logs of the run of the toolchain are the measurement of it, and
       # the artefact of the repository has to agree with them.

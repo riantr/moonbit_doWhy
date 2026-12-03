@@ -618,6 +618,8 @@ claim("Scope", "@MEASURED: the contribution of `X0` for the first sample of the"
       ("port_file", "src/gcm/anomaly_attribution_test.mbt", "9.628884479119142"))
 claim("Requirements", "@The CI gate installs the latest release of", "the floor of the toolchain is the one the workflow of the gate holds",
       ("port_file", ".github/workflows/check.yml", "MOON_VERSION"))
+claim("Quick start", "@The program of the snippet is compiled by the tree", "the program of the README is compiled by the tree",
+      ("probe", "readme_snippet"))
 claim("Quick start", "@A runnable version of this snippet lives in", "the example of the README is the one the package ships",
       ("port_file", "src/examples/quick_start.mbt", "fn main"),
       ("port_file", "src/examples/quick_start.mbt", "moon run src/examples"))
@@ -883,11 +885,19 @@ def documentation_of_the_api(detail: bool) -> tuple[bool, str]:
     return True, "every one of the %d public symbols of the port carries its documentation" % total
 
 
+def readme_snippet(detail: bool) -> tuple[bool, str]:
+    code, output = _run([sys.executable, str(HERE / "check_readme_snippet.py")])
+    if code != 0:
+        return False, "the twin of the program of the README does not hold it"
+    return True, "the program of the README is compiled by the tree"
+
+
 PROBES = {
     "published_counts": published_counts,
     "consumer_smoke": consumer_smoke,
     "install_snippet": install_snippet,
     "quick_start_numbers": quick_start_numbers,
+    "readme_snippet": readme_snippet,
     "test_headers": test_headers,
     "coverage_audit": coverage_audit,
     "checker_sources": checker_sources,

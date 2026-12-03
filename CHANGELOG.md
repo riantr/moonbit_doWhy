@@ -5,6 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.113] - 2026-12-03
+
+### Added
+
+- **The program of the quick start of the README is compiled by the tree.** The
+  file `src/tests/readme_quick_start_test.mbt` holds the program of the README
+  with its `fn main` replaced by the name of a function, every one of the four
+  backends runs it, and the script `_verify/check_readme_snippet.py` requires
+  the file to hold the program of the README, so that the two cannot drift
+  apart. The two are compared by their code and not by their layout, because
+  the formatter of the toolchain writes the program of the tree in its own
+  layout and the README lays it out for a reader. The script is a step of the
+  gate and of the two workflows of the repository, so a quick start that does
+  not compile is a failure of the gate.
+  The script `_verify/consumer_smoke.py` took the two blocks of the README out
+  of it and ran them against the **published** package of the registry, but it
+  needs the network and the release of the package, so it was not a step of the
+  gate.
+
+### Changed
+
+- **The number of the cases of the port is 890.** The twin of the program of
+  the README is a case of the suite, and the README and the `AGENTS.md` state
+  the measured number again. The count of the cases of the `AGENTS.md` is
+  bound to the measurement now: the checker of the published counts holds two
+  more claims, and the two sentences of the `AGENTS.md` that publish the count
+  cannot drift away from it any more.
+
+### Fixed
+
+- **The audit of the sentences holds 96 claims.** The new one is the program of
+  the README, and the probe that decides it runs the checker of the twin.
+
 ## [0.0.112] - 2026-12-03
 
 ### Changed

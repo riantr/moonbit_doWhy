@@ -8,23 +8,23 @@
   "targets": {
     "js": {
       "failed": 0,
-      "passed": 889,
-      "total": 889
+      "passed": 890,
+      "total": 890
     },
     "native": {
       "failed": 0,
-      "passed": 889,
-      "total": 889
+      "passed": 890,
+      "total": 890
     },
     "wasm": {
       "failed": 0,
-      "passed": 889,
-      "total": 889
+      "passed": 890,
+      "total": 890
     },
     "wasm-gc": {
       "failed": 0,
-      "passed": 889,
-      "total": 889
+      "passed": 890,
+      "total": 890
     }
   }
 }

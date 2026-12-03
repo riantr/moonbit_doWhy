@@ -212,7 +212,7 @@ and costly to debug.
   two, so they are two observations and not a cause. The diagnosis is the run
   of the target on its own, because the tree does not change between the two
   runs: the native and the wasm backends of the tree of 0.0.102 pass the
-  **889** cases of the port when they are run alone -- the native backend
+  **890** cases of the port when they are run alone -- the native backend
   three times and the wasm backend four times --, so a gate that loses a
   backend with no output at all has to run that backend again before it calls
   the tree defective.
@@ -2044,7 +2044,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **95 claims** of the README
+  `_verify/audit_readme.py` encodes the **96 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2098,7 +2098,7 @@ README makes, so they are tracked in the repository:
   native, the wasm and the wasm-gc backends and passed on the javascript
   backend, and every test binary of the native backend died in
   `moonbit_panic` within about nine seconds, the small packages included. The
-  same tree after `moon clean` passes the 889 tests of each of the four
+  same tree after `moon clean` passes the 890 tests of each of the four
   backends, and so does the released tree of 0.0.97, so the crash was the
   build directory and not the source. The gate therefore runs `moon clean`
   before it checks anything, and so do the two workflows of the repository.
@@ -2689,6 +2689,19 @@ README makes, so they are tracked in the repository:
   `dowhy`, and the runner of the port puts the root on the `sys.path` of the
   kernel of the notebook instead. A script of `_verify/` that imports the
   upstream has to do the same with `sys.path.insert`.
+- **The program of the quick start of the README is compiled by the tree.**
+  The file `src/tests/readme_quick_start_test.mbt` holds the program of the
+  README with its `fn main` replaced by the name of a function, and the script
+  `_verify/check_readme_snippet.py` requires the file to hold the program of
+  the README, so that the two cannot drift apart. The two are compared by their
+  code and not by their layout, because the formatter of the toolchain writes
+  the program of the tree in its own layout and the README lays it out for a
+  reader. The script is a step of the
+  gate and of the workflow of the check, so a quick start that does not compile
+  is a failure of the gate and not only of a script that needs the network.
+  The script `_verify/consumer_smoke.py` takes the two blocks of the README out
+  of it and runs them against the **published** package of the registry, which
+  the gate cannot do: it needs the network and the release of the package.
 - The **imports of a package live in its `moon.pkg` and not in its `.mbt`
   files**, and the toolchain of this repository ignores an import statement
   in a `.mbt` file: the compiler reports that the package is not imported.

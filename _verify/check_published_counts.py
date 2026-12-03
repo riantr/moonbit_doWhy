@@ -2120,6 +2120,16 @@ CLAIMS: list[tuple[str, str, str]] = [
         r"passes its (\d+) tests",
     ),
     (
+        "AGENTS.md",
+        "the test cases of the port",
+        r"pass the \*\*(\d+)\*\* cases of the port",
+    ),
+    (
+        "AGENTS.md",
+        "the test cases of the port",
+        r"passes the (\d+) tests of each of the four",
+    ),
+    (
         "README.mbt.md",
         "the test files of the port",
         r"spread over \*\*(\d+)\*\* test files",

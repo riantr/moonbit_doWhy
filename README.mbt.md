@@ -5,7 +5,7 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.112.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.113.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
@@ -275,6 +275,12 @@ ATE: 10.000174715908704
 These are the numbers of the example of the repository, run on the rows of its
 own generator. They are not a measurement of a deployment of the package, and
 this project has none.
+
+The program of the snippet is compiled by the tree: the file
+[`src/tests/readme_quick_start_test.mbt`](src/tests/readme_quick_start_test.mbt)
+holds it as a function, every one of the four backends runs it, and the
+script `_verify/check_readme_snippet.py` requires the file to hold the program
+of this document, so that the two cannot drift apart.
 
 The last digits of the estimate depend on the backend that computes them, so
 the CI compares the run of the example with the artefact of the repository
@@ -1738,6 +1744,7 @@ moon test --target wasm-gc --deny-warn
 moon test --target js --deny-warn
 moon build --target all --release
 moon run src/examples               # the numbers of the quick start
+python3 _verify/check_readme_snippet.py
 python3 _verify/collect_port_measurements.py --logs "$RUNNER_TEMP"
 moon fmt --check
 typos
@@ -1747,7 +1754,7 @@ python3 _verify/check_number_coverage.py
 ```
 
 A warning is a failure: every step of the toolchain runs with `--deny-warn`.
-MEASURED: every one of the four backends passes the 889 test cases of the
+MEASURED: every one of the four backends passes the 890 test cases of the
 package, and the release build of the four targets succeeds.
 
 The gate starts with a clean build. The build directory of a workspace holds
@@ -1758,14 +1765,20 @@ that runs them, and they crash in `moonbit_panic` when they run. MEASURED: with
 the build directory that a newer toolchain had left behind, the tests of the
 native, the wasm and the wasm-gc backends crashed in `moonbit_panic` while the
 tests of the javascript backend passed all of them; after `moon clean`, every
-one of the four backends passes its 889 tests.
+one of the four backends passes its 890 tests.
 
 ### What the tests cover
 
 - **The cases of the upstream.** The port mirrors every test file of DoWhy
   0.14, and the 635 cases pytest collects in them are the cases the port has
-  to mirror. The suite of the port is spread over **71** test files, and the
+  to mirror. The suite of the port is spread over **72** test files, and the
   section [Status](#status) says what is covered and what is not.
+- **The program of the quick start.** The file
+  `src/tests/readme_quick_start_test.mbt` holds the program of the quick start
+  of this document as a function, every one of the four backends runs it, and
+  the script `_verify/check_readme_snippet.py` requires the file to hold the
+  program of this document, so a quick start that does not compile is a failure
+  of the gate.
 - **The numbers of the upstream.** Every estimate of the port is compared
   against the number the upstream computes on the same rows. The scripts under
   `_verify/` are the tooling that produced those reference numbers, and the
