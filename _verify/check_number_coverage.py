@@ -62,6 +62,10 @@ EXEMPTIONS: list[tuple[str, str]] = [
         "the version of the upstream the package is a port of",
     ),
     (
+        r"a `0\.0\.x` release",
+        "the series of the releases of the package, which the changelog records",
+    ),
+    (
         r"The upstream 0\.14",
         "the version of the upstream the package is a port of",
     ),

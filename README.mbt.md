@@ -5,10 +5,15 @@ graph construction, effect identification, effect estimation and refutation, wit
 **zero external runtime dependencies**.
 
 [![CI](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml/badge.svg)](https://github.com/riantr/moonbit_doWhy/actions/workflows/check.yml)
-[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.110.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
+[![MoonBit](https://mooncakes.io/assets/badge/riantr/moonbit_dowhy-v0.0.111.svg)](https://mooncakes.io/riantr/moonbit_dowhy)
 
 The package ships as `riantr/moonbit_dowhy` and runs on `native`, `wasm`,
 `wasm-gc` and `js`. The test suite executes on all four.
+
+The package is published as a `0.0.x` release, so a release may change the
+public API of the package. The [changelog](CHANGELOG.md) of the repository
+records what every release changed, and a project that wants a stable API
+pins the version of the package it depends on.
 
 ## Scope
 
@@ -182,8 +187,20 @@ count that drifts away from its measurement fails the check, and the argument
 
 ## Install
 
+Moon keeps the index of the registry of the packages in a git checkout below
+the home of the user, so `git` has to be on the `PATH` of the machine that
+resolves a package. The metadata of the registry is refreshed before a package
+is resolved, so `moon update` is not needed before `moon add`:
+
 ```shell
 moon add riantr/moonbit_dowhy
+```
+
+The command resolves the latest release of the package. A project that wants
+one release pins it, by writing the version after the name of the package:
+
+```shell
+moon add riantr/moonbit_dowhy@<version>
 ```
 
 The imports of a package live in the `moon.pkg` of the package that uses
@@ -295,6 +312,17 @@ source tree.
 The root package `riantr/moonbit_dowhy` holds `CausalModel`, the entry point
 that ties the data, the graph and the estimators together. The tree holds
 **18** packages below the root.
+
+Every public symbol of the tree carries its documentation, and the toolchain
+prints it:
+
+```shell
+moon ide doc '@moonbit_dowhy'
+```
+
+The query takes a package, a type or a symbol, so
+`moon ide doc '@moonbit_dowhy.CausalModel::identify_effect'` prints the
+documentation of one symbol of the root package.
 
 ## Numerical conventions
 

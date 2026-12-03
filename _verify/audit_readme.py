@@ -624,6 +624,16 @@ claim("Package layout", "@| `cm` | `riantr/moonbit_dowhy/cm` |",
 claim("Package layout", "@| Package | Import path | Ports |",
       "every module of the upstream that the table of the layout names is a module of the upstream",
       ("probe", "upstream_modules_of_the_layout"))
+claim("Install", "@Moon keeps the index of the registry of the packages",
+      "the registry of the toolchain is a git checkout, so git has to be on the PATH",
+      ("probe", "registry_of_the_toolchain"))
+claim("Package layout", "@Every public symbol of the tree carries its documentation",
+      "every public symbol of the port carries its documentation",
+      ("probe", "documentation_of_the_api"))
+claim("Source and license", "@The package is published as a `0.0.x` release",
+      "the changelog of the repository records what every release changed",
+      ("note", "CHANGELOG.md"),
+      ("port_file", "moon.mod", r'version = "0\.0\.'))
 
 # ---------------------------------------------------------------- probes ----
 
@@ -818,6 +828,52 @@ def upstream_modules_of_the_layout(detail: bool) -> tuple[bool, str]:
     )
 
 
+def registry_of_the_toolchain(detail: bool) -> tuple[bool, str]:
+    """The registry of the toolchain is a git checkout.
+
+    Moon keeps the index of the registry of the packages in a git checkout
+    below the home of the user, so `git` has to be on the `PATH` of the
+    machine that resolves a package.
+    """
+    index = Path.home() / ".moon" / "registry" / "index"
+    if not (index / ".git").exists():
+        return False, "the registry of the toolchain is no git checkout"
+    config = (index / ".git" / "config").read_text(encoding="utf-8", errors="replace")
+    if "mooncakes.io/git/index" not in config:
+        return False, "the checkout of the registry has no remote of the registry"
+    return True, "the registry of the toolchain is a git checkout of the registry"
+
+
+def documentation_of_the_api(detail: bool) -> tuple[bool, str]:
+    """Every public symbol of the port carries its documentation.
+
+    The toolchain prints that documentation with `moon ide doc`, so a reader
+    of the package looks a symbol up without reading the source.
+    """
+    public = re.compile(r"^\s*pub (fn|struct|enum|const|let|type|extern)")
+    total = 0
+    missing = 0
+    for path in sorted(SRC.rglob("*.mbt")):
+        if path.name.endswith("_test.mbt"):
+            continue
+        lines = read(path).split("\n")
+        for index, line in enumerate(lines):
+            if not public.match(line):
+                continue
+            total += 1
+            before = "\n".join(lines[max(0, index - 12):index])
+            if "///" not in before:
+                missing += 1
+    if total == 0:
+        return False, "the tree of the port holds no public symbol"
+    if missing:
+        return False, "%d of the %d public symbols of the port carry no documentation" % (
+            missing,
+            total,
+        )
+    return True, "every one of the %d public symbols of the port carries its documentation" % total
+
+
 PROBES = {
     "published_counts": published_counts,
     "consumer_smoke": consumer_smoke,
@@ -828,6 +884,8 @@ PROBES = {
     "checker_sources": checker_sources,
     "gate_of_the_development_section": gate_of_the_development_section,
     "upstream_modules_of_the_layout": upstream_modules_of_the_layout,
+    "registry_of_the_toolchain": registry_of_the_toolchain,
+    "documentation_of_the_api": documentation_of_the_api,
 }
 
 

@@ -5,6 +5,42 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.111] - 2026-12-03
+
+### Fixed
+
+- **The README told a reader to install the package without saying that `git`
+  has to be on the `PATH`.** The toolchain keeps the index of the registry of
+  the packages in a git checkout below the home of the user, so a machine
+  without `git` cannot resolve a package. The section of the install says so
+  now, and it says that the metadata of the registry is refreshed before a
+  package is resolved, so `moon update` is not needed before `moon add`.
+
+### Changed
+
+- **The README states the two other things the pages of the registry state
+  and it did not.** The two pages of the registry that were read -- the
+  package page of `Ridge-Lab/capnp` and the one of `gaato/discord` -- tell a
+  reader how to look the API of a package up and how stable the releases of a
+  package are. The README of the port said neither: it says now that
+  `moon ide doc` prints the documentation of the public API, and that every
+  public symbol of the tree carries one, and it says that the package is
+  published as a `0.0.x` release, so a release may change the public API and
+  the changelog of the repository records what every release changed.
+- **Three claims of the audit of the sentences.** The audit holds ninety-five
+  claims now: the registry of the toolchain is a git checkout, every public
+  symbol of the port carries its documentation, and the changelog of the
+  repository records what every release changed. The two new probes read the
+  state of the machine of the repository and the tree of the port.
+- **The gate of the coverage reads the README and not the `AGENTS.md`.** A
+  census of the `AGENTS.md` found three hundred and ten digits and a hundred
+  and seventy-seven spelled counts that no claim of the checker of the
+  published counts covers, and the digits are the literals of the code of the
+  port -- `0..<n`, `1e-12`, `ddof = 0` -- while the spelled counts are the
+  counts of the history of the repository. A gate over them would have to name
+  every literal of the code, so the decision is written down as a working
+  agreement instead.
+
 ## [0.0.110] - 2026-12-03
 
 ### Fixed

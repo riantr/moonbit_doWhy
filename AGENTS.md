@@ -2034,7 +2034,7 @@ README makes, so they are tracked in the repository:
   upstream's suite is slow and some of its cases are flaky.
 - **Every sentence of the README that describes the upstream or the port is
   audited against the side it describes.** The script
-  `_verify/audit_readme.py` encodes the **92 claims** of the README
+  `_verify/audit_readme.py` encodes the **95 claims** of the README
   (`README.mbt.md`) and checks every one of them: a claim about the upstream
   against the checkout of DoWhy 0.14 the port mirrors, a claim about the port
   against the tree of the port, a claim of a number by running
@@ -2465,6 +2465,25 @@ README makes, so they are tracked in the repository:
   published the number of the calls, and the checker of the published counts
   measures the number of the blocks now, so a case that is added to the two
   sides has to be published as a case and not as a call.
+- **The readme of a package of the registry is read against the readmes of the
+  other packages of the registry.** The two pages of the registry that were
+  read state three things that this readme did not state: the prerequisites of
+  the install, the way the API of the package is looked up, and the stability
+  of the releases. The readme of the port states them now -- `git` has to be on
+  the `PATH`, because the toolchain keeps the index of the registry in a git
+  checkout; `moon ide doc` prints the documentation of the public API, and
+  every public symbol of the tree carries one; and the package is published as
+  a `0.0.x` release, so the changelog records what every release changed.
+  The rule for a readme of this registry: the pages of the registry are the
+  house style, and a readme that leaves out what they state leaves out what a
+  reader of the package needs.
+- **The gate of the coverage reads the README and not this file.** The digits
+  of this file are the literals of the code of the port -- `0..<n`, `1e-12`,
+  `ddof = 0` -- and the spelled counts of it are the counts of the history of
+  the repository, so a gate over them would have to name every literal of the
+  code. The rule for a number of this file: it is the evidence of a fact of
+  the port or of the upstream, and the reference scripts under `_verify/` are
+  its evidence.
 - **Every number of a document is bound to a measurement or named with the reason
   why it is not one.** The README publishes a number of numbers, and every one
   of them is either a **measurement** -- a number that the checker of the
@@ -2481,6 +2500,9 @@ README makes, so they are tracked in the repository:
   The rule for a new number of the README: bind it to the tree or to an
   artefact of the repository, or name it in the table of the exemptions with
   the reason why it is not a measurement. A number that is neither is a defect.
+  The gate reads the README and not the `AGENTS.md`, because the numbers of
+  that file are the literals of the code of the port and the counts of the
+  history of the repository.
 - **The counts that a document spells as a word are the counts that hide, and
   a spelling can be wrong as well.** The sentence of the test of a linear
   relationship published six fixtures of the upstream file
