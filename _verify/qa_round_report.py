@@ -1,0 +1,292 @@
+"""The measurements of a round of the analyzers of the registry.
+
+The four analyzers of the registry read the tree without touching it:
+
+    moonx riantr/moonbit_static_analysis@latest <the path of the tree>
+    moonx riantr/LunaFlow@latest --funnel --metrics <the path of the tree>
+    moonx riantr/LunaShield@latest --format json,markdown <the path of the tree>
+    moonx riantr/LunaSanitizer@latest --json <the path of the tree>
+
+None of them can exit non-zero, so a caller has to read the report and not the
+exit code.  The script reads the four reports and the verdicts of the review
+of the findings, and writes the measurements into the file
+`_verify/qa_round.json`.  The checker `_verify/check_published_counts.py`
+requires the documents to state the measured numbers, so a count that drifts
+away from its measurement fails the check.
+
+The verdicts are the answer of a review of the findings: every cluster of the
+findings -- a cluster is the set of the findings of one rule at one place --
+is judged TRUE, FALSE or NOT-A-DEFECT, and the reason of every one of them
+names the blind spot of the analyzer that the judgment rests on.
+
+The review reads the findings of the tree of the release BEFORE the round
+repaired the port, so the file names that tree: the count of the clusters and
+the count of the findings belong to that tree and not to the tree of the
+release.  The file says so in the key `triage.measured_on`.
+
+The false positives of the review are blind spots of the analyzers, and the
+repairs of this round are in the analyzers themselves.  The script reads the
+scan of the local build of the dynamic analyzer WITH the repairs of the round
+and the scan of the same build WITHOUT them, and writes the difference, so
+that the number of the false positives that the repairs removed is a
+measurement and not a claim.
+
+Usage:
+    python _verify/qa_round_report.py --run <the directory of the reports> \
+        --verdicts <the directory of the verdicts> \
+        --local-lunaflow <the scan of the local build with the repairs> \
+        --local-lunaflow-base <the scan of the local build without them>
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+ARTEFACT = HERE / "qa_round.json"
+
+VERDICTS = ("TRUE", "FALSE", "NOT-A-DEFECT", "UNSURE")
+
+# The report of the static analyzer holds these lines.
+STATIC_SUMMARY = re.compile(r"^SUMMARY\t(.+)$", re.M)
+
+
+def read(path: Path) -> str:
+    with io.open(path, "r", encoding="utf-8", errors="replace") as handle:
+        return handle.read()
+
+
+def values_of(line: str) -> dict:
+    values = {}
+    for part in line.split("\t"):
+        if "=" in part:
+            key, _, value = part.partition("=")
+            values[key.strip()] = value.strip()
+    return values
+
+
+def static_analysis(run: Path) -> dict:
+    """The measurements of the static analyzer."""
+    report = read(run / "riantr_moonbit_static_analysis_latest.out.txt")
+    summary = {}
+    for line in report.splitlines():
+        if line.startswith("SUMMARY\t"):
+            summary = values_of(line)
+        elif line.startswith("SCANNED\t"):
+            summary["files_scanned"] = line.split("\t")[1].split()[0]
+    scanned = summary.get("files_scanned", "0")
+    return {
+        "command": "moonx riantr/moonbit_static_analysis@latest <the path of the tree>",
+        "files": int(summary.get("files", scanned)),
+        "parsed": int(summary.get("parsed", 0)),
+        "actionable": int(summary.get("actionable", 0)),
+        "notices": int(summary.get("notices", 0)),
+        "unchecked": int(summary.get("unchecked", 0)),
+        "unreliable": int(summary.get("unreliable", 0)),
+        "withheld": int(summary.get("withheld", 0)),
+    }
+
+
+def lunaflow_scan(run: Path) -> dict:
+    """The measurements of one scan of the dynamic analyzer."""
+    summaries = sorted(run.glob("*_summary.json"))
+    if not summaries:
+        raise SystemExit("the scan %s holds no summary" % run)
+    summary = json.loads(read(summaries[0]))
+    findings = sorted(run.glob("*_findings.jsonl"))
+    if not findings:
+        raise SystemExit("the scan %s holds no findings" % run)
+    by_rule = {}
+    for line in read(findings[0]).splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        by_rule[row["rule"]] = by_rule.get(row["rule"], 0) + 1
+    return {
+        "files": summary["files"],
+        "functions": summary["functions"],
+        "statements": summary["statements"],
+        "unsupported_statements": summary["unsupported_statements"],
+        "findings": summary["findings"],
+        "by_rule": by_rule,
+    }
+
+
+def lunaflow(run: Path) -> dict:
+    """The measurements of the released dynamic analyzer."""
+    measured = lunaflow_scan(run / "lunaflow")
+    measured["command"] = (
+        "moonx riantr/LunaFlow@latest --funnel --metrics <the path of the tree>"
+    )
+    return measured
+
+
+def tool_side_fixes(with_repairs: Path, without_repairs: Path) -> dict:
+    """The difference the repairs of the round made in the analyzer."""
+    fixed = lunaflow_scan(with_repairs)
+    base = lunaflow_scan(without_repairs)
+    rules = set(fixed["by_rule"]) | set(base["by_rule"])
+    removed = {}
+    for rule in sorted(rules):
+        before = base["by_rule"].get(rule, 0)
+        after = fixed["by_rule"].get(rule, 0)
+        if before != after:
+            removed[rule] = before - after
+    return {
+        "analyser": "the local build of the dynamic analyser of the registry",
+        "with_the_repairs": fixed,
+        "without_the_repairs": base,
+        "removed": removed,
+    }
+
+
+def lunashield(run: Path) -> dict:
+    """The measurements of the guard analyzer."""
+    report = json.loads(read(run / "lunashield" / "findings.json"))
+    return {
+        "command": "moonx riantr/LunaShield@latest --format json,markdown <the path of the tree>",
+        "version": report["version"],
+        "files_scanned": report["stats"]["files_scanned"],
+        "files_skipped": report["stats"]["files_skipped"],
+        "raw_hits": report["stats"]["raw_hits"],
+        "findings": len(report["findings"]),
+    }
+
+
+def lunasanitizer(run: Path) -> dict:
+    """The measurements of the taint analyzer."""
+    report = read(run / "riantr_LunaSanitizer_latest.out.txt")
+    scanned = 0
+    parsed = 0
+    errors = 0
+    findings = 0
+    for line in report.splitlines():
+        if line.startswith("SCANNED\t"):
+            scanned = int(line.split("\t")[1].split()[0])
+        elif line.startswith("PARSED\t"):
+            parsed = int(line.split("\t")[1].split()[0])
+        elif line.startswith("PARSE_ERRORS\t"):
+            errors = int(line.split("\t")[1])
+        elif line.startswith("FINDINGS\t"):
+            findings = int(line.split("\t")[1])
+    return {
+        "command": "moonx riantr/LunaSanitizer@latest --json <the path of the tree>",
+        "files": scanned,
+        "parsed": parsed,
+        "parse_errors": errors,
+        "findings": findings,
+    }
+
+
+def triage(verdicts: Path, measured_on: str) -> dict:
+    """The verdict of the review of the findings."""
+    clusters = 0
+    findings = 0
+    by_verdict = {verdict: 0 for verdict in VERDICTS}
+    findings_by_verdict = {verdict: 0 for verdict in VERDICTS}
+    gaps = set()
+    for index in (1, 2, 3, 4):
+        slice_clusters = json.loads(
+            read(verdicts / ("slice-%d.json" % index))
+        )["clusters"]
+        answers = json.loads(read(verdicts / ("verdict-%d.json" % index)))["verdicts"]
+        if len(slice_clusters) != len(answers):
+            raise SystemExit(
+                "the slice %d holds %d clusters and its verdicts hold %d"
+                % (index, len(slice_clusters), len(answers))
+            )
+        for cluster, answer in zip(slice_clusters, answers):
+            for field in ("file", "rule", "count"):
+                if cluster.get(field) != answer.get(field):
+                    raise SystemExit(
+                        "the slice %d and its verdicts disagree about %s" % (index, field)
+                    )
+            clusters += 1
+            findings += cluster["count"]
+            by_verdict[answer["verdict"]] += 1
+            findings_by_verdict[answer["verdict"]] += cluster["count"]
+            gap = answer.get("tool_gap", "")
+            if gap:
+                gaps.add(gap)
+    return {
+        "measured_on": measured_on,
+        "clusters": clusters,
+        "findings": findings,
+        "by_verdict": by_verdict,
+        "findings_by_verdict": findings_by_verdict,
+        "distinct_tool_gaps": len(gaps),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", required=True, help="the directory of the reports")
+    parser.add_argument("--verdicts", required=True, help="the directory of the verdicts")
+    parser.add_argument(
+        "--triage-release",
+        default="",
+        help="the release whose tree the review of the findings read",
+    )
+    parser.add_argument(
+        "--local-lunaflow",
+        help="the scan of the local build of the dynamic analyser with the "
+        "repairs of the round",
+    )
+    parser.add_argument(
+        "--local-lunaflow-base",
+        help="the scan of the same build without the repairs of the round",
+    )
+    parser.add_argument(
+        "--true-positives",
+        help="a JSON file that holds the list of the defects of the port that "
+        "the review found, with the measurement of the port before and after "
+        "the repair",
+    )
+    arguments = parser.parse_args()
+    run = Path(arguments.run)
+    verdicts = Path(arguments.verdicts)
+    true_positives = []
+    if arguments.true_positives:
+        true_positives = json.loads(read(Path(arguments.true_positives)))
+    review = triage(verdicts, arguments.triage_release)
+    # The review judged the clusters of the tree of the release BEFORE the
+    # round; the true positives of the round are the defects it found, and
+    # their number is not the number of the clusters it judged TRUE: the
+    # measurement of the port that followed the review found one more.
+    review["true_positive_clusters"] = review["by_verdict"]["TRUE"]
+    review["true_positives"] = len(true_positives)
+    review["true_positives_found_after_the_review"] = (
+        len(true_positives) - review["by_verdict"]["TRUE"]
+    )
+    measurements = {
+        "release": read(ROOT / "moon.mod").split('version = "')[1].split('"')[0],
+        "tools": {
+            "riantr/moonbit_static_analysis": static_analysis(run),
+            "riantr/LunaFlow": lunaflow(run),
+            "riantr/LunaShield": lunashield(run),
+            "riantr/LunaSanitizer": lunasanitizer(run),
+        },
+        "triage": review,
+        "true_positives": true_positives,
+    }
+    if arguments.local_lunaflow and arguments.local_lunaflow_base:
+        measurements["tool_side_fixes"] = {
+            "riantr/LunaFlow": tool_side_fixes(
+                Path(arguments.local_lunaflow), Path(arguments.local_lunaflow_base)
+            )
+        }
+    with io.open(ARTEFACT, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(measurements, indent=1, sort_keys=True))
+        handle.write("\n")
+    print(json.dumps(measurements, indent=1, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

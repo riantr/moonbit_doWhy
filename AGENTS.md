@@ -2189,15 +2189,19 @@ README makes, so they are tracked in the repository:
   `riantr/moonbit_static_analysis`, and it runs on the tree without touching
   it: `moonx riantr/moonbit_static_analysis@latest <the path of the tree>`.
   **The CLI cannot exit non-zero**, so a caller has to read the report and not
-  the exit code. MEASURED on the release of 0.0.97: the scan of the static
-  analyzer reads **248** files, understands **248** of them, and reports **0**
-  actionable findings. The rest is **1859** notices, which are the scope
+  the exit code. MEASURED on the release of 0.0.119: the scan of the static
+  analyzer reads **249** files, understands **249** of them, and reports **0**
+  actionable findings. The rest is **1862** notices, which are the scope
   limits of the frontend -- a `test` block, a `const`, a `struct`, an `enum`,
   an `if` used as a value and an anonymous function literal -- and not defects
   of the tree. The report holds **0** unreliable regions, of which **0**
-  withhold a finding, and **9458** unchecked calls, which are not findings at
+  withhold a finding, and **9636** unchecked calls, which are not findings at
   all, and the **0** files the analyzer does not finish, because it reads
   every file of the tree to the end.
+  MEASURED on the release of 0.0.119: the scan of the tree of that release
+  holds **0** findings that the scan of the release of 0.0.118 does not hold,
+  and **0** findings that the scan of the release of 0.0.118 holds and the
+  scan of the release of 0.0.119 does not hold.
   The scan of the release of 0.0.95 reported **1** actionable finding, and it
   is the dead store of `src/utils/stats.mbt` that the release of 0.0.96
   removes.
@@ -2297,6 +2301,58 @@ README makes, so they are tracked in the repository:
     expression and the body of an anonymous function literal, so it reports
     them as notices, and those notices are the bulk of the **1859** notices of
     the scan.
+- **The tree is audited by the four analyzers of the registry, and every
+  finding they report is classified one by one.** MEASURED on the release of
+  0.0.119: the four analyzers of the registry -- the static analyzer
+  `riantr/moonbit_static_analysis`, the dynamic analyzer `riantr/LunaFlow`,
+  the guard analyzer `riantr/LunaShield` and the taint analyzer
+  `riantr/LunaSanitizer` -- read the tree without touching it, and the
+  measurements of the round are committed with the repository, in the file
+  `_verify/qa_round.json`, and the script `_verify/qa_round_report.py` writes
+  them from the reports of the four analyzers and from the verdicts of the
+  review.
+  The static analyzer holds **0** actionable findings, the guard analyzer holds
+  **0** findings and the taint analyzer holds **0** findings: none of the
+  three has a finding of the tree. The dynamic analyzer holds **1255**
+  findings on the tree of this release.
+  The review of the findings read the **1257** findings of the tree of the
+  release of 0.0.118, which is **2** more than the tree of this release
+  holds, because the round repaired the pair of the overflows below. Those
+  findings fall into **433** clusters, a cluster being the set of the findings
+  of one rule at one place, and every cluster was classified against the
+  source it names: **1** of them is a defect of the port, **325** of them are
+  false positives of the analyzer, and **107** of them are not defects at all
+  -- they are the families `BUDGET-EXCEEDED` and `UNSUPPORTED`, which decide
+  nothing, and the assertions of the tests. The reasons of the review name
+  **260** blind spots of the analyzers, and those are the backlog of the
+  analyzers.
+  The defect of the port is an **overflow of an Int32**, and it is in the
+  divisor of a score. The review judged **1** cluster to be such a defect,
+  and the measurement of the port that followed the review found the second
+  one: the review had judged the cluster of the continuous ranked probability
+  score to be safe, and the probe of the port showed that the value the port
+  computes is wrong. The round repaired **2** defects of the port, and both
+  of them are the same defect. MEASURED with a probe of the port: with
+  **46341**
+  conditional samples the continuous ranked probability score of
+  `src/gcm/model_evaluation.mbt` is **0.7500064733810736** before the repair
+  and **0.2500053949072051** after it, and the number of the pairs of the
+  samples is **-2147479015** as an Int32; with **92683** rows the area under
+  the curve of `src/overrule/boolean_rule.mbt` is **-1.0000474743637993**
+  before the repair and **1** after it, and the number of the pairs of the
+  rows is **-2147432674** as an Int32. The upstream divides by the count of a
+  numpy array and by the integers of numpy, and neither of them overflows.
+  The false positives are the blind spots of the analyzer, and the two widest
+  of them are repaired in the analyzer itself: the length of an array that is
+  emptied with `pop` did not shrink, so a loop of the shape
+  `while stack.length() > 0 { ... stack.pop() ... }` was reported as an
+  infinite loop, and a guard that ends the program with `abort` did not end
+  the path, so a division that the guard excludes was reported as a division
+  by zero. MEASURED on the tree of this release with the local build of the
+  analyzer: the findings of the tree are **1331** with the repairs and
+  **1340** without them, the findings of the family `INFINITE-LOOP` are **1**
+  with the repairs and **6** without them, and the findings of the family
+  `DIVISION-BY-ZERO` are **4** with the repairs and **6** without them.
 - **The nearest neighbour estimators of the port refuse a number of neighbours
   below one, the way scikit-learn refuses it and the way the upstream raises
   its error.** The upstream builds its nearest neighbour estimators with

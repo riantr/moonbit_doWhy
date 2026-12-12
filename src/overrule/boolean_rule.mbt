@@ -638,7 +638,14 @@ fn roc_auc(y : Array[Double], scores : Array[Double]) -> Double {
       }
     }
   }
-  sum / (positives * negatives).to_double()
+  // The number of the pairs is computed in DOUBLE: the product of the two
+  // counts OVERFLOWS an Int32 when the data holds more than 92682 rows, and
+  // the overflow makes the divisor a number of the wrong sign, so the score
+  // comes out with the wrong sign as well. The upstream computes the same
+  // score with `sklearn.metrics.roc_auc_score`, whose counts are the integers
+  // of numpy and never overflow.
+  let pairs = positives.to_double() * negatives.to_double()
+  sum / pairs
 }
 
 ///|

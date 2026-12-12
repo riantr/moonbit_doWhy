@@ -72,6 +72,7 @@ VERDICTS = HERE / "upstream_notebook_verdicts.json"
 SUITE_VERDICTS = HERE / "upstream_suite_verdicts.json"
 LUNAFLOW = HERE / "lunaflow_qa.json"
 STATIC_ANALYSIS = HERE / "static_analysis.json"
+QA_ROUND = HERE / "qa_round.json"
 ANALYSER_READABLE = HERE / "analyser_readable.json"
 README_AUDIT = HERE / "readme_audit.json"
 QUANTILE_COEFFICIENTS = HERE / "quantile_coefficients.json"
@@ -298,27 +299,40 @@ def static_analysis() -> dict:
     return json.loads(STATIC_ANALYSIS.read_text(encoding="utf-8"))
 
 
+def qa_round() -> dict:
+    """The measurements of the round of the analyzers of the registry."""
+    if not QA_ROUND.exists():
+        raise SystemExit(
+            f"the file {QA_ROUND} is missing: the round of the analyzers is a "
+            "measurement that is committed with the repository"
+        )
+    return json.loads(QA_ROUND.read_text(encoding="utf-8"))
+
+
 def stated_delta(scans: dict) -> dict:
     """The difference between two scans that the documents state.
 
-    The documents state the difference of the release they speak of, and the
-    difference of a release is measured against the release before it.  The
-    documents name that release, so the checker reads the difference of that
-    release and not the difference of the latest one, which is measured
+    The documents state the difference of the change that removed the blind
+    spot of the analyzer -- the loops whose variable is a tuple pattern -- and
+    that change is the one whose scan before it is the scan that did not
+    finish the files of the blind spot.  The documents name that scan, so the
+    checker reads the difference of the release that came after it, and not
+    the difference of the latest scan of the artefact, which is measured
     against another release.
     """
     text = AGENTS.read_text(encoding="utf-8")
     found = re.search(
-        r"MEASURED on the release of (\d+\.\d+\.\d+): the scan of the static",
-        text,
+        r"[Tt]he scan of the release of (\d+\.\d+\.\d+) did not finish", text
     )
-    if found and found.group(1) in scans:
-        version = found.group(1)
-    else:
-        version = max(
+    if found:
+        before = found.group(1)
+        for version in sorted(
             scans, key=lambda candidate: tuple(int(p) for p in candidate.split("."))
-        )
-    return scans[version].get("printed_findings_delta") or {}
+        ):
+            delta = scans[version].get("printed_findings_delta") or {}
+            if delta.get("version_before") == before:
+                return delta
+    return {}
 
 
 def analyser_readable() -> dict:
@@ -932,6 +946,14 @@ def measurements() -> dict[str, int]:
     measured[
         "the files the scan of the release of 0.0.96 does not finish"
     ] = scans["0.0.96"]["not_parsed_reasons"].get("files", 0)
+    measured[
+        "the findings the scan of the release of 0.0.119 holds and the scan of "
+        "the release of 0.0.118 does not hold"
+    ] = (scans["0.0.119"].get("printed_findings_delta") or {}).get("new", 0)
+    measured[
+        "the findings the scan of the release of 0.0.118 holds and the scan of "
+        "the release of 0.0.119 does not hold"
+    ] = (scans["0.0.119"].get("printed_findings_delta") or {}).get("gone", 0)
     measured["the printed findings of the scan before the change"] = delta.get(
         "printed_before", 0
     )
@@ -942,10 +964,10 @@ def measurements() -> dict[str, int]:
     # the release of 0.0.97: the two scans are of two trees, and the tree of
     # the release of 0.0.98 changed the names of a few calls of the core
     # library, so the difference is the measure of what that change did.
-    latest = scans[
-        max(scans, key=lambda version: tuple(int(p) for p in version.split(".")))
-    ]
-    latest_delta = latest.get("printed_findings_delta") or {}
+    # The documents name the release of 0.0.98 in that sentence, so the
+    # checker reads the entry of that release and not the entry of the latest
+    # scan of the artefact, which is measured against another release.
+    latest_delta = scans["0.0.98"].get("printed_findings_delta") or {}
     measured[
         "the findings the scan of the release of 0.0.98 holds and the scan of "
         "the release of 0.0.97 does not"
@@ -1327,6 +1349,75 @@ def measurements() -> dict[str, int]:
     measured["the sentences of the README that no claim names"] = coverage()[
         "bound_by_neither"
     ]
+    # The measurements of the round of the analyzers of the registry.  The
+    # review of the findings read the tree of the release BEFORE the round
+    # repaired the port, so the numbers of the review and the numbers of the
+    # tree of this release are two different sets, and the file names the
+    # tree that every one of them belongs to.
+    round_ = qa_round()
+    flow = round_["tools"]["riantr/LunaFlow"]
+    review = round_["triage"]
+    repairs = round_["tool_side_fixes"]["riantr/LunaFlow"]
+    score = round_["true_positives"][0]
+    curve = round_["true_positives"][1]
+    measured["the findings the dynamic analyzer holds on the tree of the release"] = (
+        flow["findings"]
+    )
+    measured["the findings the review of the findings read"] = review["findings"]
+    measured["the findings the round took off the tree of the release"] = (
+        review["findings"] - flow["findings"]
+    )
+    measured["the clusters the findings of the review fall into"] = review["clusters"]
+    measured["the clusters the review judged to be defects of the port"] = review[
+        "true_positive_clusters"
+    ]
+    measured["the defects of the port the round repaired"] = review["true_positives"]
+    measured[
+        "the clusters the review judged to be false positives of the analyzer"
+    ] = review["by_verdict"]["FALSE"]
+    measured[
+        "the clusters the review judged to be no defects at all"
+    ] = review["by_verdict"]["NOT-A-DEFECT"]
+    measured["the blind spots the reasons of the review name"] = review[
+        "distinct_tool_gaps"
+    ]
+    measured["the actionable findings of the static analyzer of the round"] = (
+        round_["tools"]["riantr/moonbit_static_analysis"]["actionable"]
+    )
+    measured["the findings of the guard analyzer of the round"] = round_["tools"][
+        "riantr/LunaShield"
+    ]["findings"]
+    measured["the findings of the taint analyzer of the round"] = round_["tools"][
+        "riantr/LunaSanitizer"
+    ]["findings"]
+    measured["the conditional samples of the probe of the score"] = score["rows"]
+    measured["the value of the score before the repair"] = score["before"]
+    measured["the value of the score after the repair"] = score["after"]
+    measured["the number of the pairs of the samples as an Int32"] = score[
+        "divisor_as_an_int32"
+    ]
+    measured["the rows of the probe of the area under the curve"] = curve["rows"]
+    measured["the value of the area under the curve before the repair"] = curve[
+        "before"
+    ]
+    measured["the value of the area under the curve after the repair"] = curve["after"]
+    measured["the number of the pairs of the rows as an Int32"] = curve[
+        "divisor_as_an_int32"
+    ]
+    measured["the findings of the tree with the repairs of the analyzer"] = repairs[
+        "with_the_repairs"
+    ]["findings"]
+    measured["the findings of the tree without the repairs of the analyzer"] = repairs[
+        "without_the_repairs"
+    ]["findings"]
+    for family in ("INFINITE-LOOP", "DIVISION-BY-ZERO"):
+        measured[
+            "the findings of the family %s with the repairs of the analyzer" % family
+        ] = repairs["with_the_repairs"]["by_rule"][family]
+        measured[
+            "the findings of the family %s without the repairs of the analyzer"
+            % family
+        ] = repairs["without_the_repairs"]["by_rule"][family]
     return measured
 
 
@@ -2513,6 +2604,156 @@ CLAIMS: list[tuple[str, str, str]] = [
         "the sentences of the README that no claim names",
         r"(\d+) of the sentences of this document are bound by neither",
     ),
+    (
+        "AGENTS.md",
+        "the actionable findings of the static analyzer of the round",
+        r"[Tt]he static analyzer holds \*\*(\d+)\*\* actionable findings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the guard analyzer of the round",
+        r"the guard analyzer holds \*\*(\d+)\*\* findings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the taint analyzer of the round",
+        r"the taint analyzer holds \*\*(\d+)\*\* findings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the dynamic analyzer holds on the tree of the release",
+        r"dynamic analyzer holds \*\*(\d+)\*\* findings on the tree of this release",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the review of the findings read",
+        r"read the \*\*(\d+)\*\* findings of the tree of the release of 0\.0\.118",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the round took off the tree of the release",
+        r"which is \*\*(\d+)\*\* more than the tree of this release holds",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters the findings of the review fall into",
+        r"fall into \*\*(\d+)\*\* clusters",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters the review judged to be defects of the port",
+        r"\*\*(\d+)\*\* of them is a defect of the port",
+    ),
+    (
+        "AGENTS.md",
+        "the defects of the port the round repaired",
+        r"[Tt]he round repaired \*\*(\d+)\*\* defects of the port",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters the review judged to be false positives of the analyzer",
+        r"\*\*(\d+)\*\* of them are false positives of the analyzer",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters the review judged to be no defects at all",
+        r"\*\*(\d+)\*\* of them are not defects at all",
+    ),
+    (
+        "AGENTS.md",
+        "the blind spots the reasons of the review name",
+        r"name \*\*(\d+)\*\* blind spots of the analyzers",
+    ),
+    (
+        "AGENTS.md",
+        "the conditional samples of the probe of the score",
+        r"with \*\*(\d+)\*\* conditional samples",
+    ),
+    (
+        "AGENTS.md",
+        "the value of the score before the repair",
+        r"continuous ranked probability score of `src/gcm/model_evaluation\.mbt` is "
+        r"\*\*([-\d.]+)\*\* before the repair",
+    ),
+    (
+        "AGENTS.md",
+        "the value of the score after the repair",
+        r"and \*\*([-\d.]+)\*\* after it, and the number of the pairs of the samples",
+    ),
+    (
+        "AGENTS.md",
+        "the number of the pairs of the samples as an Int32",
+        r"the number of the pairs of the samples is \*\*(-?\d+)\*\* as an Int32",
+    ),
+    (
+        "AGENTS.md",
+        "the rows of the probe of the area under the curve",
+        r"with \*\*(\d+)\*\* rows the area under the curve",
+    ),
+    (
+        "AGENTS.md",
+        "the value of the area under the curve before the repair",
+        r"area under the curve of `src/overrule/boolean_rule\.mbt` is "
+        r"\*\*([-\d.]+)\*\* before the repair",
+    ),
+    (
+        "AGENTS.md",
+        "the value of the area under the curve after the repair",
+        r"before the repair and \*\*([-\d.]+)\*\* after it, and the number of the "
+        r"pairs of the rows",
+    ),
+    (
+        "AGENTS.md",
+        "the number of the pairs of the rows as an Int32",
+        r"the number of the pairs of the rows is \*\*(-?\d+)\*\* as an Int32",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the tree with the repairs of the analyzer",
+        r"the findings of the tree are \*\*(\d+)\*\* with the repairs and",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the tree without the repairs of the analyzer",
+        r"the findings of the tree are \*\*\d+\*\* with the repairs and "
+        r"\*\*(\d+)\*\* without them",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the scan of the release of 0.0.119 holds and the scan of "
+        "the release of 0.0.118 does not hold",
+        r"holds \*\*(\d+)\*\* findings that the scan of the release of 0\.0\.118 "
+        r"does not hold",
+    ),
+    (
+        "AGENTS.md",
+        "the findings the scan of the release of 0.0.118 holds and the scan of "
+        "the release of 0.0.119 does not hold",
+        r"\*\*(\d+)\*\* findings that the scan of the release of 0\.0\.118 holds "
+        r"and the scan of the release of 0\.0\.119 does not hold",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP with the repairs of the analyzer",
+        r"the findings of the family `INFINITE-LOOP` are \*\*(\d+)\*\* with the repairs",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP without the repairs of the analyzer",
+        r"the findings of the family `INFINITE-LOOP` are \*\*\d+\*\* with the repairs "
+        r"and \*\*(\d+)\*\* without them",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO with the repairs of the analyzer",
+        r"the findings of the family `DIVISION-BY-ZERO` are \*\*(\d+)\*\* with the repairs",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO without the repairs of the analyzer",
+        r"the findings of the family `DIVISION-BY-ZERO` are \*\*\d+\*\* with the repairs "
+        r"and \*\*(\d+)\*\* without them",
+    ),
 ]
 
 
@@ -2589,7 +2830,9 @@ def main() -> int:
                         f"the measurement is {expected}"
                     )
                 continue
-            stated = int(value) if value.isdigit() else number_of(value)
+            stated = (
+                int(value) if value.lstrip("-").isdigit() else number_of(value)
+            )
             if stated is None:
                 failures.append(
                     f"{name}: the document states {value!r} for {key}, and that "

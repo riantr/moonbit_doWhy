@@ -1866,7 +1866,13 @@ fn empirical_crps(generated : Array[Double], observed : Double) -> Double {
       spread = spread + (a - b).abs()
     }
   }
-  spread = spread / (generated.length() * generated.length()).to_double()
+  // The number of the pairs is computed in DOUBLE: the product of two Int32
+  // lengths OVERFLOWS when the array holds more than 46340 elements, and the
+  // overflow makes the divisor a number of the wrong sign, so the score comes
+  // out with the wrong sign as well. The upstream divides by the count of a
+  // numpy array, which is a float and never overflows.
+  let pairs = generated.length().to_double()
+  spread = spread / (pairs * pairs)
   distance - 0.5 * spread
 }
 

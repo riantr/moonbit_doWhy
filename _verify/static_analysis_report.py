@@ -82,6 +82,26 @@ def files_of_the_tree() -> list[str]:
     return found
 
 
+def tree_path(path: str) -> str:
+    """The path of a file of the tree, in the form the tree names it.
+
+    The report of a scan holds the path of the tree the way the scan was told
+    it: an absolute path when the scan was told an absolute path, and a
+    relative one when it was told `.`.  The files of the tree are named
+    relatively, so the path of a report is made relative before the two are
+    compared.  Without that, a scan that was told an absolute path -- which is
+    what a CI runner does, because it checks the tree out below an absolute
+    path -- reports every file of the tree as a file it did not finish.
+    """
+    text = path.strip().replace("\\", "/")
+    root = ROOT.as_posix().rstrip("/")
+    if text.startswith(root + "/"):
+        return "./" + text[len(root) + 1 :]
+    if text.startswith("./") or text == ".":
+        return text
+    return text
+
+
 def parse(report: str) -> dict:
     """Parse the report of the analyzer into the measurements."""
     measurements: dict = {
@@ -138,7 +158,7 @@ def parse(report: str) -> dict:
             continue
         parts = line.split("\t")
         if parts[0] in ("CLEAN", "FOUND", "PARTIAL") and len(parts) >= 2:
-            current_file = parts[-1].strip()
+            current_file = tree_path(parts[-1])
             if parts[0] in ("CLEAN", "FOUND"):
                 finished.append(current_file)
             continue
@@ -268,7 +288,7 @@ def printed_findings(report: str) -> list[tuple[str, str, str]]:
             continue
         parts = line.split("\t")
         if parts[0] in ("CLEAN", "FOUND", "PARTIAL") and len(parts) >= 2:
-            current_file = parts[-1].strip()
+            current_file = tree_path(parts[-1])
             continue
         found = FINDING_LINE.match(line)
         if found:
