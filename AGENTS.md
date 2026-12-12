@@ -2189,7 +2189,7 @@ README makes, so they are tracked in the repository:
   `riantr/moonbit_static_analysis`, and it runs on the tree without touching
   it: `moonx riantr/moonbit_static_analysis@latest <the path of the tree>`.
   **The CLI cannot exit non-zero**, so a caller has to read the report and not
-  the exit code. MEASURED on the release of 0.0.119: the scan of the static
+  the exit code. MEASURED on the release of 0.0.120: the scan of the static
   analyzer reads **249** files, understands **249** of them, and reports **0**
   actionable findings. The rest is **1862** notices, which are the scope
   limits of the frontend -- a `test` block, a `const`, a `struct`, an `enum`,
@@ -2198,10 +2198,10 @@ README makes, so they are tracked in the repository:
   withhold a finding, and **9636** unchecked calls, which are not findings at
   all, and the **0** files the analyzer does not finish, because it reads
   every file of the tree to the end.
-  MEASURED on the release of 0.0.119: the scan of the tree of that release
-  holds **0** findings that the scan of the release of 0.0.118 does not hold,
-  and **0** findings that the scan of the release of 0.0.118 holds and the
-  scan of the release of 0.0.119 does not hold.
+  MEASURED on the release of 0.0.120: the scan of the tree of that release
+  holds **0** findings that the scan of the release of 0.0.119 does not hold,
+  and **0** findings that the scan of the release of 0.0.119 holds and the
+  scan of the release of 0.0.120 does not hold.
   The scan of the release of 0.0.95 reported **1** actionable finding, and it
   is the dead store of `src/utils/stats.mbt` that the release of 0.0.96
   removes.
@@ -2303,7 +2303,7 @@ README makes, so they are tracked in the repository:
     the scan.
 - **The tree is audited by the four analyzers of the registry, and every
   finding they report is classified one by one.** MEASURED on the release of
-  0.0.119: the four analyzers of the registry -- the static analyzer
+  0.0.120: the four analyzers of the registry -- the static analyzer
   `riantr/moonbit_static_analysis`, the dynamic analyzer `riantr/LunaFlow`,
   the guard analyzer `riantr/LunaShield` and the taint analyzer
   `riantr/LunaSanitizer` -- read the tree without touching it, and the
@@ -2343,8 +2343,10 @@ README makes, so they are tracked in the repository:
   rows is **-2147432674** as an Int32. The upstream divides by the count of a
   numpy array and by the integers of numpy, and neither of them overflows.
   The false positives are the blind spots of the analyzer, and the two widest
-  of them are repaired in the analyzer itself: the length of an array that is
-  emptied with `pop` did not shrink, so a loop of the shape
+  of them are the families `TAINT-INDEX` with **174** clusters and
+  `INDEX-OOB` with **101**. Two other blind spots are repaired in the
+  analyzer itself: the length of an array that is emptied with `pop` did not
+  shrink, so a loop of the shape
   `while stack.length() > 0 { ... stack.pop() ... }` was reported as an
   infinite loop, and a guard that ends the program with `abort` did not end
   the path, so a division that the guard excludes was reported as a division

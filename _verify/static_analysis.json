@@ -65,6 +65,70 @@
    "unreliable": 0,
    "withheld": 0
   },
+  "0.0.120": {
+   "actionable": 0,
+   "actionable_findings": [],
+   "by_kind": {
+    ".mbt": {
+     "defects": 0,
+     "files": 229,
+     "notices": 1862,
+     "parsed": 229
+    },
+    ".mbt.md": {
+     "defects": 0,
+     "files": 1,
+     "notices": 0,
+     "parsed": 1
+    },
+    ".mbti": {
+     "defects": 0,
+     "files": 19,
+     "notices": 0,
+     "parsed": 19
+    }
+   },
+   "files": 249,
+   "files_not_finished": [],
+   "interface": {
+    "dirs": 2,
+    "types": 485,
+    "values": 4553
+   },
+   "not_parsed_reasons": {},
+   "notices": 1862,
+   "notices_aggregated": 1399,
+   "notices_by_shape": {
+    "const declaration is outside the analyzed subset": 285,
+    "enum declaration is outside the analyzed subset; its body was not analyzed": 44,
+    "extend declaration is outside the analyzed subset; its body was not analyzed": 1,
+    "recursive type declaration is outside the analyzed subset; its body was not analyzed and the type lens does not model recursive types": 4,
+    "struct declaration is outside the analyzed subset; its body was not analyzed": 165,
+    "suberror declaration is outside the analyzed subset; its body was not analyzed": 1,
+    "test declaration is outside the analyzed subset; its body was not analyzed": 890,
+    "type declaration is outside the analyzed subset": 9
+   },
+   "notices_printed": 463,
+   "package_private": {
+    "names": 4248,
+    "packages": 19
+   },
+   "parsed": 249,
+   "parsed_share": "100.0%",
+   "printed_findings_delta": {
+    "gone": 0,
+    "new": 0,
+    "new_by_family": {},
+    "printed_after": 463,
+    "printed_before": 463,
+    "version_before": "0.0.119"
+   },
+   "total": 1862,
+   "tree_version": "0.0.120",
+   "unchecked": 9636,
+   "unreliable": 0,
+   "withheld": 0
+  },
   "0.0.95": {
    "actionable": 1,
    "actionable_findings": [

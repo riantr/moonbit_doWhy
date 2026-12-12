@@ -1,5 +1,5 @@
 {
- "release": "0.0.119",
+ "release": "0.0.120",
  "tool_side_fixes": {
   "riantr/LunaFlow": {
    "analyser": "the local build of the dynamic analyser of the registry",
@@ -108,6 +108,15 @@
   },
   "clusters": 433,
   "distinct_tool_gaps": 260,
+  "false_clusters_by_rule": {
+   "DIVISION-BY-ZERO": 4,
+   "INDEX-OOB": 101,
+   "INFINITE-LOOP": 4,
+   "INTEGER-OVERFLOW": 38,
+   "TAINT-INDEX": 174,
+   "TAINT-INDEX-RANGE": 3,
+   "UNREACHABLE": 1
+  },
   "findings": 1257,
   "findings_by_verdict": {
    "FALSE": 1042,

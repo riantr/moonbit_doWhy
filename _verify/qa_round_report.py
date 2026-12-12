@@ -190,6 +190,7 @@ def triage(verdicts: Path, measured_on: str) -> dict:
     findings = 0
     by_verdict = {verdict: 0 for verdict in VERDICTS}
     findings_by_verdict = {verdict: 0 for verdict in VERDICTS}
+    false_clusters_by_rule = {}
     gaps = set()
     for index in (1, 2, 3, 4):
         slice_clusters = json.loads(
@@ -211,6 +212,9 @@ def triage(verdicts: Path, measured_on: str) -> dict:
             findings += cluster["count"]
             by_verdict[answer["verdict"]] += 1
             findings_by_verdict[answer["verdict"]] += cluster["count"]
+            if answer["verdict"] == "FALSE":
+                rule = cluster.get("rule", "?")
+                false_clusters_by_rule[rule] = false_clusters_by_rule.get(rule, 0) + 1
             gap = answer.get("tool_gap", "")
             if gap:
                 gaps.add(gap)
@@ -220,6 +224,7 @@ def triage(verdicts: Path, measured_on: str) -> dict:
         "findings": findings,
         "by_verdict": by_verdict,
         "findings_by_verdict": findings_by_verdict,
+        "false_clusters_by_rule": false_clusters_by_rule,
         "distinct_tool_gaps": len(gaps),
     }
 

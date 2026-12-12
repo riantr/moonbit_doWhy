@@ -947,13 +947,13 @@ def measurements() -> dict[str, int]:
         "the files the scan of the release of 0.0.96 does not finish"
     ] = scans["0.0.96"]["not_parsed_reasons"].get("files", 0)
     measured[
-        "the findings the scan of the release of 0.0.119 holds and the scan of "
-        "the release of 0.0.118 does not hold"
-    ] = (scans["0.0.119"].get("printed_findings_delta") or {}).get("new", 0)
-    measured[
-        "the findings the scan of the release of 0.0.118 holds and the scan of "
+        "the findings the scan of the release of 0.0.120 holds and the scan of "
         "the release of 0.0.119 does not hold"
-    ] = (scans["0.0.119"].get("printed_findings_delta") or {}).get("gone", 0)
+    ] = (scans["0.0.120"].get("printed_findings_delta") or {}).get("new", 0)
+    measured[
+        "the findings the scan of the release of 0.0.119 holds and the scan of "
+        "the release of 0.0.120 does not hold"
+    ] = (scans["0.0.120"].get("printed_findings_delta") or {}).get("gone", 0)
     measured["the printed findings of the scan before the change"] = delta.get(
         "printed_before", 0
     )
@@ -1381,6 +1381,14 @@ def measurements() -> dict[str, int]:
     measured["the blind spots the reasons of the review name"] = review[
         "distinct_tool_gaps"
     ]
+    measured[
+        "the clusters of the family TAINT-INDEX that the review judged to be "
+        "false positives"
+    ] = review["false_clusters_by_rule"]["TAINT-INDEX"]
+    measured[
+        "the clusters of the family INDEX-OOB that the review judged to be "
+        "false positives"
+    ] = review["false_clusters_by_rule"]["INDEX-OOB"]
     measured["the actionable findings of the static analyzer of the round"] = (
         round_["tools"]["riantr/moonbit_static_analysis"]["actionable"]
     )
@@ -2720,17 +2728,29 @@ CLAIMS: list[tuple[str, str, str]] = [
     ),
     (
         "AGENTS.md",
-        "the findings the scan of the release of 0.0.119 holds and the scan of "
-        "the release of 0.0.118 does not hold",
-        r"holds \*\*(\d+)\*\* findings that the scan of the release of 0\.0\.118 "
+        "the findings the scan of the release of 0.0.120 holds and the scan of "
+        "the release of 0.0.119 does not hold",
+        r"holds \*\*(\d+)\*\* findings that the scan of the release of 0\.0\.119 "
         r"does not hold",
     ),
     (
         "AGENTS.md",
-        "the findings the scan of the release of 0.0.118 holds and the scan of "
-        "the release of 0.0.119 does not hold",
-        r"\*\*(\d+)\*\* findings that the scan of the release of 0\.0\.118 holds "
-        r"and the scan of the release of 0\.0\.119 does not hold",
+        "the findings the scan of the release of 0.0.119 holds and the scan of "
+        "the release of 0.0.120 does not hold",
+        r"\*\*(\d+)\*\* findings that the scan of the release of 0\.0\.119 holds "
+        r"and the scan of the release of 0\.0\.120 does not hold",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters of the family TAINT-INDEX that the review judged to be "
+        "false positives",
+        r"`TAINT-INDEX` with \*\*(\d+)\*\* clusters",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters of the family INDEX-OOB that the review judged to be "
+        "false positives",
+        r"`INDEX-OOB` with \*\*(\d+)\*\*",
     ),
     (
         "AGENTS.md",
