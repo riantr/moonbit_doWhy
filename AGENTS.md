@@ -2310,7 +2310,10 @@ README makes, so they are tracked in the repository:
   measurements of the round are committed with the repository, in the file
   `_verify/qa_round.json`, and the script `_verify/qa_round_report.py` writes
   them from the reports of the four analyzers and from the verdicts of the
-  review.
+  review. The script has a `--falsify` mode that proves that every reader of
+  it refuses a report that it cannot read: each reader is run against a tree
+  that holds no report, and the reader has to refuse it with the message it
+  names.
   The static analyzer holds **0** actionable findings, the guard analyzer holds
   **0** findings and the taint analyzer holds **0** findings: none of the
   three has a finding of the tree. The dynamic analyzer holds **1255**

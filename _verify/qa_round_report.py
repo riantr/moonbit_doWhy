@@ -31,11 +31,18 @@ and the scan of the same build WITHOUT them, and writes the difference, so
 that the number of the false positives that the repairs removed is a
 measurement and not a claim.
 
+The script has a `--falsify` mode that proves that every reader of it
+refuses a report that it cannot read: each reader is run against a tree that
+holds no report, and the reader has to refuse it with the message it names.
+A reader that measured a report that is not there would write numbers that
+are not the numbers of the round, and the artefact would carry them.
+
 Usage:
     python _verify/qa_round_report.py --run <the directory of the reports> \
         --verdicts <the directory of the verdicts> \
         --local-lunaflow <the scan of the local build with the repairs> \
         --local-lunaflow-base <the scan of the local build without them>
+    python _verify/qa_round_report.py --falsify
 """
 
 from __future__ import annotations
@@ -73,7 +80,12 @@ def values_of(line: str) -> dict:
 
 def static_analysis(run: Path) -> dict:
     """The measurements of the static analyzer."""
-    report = read(run / "riantr_moonbit_static_analysis_latest.out.txt")
+    path = run / "riantr_moonbit_static_analysis_latest.out.txt"
+    if not path.exists():
+        raise SystemExit(
+            "the report of the static analyzer is missing: %s" % path
+        )
+    report = read(path)
     summary = {}
     for line in report.splitlines():
         if line.startswith("SUMMARY\t"):
@@ -148,7 +160,10 @@ def tool_side_fixes(with_repairs: Path, without_repairs: Path) -> dict:
 
 def lunashield(run: Path) -> dict:
     """The measurements of the guard analyzer."""
-    report = json.loads(read(run / "lunashield" / "findings.json"))
+    path = run / "lunashield" / "findings.json"
+    if not path.exists():
+        raise SystemExit("the report of the guard analyzer is missing: %s" % path)
+    report = json.loads(read(path))
     return {
         "command": "moonx riantr/LunaShield@latest --format json,markdown <the path of the tree>",
         "version": report["version"],
@@ -161,7 +176,10 @@ def lunashield(run: Path) -> dict:
 
 def lunasanitizer(run: Path) -> dict:
     """The measurements of the taint analyzer."""
-    report = read(run / "riantr_LunaSanitizer_latest.out.txt")
+    path = run / "riantr_LunaSanitizer_latest.out.txt"
+    if not path.exists():
+        raise SystemExit("the report of the taint analyzer is missing: %s" % path)
+    report = read(path)
     scanned = 0
     parsed = 0
     errors = 0
@@ -229,10 +247,100 @@ def triage(verdicts: Path, measured_on: str) -> dict:
     }
 
 
+def falsify() -> int:
+    """Prove that every reader of the script refuses a report it cannot read.
+
+    Every reader is run against a tree that holds no report, and the reader
+    has to refuse it with the message it names.  A reader that measured a
+    report that is not there would write numbers that are not the numbers of
+    the round, and the artefact of the repository would carry them.
+    """
+    import tempfile
+
+    cases = []
+    with tempfile.TemporaryDirectory() as directory:
+        base = Path(directory)
+        run = base / "run"
+        (run / "lunaflow").mkdir(parents=True)
+        (run / "lunashield").mkdir(parents=True)
+        cases.append(
+            (
+                "the report of the static analyzer is missing",
+                lambda: static_analysis(run),
+                "the report of the static analyzer is missing",
+            )
+        )
+        cases.append(
+            (
+                "the scan of the dynamic analyzer holds no summary",
+                lambda: lunaflow_scan(run / "lunaflow"),
+                "holds no summary",
+            )
+        )
+        cases.append(
+            (
+                "the report of the guard analyzer is missing",
+                lambda: lunashield(run),
+                "the report of the guard analyzer is missing",
+            )
+        )
+        cases.append(
+            (
+                "the report of the taint analyzer is missing",
+                lambda: lunasanitizer(run),
+                "the report of the taint analyzer is missing",
+            )
+        )
+        verdicts = base / "verdicts"
+        verdicts.mkdir()
+        (verdicts / "slice-1.json").write_text(
+            json.dumps({"clusters": [{"file": "a", "rule": "b", "count": 1}]}),
+            encoding="utf-8",
+        )
+        (verdicts / "verdict-1.json").write_text(
+            json.dumps({"verdicts": []}), encoding="utf-8"
+        )
+        cases.append(
+            (
+                "the slice and its verdicts disagree",
+                lambda: triage(verdicts, "0.0.0"),
+                "holds 1 clusters and its verdicts hold 0",
+            )
+        )
+
+        green = []
+        for name, call, expected in cases:
+            try:
+                call()
+            except SystemExit as error:
+                if expected in str(error):
+                    print("RED  %s" % name)
+                    continue
+                print("GREEN %s" % name)
+                print("      it refused with another message: %s" % error)
+                green.append(name)
+                continue
+            except Exception as error:  # noqa: BLE001
+                print("GREEN %s" % name)
+                print("      it raised %s" % type(error).__name__)
+                green.append(name)
+                continue
+            print("GREEN %s" % name)
+            print("      it measured a report that is not there")
+            green.append(name)
+        if green:
+            print(
+                "--- %d check(s) stayed green: %s" % (len(green), ", ".join(green))
+            )
+            return 1
+        print("the script refuses every report that it cannot read")
+        return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", required=True, help="the directory of the reports")
-    parser.add_argument("--verdicts", required=True, help="the directory of the verdicts")
+    parser.add_argument("--run", help="the directory of the reports")
+    parser.add_argument("--verdicts", help="the directory of the verdicts")
     parser.add_argument(
         "--triage-release",
         default="",
@@ -248,12 +356,26 @@ def main() -> int:
         help="the scan of the same build without the repairs of the round",
     )
     parser.add_argument(
+        "--falsify",
+        action="store_true",
+        help="prove that every reader of the script refuses a report that it "
+        "cannot read, to show that the script does not measure a report it "
+        "cannot read",
+    )
+    parser.add_argument(
         "--true-positives",
         help="a JSON file that holds the list of the defects of the port that "
         "the review found, with the measurement of the port before and after "
         "the repair",
     )
     arguments = parser.parse_args()
+    if arguments.falsify:
+        return falsify()
+    if not arguments.run or not arguments.verdicts:
+        raise SystemExit(
+            "the run of the script needs the directory of the reports and the "
+            "directory of the verdicts"
+        )
     run = Path(arguments.run)
     verdicts = Path(arguments.verdicts)
     true_positives = []
