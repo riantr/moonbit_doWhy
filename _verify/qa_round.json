@@ -3,6 +3,52 @@
  "tool_side_fixes": {
   "riantr/LunaFlow": {
    "analyser": "the local build of the dynamic analyser of the registry",
+   "merged": {
+    "base_commit": "726bc5e38119acd3de84ccf3e5626e617d7d0a01",
+    "by_rule": {
+     "BUDGET-EXCEEDED": 153,
+     "DIVISION-BY-ZERO": 4,
+     "INDEX-OOB": 508,
+     "INFINITE-LOOP": 1,
+     "INTEGER-OVERFLOW": 121,
+     "NONE-DEREF": 1,
+     "RANGE-VIOLATION": 21,
+     "TAINT-INDEX": 386,
+     "TAINT-INDEX-RANGE": 34,
+     "UNREACHABLE": 1,
+     "UNSUPPORTED": 101
+    },
+    "files": 229,
+    "findings": 1331,
+    "functions": 3643,
+    "measured_on": "0.0.121",
+    "statements": 26378,
+    "tests": 481,
+    "unsupported_statements": 77
+   },
+   "published": {
+    "by_rule": {
+     "BUDGET-EXCEEDED": 153,
+     "DIVISION-BY-ZERO": 6,
+     "INDEX-OOB": 510,
+     "INFINITE-LOOP": 6,
+     "INTEGER-OVERFLOW": 120,
+     "NONE-DEREF": 1,
+     "RANGE-VIOLATION": 21,
+     "TAINT-INDEX": 387,
+     "TAINT-INDEX-RANGE": 34,
+     "UNREACHABLE": 1,
+     "UNSUPPORTED": 101
+    },
+    "command": "moonx riantr/LunaFlow@latest --funnel --metrics <the path of the tree>",
+    "files": 229,
+    "findings": 1340,
+    "functions": 3643,
+    "measured_on": "0.0.121",
+    "statements": 26378,
+    "unsupported_statements": 79,
+    "version": "0.1.45"
+   },
    "removed": {
     "DIVISION-BY-ZERO": 2,
     "INDEX-OOB": 2,
@@ -71,7 +117,8 @@
    "findings": 1255,
    "functions": 3643,
    "statements": 25666,
-   "unsupported_statements": 450
+   "unsupported_statements": 450,
+   "version": "0.1.44"
   },
   "riantr/LunaSanitizer": {
    "command": "moonx riantr/LunaSanitizer@latest --json <the path of the tree>",

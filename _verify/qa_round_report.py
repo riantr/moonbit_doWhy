@@ -37,11 +37,19 @@ holds no report, and the reader has to refuse it with the message it names.
 A reader that measured a report that is not there would write numbers that
 are not the numbers of the round, and the artefact would carry them.
 
+The follow-up of the round measures the same tree with the PUBLISHED version
+of the dynamic analyser and with the LOCAL build that carries the repair of
+the round and the work that the analyser has in flight, and the script writes
+both of them into the artefact, so that a reader of the documents knows
+which version of the analyser holds which number of the findings.
+
 Usage:
     python _verify/qa_round_report.py --run <the directory of the reports> \
         --verdicts <the directory of the verdicts> \
         --local-lunaflow <the scan of the local build with the repairs> \
-        --local-lunaflow-base <the scan of the local build without them>
+        --local-lunaflow-base <the scan of the local build without them> \
+        --release <the release whose tree the round read> \
+        --lunaflow-version <the version of the dynamic analyser of the round>
     python _verify/qa_round_report.py --falsify
 """
 
@@ -130,12 +138,43 @@ def lunaflow_scan(run: Path) -> dict:
     }
 
 
-def lunaflow(run: Path) -> dict:
+def lunaflow(run: Path, version: str) -> dict:
     """The measurements of the released dynamic analyzer."""
     measured = lunaflow_scan(run / "lunaflow")
     measured["command"] = (
         "moonx riantr/LunaFlow@latest --funnel --metrics <the path of the tree>"
     )
+    measured["version"] = version
+    return measured
+
+
+def published_scan(run: Path, version: str, tree: str) -> dict:
+    """The measurements of the published analyzer on the tree of a release.
+
+    A published version of the analyzer is what a reader of the registry
+    runs, so the number of the findings it holds is the number that the
+    reader sees, and the version is pinned in the artefact.
+    """
+    measured = lunaflow_scan(run)
+    measured["command"] = (
+        "moonx riantr/LunaFlow@latest --funnel --metrics <the path of the tree>"
+    )
+    measured["version"] = version
+    measured["measured_on"] = tree
+    return measured
+
+
+def merged_scan(run: Path, base: str, tests: int, tree: str) -> dict:
+    """The measurements of the local build that carries the repair.
+
+    The build is the tree of the analyser with the repair of the round and
+    the work that the analyser has in flight, so that the repair is
+    measured on top of the work that is in flight and not only beside it.
+    """
+    measured = lunaflow_scan(run)
+    measured["base_commit"] = base
+    measured["tests"] = tests
+    measured["measured_on"] = tree
     return measured
 
 
@@ -279,6 +318,13 @@ def falsify() -> int:
         )
         cases.append(
             (
+                "the scan of the published analyzer holds no summary",
+                lambda: published_scan(run / "published", "0.0.0", "0.0.0"),
+                "holds no summary",
+            )
+        )
+        cases.append(
+            (
                 "the report of the guard analyzer is missing",
                 lambda: lunashield(run),
                 "the report of the guard analyzer is missing",
@@ -356,6 +402,52 @@ def main() -> int:
         help="the scan of the same build without the repairs of the round",
     )
     parser.add_argument(
+        "--release",
+        default="",
+        help="the release whose tree the round of the analyzers read; the "
+        "default is the version of the manifest of the repository",
+    )
+    parser.add_argument(
+        "--lunaflow-version",
+        default="",
+        help="the version of the dynamic analyzer that read the tree of the "
+        "round, so that the number of its findings is pinned to it",
+    )
+    parser.add_argument(
+        "--published-lunaflow",
+        help="the scan of the published version of the dynamic analyzer",
+    )
+    parser.add_argument(
+        "--published-version",
+        default="",
+        help="the version of the published dynamic analyzer of the scan",
+    )
+    parser.add_argument(
+        "--published-tree",
+        default="",
+        help="the release whose tree the published analyzer read",
+    )
+    parser.add_argument(
+        "--merged-lunaflow",
+        help="the scan of the local build that carries the repair of the "
+        "round and the work that the analyzer has in flight",
+    )
+    parser.add_argument(
+        "--merged-base",
+        default="",
+        help="the commit of the analyzer the local build starts from",
+    )
+    parser.add_argument(
+        "--merged-tests",
+        default="",
+        help="the number of the tests of the local build of the analyzer",
+    )
+    parser.add_argument(
+        "--merged-tree",
+        default="",
+        help="the release whose tree the local build read",
+    )
+    parser.add_argument(
         "--falsify",
         action="store_true",
         help="prove that every reader of the script refuses a report that it "
@@ -391,11 +483,14 @@ def main() -> int:
     review["true_positives_found_after_the_review"] = (
         len(true_positives) - review["by_verdict"]["TRUE"]
     )
+    release = arguments.release
+    if not release:
+        release = read(ROOT / "moon.mod").split('version = "')[1].split('"')[0]
     measurements = {
-        "release": read(ROOT / "moon.mod").split('version = "')[1].split('"')[0],
+        "release": release,
         "tools": {
             "riantr/moonbit_static_analysis": static_analysis(run),
-            "riantr/LunaFlow": lunaflow(run),
+            "riantr/LunaFlow": lunaflow(run, arguments.lunaflow_version),
             "riantr/LunaShield": lunashield(run),
             "riantr/LunaSanitizer": lunasanitizer(run),
         },
@@ -403,11 +498,23 @@ def main() -> int:
         "true_positives": true_positives,
     }
     if arguments.local_lunaflow and arguments.local_lunaflow_base:
-        measurements["tool_side_fixes"] = {
-            "riantr/LunaFlow": tool_side_fixes(
-                Path(arguments.local_lunaflow), Path(arguments.local_lunaflow_base)
+        fixes = tool_side_fixes(
+            Path(arguments.local_lunaflow), Path(arguments.local_lunaflow_base)
+        )
+        if arguments.published_lunaflow and arguments.published_version:
+            fixes["published"] = published_scan(
+                Path(arguments.published_lunaflow),
+                arguments.published_version,
+                arguments.published_tree,
             )
-        }
+        if arguments.merged_lunaflow and arguments.merged_base:
+            fixes["merged"] = merged_scan(
+                Path(arguments.merged_lunaflow),
+                arguments.merged_base,
+                int(arguments.merged_tests or 0),
+                arguments.merged_tree,
+            )
+        measurements["tool_side_fixes"] = {"riantr/LunaFlow": fixes}
     with io.open(ARTEFACT, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(measurements, indent=1, sort_keys=True))
         handle.write("\n")

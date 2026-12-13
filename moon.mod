@@ -1,6 +1,6 @@
 name = "riantr/moonbit_dowhy"
 
-version = "0.0.121"
+version = "0.0.122"
 
 readme = "README.mbt.md"
 

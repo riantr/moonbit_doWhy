@@ -1426,6 +1426,37 @@ def measurements() -> dict[str, int]:
             "the findings of the family %s without the repairs of the analyzer"
             % family
         ] = repairs["without_the_repairs"]["by_rule"][family]
+    # The follow-up of the round: the version of the analyzer that read the
+    # tree of the round, the number of the findings that the published
+    # version of the analyzer holds, and the number of the findings and of
+    # the tests that the local build with the repair holds.
+    measured["the version of the analyzer of the round"] = flow["version"]
+    # The release that the round read is bound to the document, so that a
+    # rerun of the collector that forgets the flag `--release` writes another
+    # release into the artefact and the check goes red.
+    measured["the release that the round of the analyzers read"] = round_["release"]
+    published = repairs["published"]
+    merged = repairs["merged"]
+    measured["the version of the published analyzer"] = published["version"]
+    measured[
+        "the findings of the published analyzer on the tree of the release of "
+        "0.0.121"
+    ] = published["findings"]
+    for family in ("INFINITE-LOOP", "DIVISION-BY-ZERO"):
+        measured[
+            "the findings of the family %s of the published analyzer" % family
+        ] = published["by_rule"][family]
+        measured[
+            "the findings of the family %s with the repair and the work in "
+            "flight" % family
+        ] = merged["by_rule"][family]
+    measured[
+        "the findings of the tree with the repair and the work in flight"
+    ] = merged["findings"]
+    measured["the tests of the local build of the analyzer"] = merged["tests"]
+    measured["the commit of the analyzer of the merged build"] = merged[
+        "base_commit"
+    ][:7]
     return measured
 
 
@@ -2630,7 +2661,8 @@ CLAIMS: list[tuple[str, str, str]] = [
     (
         "AGENTS.md",
         "the findings the dynamic analyzer holds on the tree of the release",
-        r"dynamic analyzer holds \*\*(\d+)\*\* findings on the tree of this release",
+        r"dynamic analyzer, the version \*\*[0-9.]+\*\* of it, holds "
+        r"\*\*(\d+)\*\* findings on the tree of this release",
     ),
     (
         "AGENTS.md",
@@ -2773,6 +2805,68 @@ CLAIMS: list[tuple[str, str, str]] = [
         "the findings of the family DIVISION-BY-ZERO without the repairs of the analyzer",
         r"the findings of the family `DIVISION-BY-ZERO` are \*\*\d+\*\* with the repairs "
         r"and \*\*(\d+)\*\* without them",
+    ),
+    (
+        "AGENTS.md",
+        "the version of the analyzer of the round",
+        r"the version \*\*([0-9.]+)\*\* of it, holds",
+    ),
+    (
+        "AGENTS.md",
+        "the version of the published analyzer",
+        r"the published version \*\*([0-9.]+)\*\* of the analyzer",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the published analyzer on the tree of the release of 0.0.121",
+        r"the published analyzer holds \*\*(\d+)\*\* findings on that tree",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP of the published analyzer",
+        r"the published analyzer holds \*\*\d+\*\* findings on that tree, "
+        r"\*\*(\d+)\*\* of them of the family `INFINITE-LOOP`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO of the published analyzer",
+        r"the published analyzer holds \*\*\d+\*\* findings on that tree, "
+        r"\*\*\d+\*\* of them of the family `INFINITE-LOOP` and "
+        r"\*\*(\d+)\*\* of them of the family `DIVISION-BY-ZERO`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the tree with the repair and the work in flight",
+        r"the local build that carries the repair holds \*\*(\d+)\*\* findings "
+        r"on the same tree",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP with the repair and the work in flight",
+        r"the local build that carries the repair holds \*\*\d+\*\* findings "
+        r"on the same tree, \*\*(\d+)\*\* of them of the family `INFINITE-LOOP`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO with the repair and the work in flight",
+        r"the local build that carries the repair holds \*\*\d+\*\* findings "
+        r"on the same tree, \*\*\d+\*\* of them of the family `INFINITE-LOOP` "
+        r"and \*\*(\d+)\*\* of them of the family `DIVISION-BY-ZERO`",
+    ),
+    (
+        "AGENTS.md",
+        "the tests of the local build of the analyzer",
+        r"its \*\*(\d+)\*\* tests pass",
+    ),
+    (
+        "AGENTS.md",
+        "the commit of the analyzer of the merged build",
+        r"the commit \*\*([0-9a-f]+)\*\* of the analyzer",
+    ),
+    (
+        "AGENTS.md",
+        "the release that the round of the analyzers read",
+        r"MEASURED on the release of (0\.0\.120): the four analyzers of the registry",
     ),
 ]
 
