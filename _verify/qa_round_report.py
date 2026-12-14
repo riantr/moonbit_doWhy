@@ -325,6 +325,14 @@ def falsify() -> int:
         )
         cases.append(
             (
+                "the scan of the published analyzer before the repair holds no "
+                "summary",
+                lambda: published_scan(run / "published_before", "0.0.0", "0.0.0"),
+                "holds no summary",
+            )
+        )
+        cases.append(
+            (
                 "the report of the guard analyzer is missing",
                 lambda: lunashield(run),
                 "the report of the guard analyzer is missing",
@@ -423,6 +431,23 @@ def main() -> int:
         help="the version of the published dynamic analyzer of the scan",
     )
     parser.add_argument(
+        "--published-lunaflow-before",
+        help="the scan of the published version of the dynamic analyzer that "
+        "came before the version that carries the repair",
+    )
+    parser.add_argument(
+        "--published-version-before",
+        default="",
+        help="the version of the published dynamic analyzer of the scan "
+        "before the repair was published",
+    )
+    parser.add_argument(
+        "--published-tree-before",
+        default="",
+        help="the release whose tree the published analyzer read before the "
+        "repair was published",
+    )
+    parser.add_argument(
         "--published-tree",
         default="",
         help="the release whose tree the published analyzer read",
@@ -506,6 +531,12 @@ def main() -> int:
                 Path(arguments.published_lunaflow),
                 arguments.published_version,
                 arguments.published_tree,
+            )
+        if arguments.published_lunaflow_before and arguments.published_version_before:
+            fixes["published_before"] = published_scan(
+                Path(arguments.published_lunaflow_before),
+                arguments.published_version_before,
+                arguments.published_tree_before,
             )
         if arguments.merged_lunaflow and arguments.merged_base:
             fixes["merged"] = merged_scan(

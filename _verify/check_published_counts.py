@@ -1436,11 +1436,13 @@ def measurements() -> dict[str, int]:
     # release into the artefact and the check goes red.
     measured["the release that the round of the analyzers read"] = round_["release"]
     published = repairs["published"]
+    before = repairs["published_before"]
     merged = repairs["merged"]
     measured["the version of the published analyzer"] = published["version"]
+    measured["the tree the published analyzer read"] = published["measured_on"]
     measured[
         "the findings of the published analyzer on the tree of the release of "
-        "0.0.121"
+        "0.0.122"
     ] = published["findings"]
     for family in ("INFINITE-LOOP", "DIVISION-BY-ZERO"):
         measured[
@@ -1450,6 +1452,22 @@ def measurements() -> dict[str, int]:
             "the findings of the family %s with the repair and the work in "
             "flight" % family
         ] = merged["by_rule"][family]
+    # The version of the analyzer that came before the repair was published.
+    measured["the version of the published analyzer before the repair"] = before[
+        "version"
+    ]
+    measured["the tree the published analyzer before the repair read"] = before[
+        "measured_on"
+    ]
+    measured[
+        "the findings of the published analyzer before the repair on the tree "
+        "of the release of 0.0.121"
+    ] = before["findings"]
+    for family in ("INFINITE-LOOP", "DIVISION-BY-ZERO"):
+        measured[
+            "the findings of the family %s of the published analyzer before "
+            "the repair" % family
+        ] = before["by_rule"][family]
     measured[
         "the findings of the tree with the repair and the work in flight"
     ] = merged["findings"]
@@ -2818,8 +2836,13 @@ CLAIMS: list[tuple[str, str, str]] = [
     ),
     (
         "AGENTS.md",
-        "the findings of the published analyzer on the tree of the release of 0.0.121",
+        "the findings of the published analyzer on the tree of the release of 0.0.122",
         r"the published analyzer holds \*\*(\d+)\*\* findings on that tree",
+    ),
+    (
+        "AGENTS.md",
+        "the tree the published analyzer read",
+        r"MEASURED on the tree of the release of (0\.0\.\d+) with the published version",
     ),
     (
         "AGENTS.md",
@@ -2831,6 +2854,41 @@ CLAIMS: list[tuple[str, str, str]] = [
         "AGENTS.md",
         "the findings of the family DIVISION-BY-ZERO of the published analyzer",
         r"the published analyzer holds \*\*\d+\*\* findings on that tree, "
+        r"\*\*\d+\*\* of them of the family `INFINITE-LOOP` and "
+        r"\*\*(\d+)\*\* of them of the family `DIVISION-BY-ZERO`",
+    ),
+    (
+        "AGENTS.md",
+        "the version of the published analyzer before the repair",
+        r"the version \*\*([0-9.]+)\*\* before it",
+    ),
+    (
+        "AGENTS.md",
+        "the tree the published analyzer before the repair read",
+        r"the published version \*\*[0-9.]+\*\* before it holds \*\*\d+\*\* "
+        r"findings on the tree of the release of (0\.0\.\d+)",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the published analyzer before the repair on the tree "
+        "of the release of 0.0.121",
+        r"the published version \*\*[0-9.]+\*\* before it holds "
+        r"\*\*(\d+)\*\* findings on the tree of the release of",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP of the published analyzer before "
+        "the repair",
+        r"the published version \*\*[0-9.]+\*\* before it holds "
+        r"\*\*\d+\*\* findings on the tree of the release of \d+\.\d+\.\d+, "
+        r"\*\*(\d+)\*\* of them of the family `INFINITE-LOOP`",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO of the published analyzer before "
+        "the repair",
+        r"the published version \*\*[0-9.]+\*\* before it holds "
+        r"\*\*\d+\*\* findings on the tree of the release of \d+\.\d+\.\d+, "
         r"\*\*\d+\*\* of them of the family `INFINITE-LOOP` and "
         r"\*\*(\d+)\*\* of them of the family `DIVISION-BY-ZERO`",
     ),

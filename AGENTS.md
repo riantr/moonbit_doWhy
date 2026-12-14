@@ -2359,16 +2359,21 @@ README makes, so they are tracked in the repository:
   **1340** without them, the findings of the family `INFINITE-LOOP` are **1**
   with the repairs and **6** without them, and the findings of the family
   `DIVISION-BY-ZERO` are **4** with the repairs and **6** without them.
-  MEASURED on the tree of the release of 0.0.121 with the published version
-  **0.1.45** of the analyzer: the published analyzer holds **1340** findings
-  on that tree, **6** of them of the family `INFINITE-LOOP` and **6** of them
-  of the family `DIVISION-BY-ZERO`, so the two blind spots are still in that
-  published version. MEASURED with the local build that carries the repair
-  of the round and the work that the analyzer has in flight, the commit
-  **726bc5e** of the analyzer: its **481** tests pass and the local build
-  that carries the repair holds **1331** findings on the same tree, **1** of
-  them of the family `INFINITE-LOOP` and **4** of them of the family
-  `DIVISION-BY-ZERO`.
+  MEASURED with the local build that carries the repair of the round and the
+  work that the analyzer has in flight, the commit **726bc5e** of the
+  analyzer: its **481** tests pass and the local build that carries the
+  repair holds **1331** findings on the same tree, **1** of them of the
+  family `INFINITE-LOOP` and **4** of them of the family `DIVISION-BY-ZERO`.
+  The repair is published with the version **0.1.46** of the analyzer, and
+  the version **0.1.45** before it does not carry it: the published version
+  **0.1.45** before it holds **1340** findings on the tree of the release of
+  0.0.121, **6** of them of the family `INFINITE-LOOP` and **6** of them of
+  the family `DIVISION-BY-ZERO`. MEASURED on the tree of the release of
+  0.0.122 with the published version **0.1.46** of the analyzer: the
+  published analyzer holds **1331** findings on that tree, **1** of them of
+  the family `INFINITE-LOOP` and **4** of them of the family
+  `DIVISION-BY-ZERO`, so the two blind spots are gone in that published
+  version.
 - **The nearest neighbour estimators of the port refuse a number of neighbours
   below one, the way scikit-learn refuses it and the way the upstream raises
   its error.** The upstream builds its nearest neighbour estimators with
