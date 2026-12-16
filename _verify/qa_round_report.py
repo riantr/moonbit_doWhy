@@ -7,7 +7,10 @@ The four analyzers of the registry read the tree without touching it:
     moonx riantr/LunaShield@latest --format json,markdown <the path of the tree>
     moonx riantr/LunaSanitizer@latest --json <the path of the tree>
 
-None of them can exit non-zero, so a caller has to read the report and not the
+The exit code of the guard analyzer is a gate and not a count: it exits 0 when
+the scan is clean, 1 when a finding is at or above the threshold of `--fail-on`
+(high by default), and 2 on a usage error.  The static analyzer and the dynamic
+analyzer cannot exit non-zero, so a caller has to read the report and not the
 exit code.  The script reads the four reports and the verdicts of the review
 of the findings, and writes the measurements into the file
 `_verify/qa_round.json`.  The checker `_verify/check_published_counts.py`
@@ -43,13 +46,24 @@ the round and the work that the analyser has in flight, and the script writes
 both of them into the artefact, so that a reader of the documents knows
 which version of the analyser holds which number of the findings.
 
+The round of the guard analyzer reads the tree of one release with the
+published guard analyzer in its default mode and in its two taint modes, and
+it measures a positive control of every rule of the two languages of the port,
+a taint control whose sink argument is bound to no source, and the parse
+warnings of a broken file.  The flag `--guard-run` is the directory of those
+nine reports, and the script writes them under the key `guard_round`.  The
+taint mode of a scan is read from its markdown report, because the JSON
+report of a scan without a finding is the same bytes in every mode.
+
 Usage:
     python _verify/qa_round_report.py --run <the directory of the reports> \
         --verdicts <the directory of the verdicts> \
         --local-lunaflow <the scan of the local build with the repairs> \
         --local-lunaflow-base <the scan of the local build without them> \
         --release <the release whose tree the round read> \
-        --lunaflow-version <the version of the dynamic analyser of the round>
+        --lunaflow-version <the version of the dynamic analyser of the round> \
+        --guard-run <the directory of the reports of the guard round> \
+        --guard-tree <the release whose tree the guard round read>
     python _verify/qa_round_report.py --falsify
 """
 
@@ -241,6 +255,64 @@ def lunasanitizer(run: Path) -> dict:
     }
 
 
+GUARD_RUNS = (
+    "default",
+    "taint_report",
+    "taint_strict",
+    "positive_moonbit",
+    "positive_python",
+    "taint_control_off",
+    "taint_control_report",
+    "taint_control_strict",
+    "broken",
+)
+
+
+def guard_scan(run: Path) -> dict:
+    """The measurements of one scan of the guard analyzer."""
+    path = run / "lunashield" / "findings.json"
+    if not path.exists():
+        raise SystemExit(
+            "the report of the guard analyzer of the round is missing: %s" % path
+        )
+    report = json.loads(read(path))
+    mode = ""
+    markdown = run / "lunashield" / "findings.md"
+    if markdown.exists():
+        found = re.search(r"\|\s*Taint mode\s*\|\s*([a-z]+)\s*\|", read(markdown))
+        if found:
+            mode = found.group(1)
+    rules = {finding["rule_id"] for finding in report["findings"]}
+    low = sum(
+        1 for finding in report["findings"] if finding.get("confidence") == "low"
+    )
+    return {
+        "version": report["version"],
+        "taint_mode": mode,
+        "files_scanned": report["stats"]["files_scanned"],
+        "files_skipped": report["stats"]["files_skipped"],
+        "raw_hits": report["stats"]["raw_hits"],
+        "findings": len(report["findings"]),
+        "rules": len(rules),
+        "low_confidence": low,
+        "warnings": len(report["warnings"]),
+    }
+
+
+def guard_round(run: Path, tree: str) -> dict:
+    """The measurements of the round of the guard analyzer.
+
+    The round reads the tree of `tree` in the default mode and in the two
+    taint modes, and it measures a positive control of the rules of the two
+    languages of the port, a taint control whose sink argument is bound to no
+    source, and the parse warnings of a broken file.
+    """
+    measured = {"tree": tree}
+    for name in GUARD_RUNS:
+        measured[name] = guard_scan(run / name)
+    return measured
+
+
 def triage(verdicts: Path, measured_on: str) -> dict:
     """The verdict of the review of the findings."""
     clusters = 0
@@ -343,6 +415,13 @@ def falsify() -> int:
                 "the report of the taint analyzer is missing",
                 lambda: lunasanitizer(run),
                 "the report of the taint analyzer is missing",
+            )
+        )
+        cases.append(
+            (
+                "the report of the guard analyzer of the round is missing",
+                lambda: guard_round(run, "0.0.0"),
+                "the report of the guard analyzer of the round is missing",
             )
         )
         verdicts = base / "verdicts"
@@ -473,6 +552,15 @@ def main() -> int:
         help="the release whose tree the local build read",
     )
     parser.add_argument(
+        "--guard-run",
+        help="the directory of the reports of the round of the guard analyzer",
+    )
+    parser.add_argument(
+        "--guard-tree",
+        default="",
+        help="the release whose tree the round of the guard analyzer read",
+    )
+    parser.add_argument(
         "--falsify",
         action="store_true",
         help="prove that every reader of the script refuses a report that it "
@@ -546,6 +634,10 @@ def main() -> int:
                 arguments.merged_tree,
             )
         measurements["tool_side_fixes"] = {"riantr/LunaFlow": fixes}
+    if arguments.guard_run:
+        measurements["guard_round"] = guard_round(
+            Path(arguments.guard_run), arguments.guard_tree
+        )
     with io.open(ARTEFACT, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(measurements, indent=1, sort_keys=True))
         handle.write("\n")

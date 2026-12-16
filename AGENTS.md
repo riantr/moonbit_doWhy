@@ -2374,6 +2374,29 @@ README makes, so they are tracked in the repository:
   the family `INFINITE-LOOP` and **4** of them of the family
   `DIVISION-BY-ZERO`, so the two blind spots are gone in that published
   version.
+- **The guard analyzer reads the tree of the release of 0.0.123, and the
+  round of the guard analyzer holds no finding.** The version that read the
+  tree is the published version **0.4.15** of the guard analyzer. MEASURED
+  with `moonx riantr/LunaShield@latest --format json,markdown <the path of
+  the tree>`: the scan discovers **500** files of the tree, reads **421** of them
+  and skips **79**, and reports **0** raw hits, **0** parse warnings and no
+  finding. The taint mode report reports **0** findings and the taint mode
+  strict reports **0** findings on the same tree, with the same files read
+  and skipped. The skipped files hold neither a `.mbt` file nor a `.py` file,
+  so every source file of the tree is read by the scan.
+  The round is a measurement and not a blind scan: a positive control feeds
+  the analyzer the positive fixture of every rule of the two languages of the
+  port, and the positive control fires **11** MoonBit rules and **11** Python
+  rules, one finding per rule. A taint control feeds the analyzer a sink
+  whose argument is bound to no source: the control holds **2** findings in
+  the mode off, **2** findings in the mode report whose confidence is low and
+  **0** findings in the mode strict. A broken MoonBit file is read with **2**
+  parse warnings, so a parse failure is reported and is not counted as clean.
+  The exit code of the guard analyzer is a gate and not a count: it exits
+  **0** when the scan is clean, **1** when a finding reaches the threshold of
+  `--fail-on` (high by default) and **2** on a usage error, so the collector
+  `_verify/qa_round_report.py` reads the report of the guard analyzer and not
+  its exit code.
 - **The nearest neighbour estimators of the port refuse a number of neighbours
   below one, the way scikit-learn refuses it and the way the upstream raises
   its error.** The upstream builds its nearest neighbour estimators with

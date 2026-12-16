@@ -1,4 +1,106 @@
 {
+ "guard_round": {
+  "broken": {
+   "files_scanned": 1,
+   "files_skipped": 1,
+   "findings": 1,
+   "low_confidence": 0,
+   "raw_hits": 1,
+   "rules": 1,
+   "taint_mode": "off",
+   "version": "0.4.15",
+   "warnings": 2
+  },
+  "default": {
+   "files_scanned": 421,
+   "files_skipped": 79,
+   "findings": 0,
+   "low_confidence": 0,
+   "raw_hits": 0,
+   "rules": 0,
+   "taint_mode": "off",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "positive_moonbit": {
+   "files_scanned": 11,
+   "files_skipped": 1,
+   "findings": 11,
+   "low_confidence": 0,
+   "raw_hits": 11,
+   "rules": 11,
+   "taint_mode": "off",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "positive_python": {
+   "files_scanned": 11,
+   "files_skipped": 0,
+   "findings": 11,
+   "low_confidence": 0,
+   "raw_hits": 11,
+   "rules": 11,
+   "taint_mode": "off",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "taint_control_off": {
+   "files_scanned": 2,
+   "files_skipped": 0,
+   "findings": 2,
+   "low_confidence": 0,
+   "raw_hits": 2,
+   "rules": 2,
+   "taint_mode": "off",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "taint_control_report": {
+   "files_scanned": 2,
+   "files_skipped": 0,
+   "findings": 2,
+   "low_confidence": 2,
+   "raw_hits": 2,
+   "rules": 2,
+   "taint_mode": "report",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "taint_control_strict": {
+   "files_scanned": 2,
+   "files_skipped": 0,
+   "findings": 0,
+   "low_confidence": 0,
+   "raw_hits": 2,
+   "rules": 0,
+   "taint_mode": "strict",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "taint_report": {
+   "files_scanned": 421,
+   "files_skipped": 79,
+   "findings": 0,
+   "low_confidence": 0,
+   "raw_hits": 0,
+   "rules": 0,
+   "taint_mode": "report",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "taint_strict": {
+   "files_scanned": 421,
+   "files_skipped": 79,
+   "findings": 0,
+   "low_confidence": 0,
+   "raw_hits": 0,
+   "rules": 0,
+   "taint_mode": "strict",
+   "version": "0.4.15",
+   "warnings": 0
+  },
+  "tree": "0.0.123"
+ },
  "release": "0.0.120",
  "tool_side_fixes": {
   "riantr/LunaFlow": {

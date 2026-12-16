@@ -1475,6 +1475,54 @@ def measurements() -> dict[str, int]:
     measured["the commit of the analyzer of the merged build"] = merged[
         "base_commit"
     ][:7]
+    # The round of the guard analyzer reads the tree of the release with its
+    # published version and holds no finding; the measurements of its positive
+    # control, its taint control and the parse warnings of a broken file are
+    # bound to the document as well.
+    guard = round_["guard_round"]
+    default = guard["default"]
+    measured["the release the guard analyzer read"] = guard["tree"]
+    measured["the version of the guard analyzer of the round"] = default["version"]
+    measured["the files the guard analyzer discovers of the tree"] = (
+        default["files_scanned"] + default["files_skipped"]
+    )
+    measured["the files the guard analyzer reads of the tree"] = default[
+        "files_scanned"
+    ]
+    measured["the files the guard analyzer skips of the tree"] = default[
+        "files_skipped"
+    ]
+    measured["the raw hits of the guard analyzer of the round"] = default["raw_hits"]
+    measured["the parse warnings of the guard analyzer of the round"] = default[
+        "warnings"
+    ]
+    measured[
+        "the findings of the guard analyzer on the tree in the taint mode report"
+    ] = guard["taint_report"]["findings"]
+    measured[
+        "the findings of the guard analyzer on the tree in the taint mode strict"
+    ] = guard["taint_strict"]["findings"]
+    measured["the rules the positive control of the guard analyzer fires in MoonBit"] = (
+        guard["positive_moonbit"]["rules"]
+    )
+    measured["the rules the positive control of the guard analyzer fires in Python"] = (
+        guard["positive_python"]["rules"]
+    )
+    measured[
+        "the findings of the taint control of the guard analyzer in the mode off"
+    ] = guard["taint_control_off"]["findings"]
+    measured[
+        "the findings of the taint control of the guard analyzer in the mode report"
+    ] = guard["taint_control_report"]["findings"]
+    measured[
+        "the low confidence findings of the taint control of the guard analyzer"
+    ] = guard["taint_control_report"]["low_confidence"]
+    measured[
+        "the findings of the taint control of the guard analyzer in the mode strict"
+    ] = guard["taint_control_strict"]["findings"]
+    measured["the parse warnings of the broken file of the guard analyzer"] = guard[
+        "broken"
+    ]["warnings"]
     return measured
 
 
@@ -2925,6 +2973,87 @@ CLAIMS: list[tuple[str, str, str]] = [
         "AGENTS.md",
         "the release that the round of the analyzers read",
         r"MEASURED on the release of (0\.0\.120): the four analyzers of the registry",
+    ),
+    (
+        "AGENTS.md",
+        "the release the guard analyzer read",
+        r"[Tt]he guard analyzer reads the tree of the release of (0\.0\.\d+), "
+        r"and the round of the guard analyzer holds no finding",
+    ),
+    (
+        "AGENTS.md",
+        "the version of the guard analyzer of the round",
+        r"the published version \*\*([0-9.]+)\*\* of the guard analyzer",
+    ),
+    (
+        "AGENTS.md",
+        "the files the guard analyzer discovers of the tree",
+        r"the scan discovers \*\*(\d+)\*\* files of the tree",
+    ),
+    (
+        "AGENTS.md",
+        "the files the guard analyzer reads of the tree",
+        r"reads \*\*(\d+)\*\* of them and skips \*\*\d+\*\*",
+    ),
+    (
+        "AGENTS.md",
+        "the files the guard analyzer skips of the tree",
+        r"reads \*\*\d+\*\* of them and skips \*\*(\d+)\*\*",
+    ),
+    (
+        "AGENTS.md",
+        "the raw hits of the guard analyzer of the round",
+        r"reports \*\*(\d+)\*\* raw hits, \*\*\d+\*\* parse warnings",
+    ),
+    (
+        "AGENTS.md",
+        "the parse warnings of the guard analyzer of the round",
+        r"reports \*\*\d+\*\* raw hits, \*\*(\d+)\*\* parse warnings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the guard analyzer on the tree in the taint mode report",
+        r"[Tt]he taint mode report reports \*\*(\d+)\*\* findings",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the guard analyzer on the tree in the taint mode strict",
+        r"the taint mode strict reports \*\*(\d+)\*\* findings",
+    ),
+    (
+        "AGENTS.md",
+        "the rules the positive control of the guard analyzer fires in MoonBit",
+        r"the positive control fires \*\*(\d+)\*\* MoonBit rules",
+    ),
+    (
+        "AGENTS.md",
+        "the rules the positive control of the guard analyzer fires in Python",
+        r"and \*\*(\d+)\*\* Python rules, one finding per rule",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the taint control of the guard analyzer in the mode off",
+        r"the control holds \*\*(\d+)\*\* findings in the mode off",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the taint control of the guard analyzer in the mode report",
+        r"findings in the mode off, \*\*(\d+)\*\* findings in the mode report",
+    ),
+    (
+        "AGENTS.md",
+        "the low confidence findings of the taint control of the guard analyzer",
+        r"\*\*(\d+)\*\* findings in the mode report whose confidence is low",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the taint control of the guard analyzer in the mode strict",
+        r"whose confidence is low and \*\*(\d+)\*\* findings in the mode strict",
+    ),
+    (
+        "AGENTS.md",
+        "the parse warnings of the broken file of the guard analyzer",
+        r"A broken MoonBit file is read with \*\*(\d+)\*\* parse warnings",
     ),
 ]
 
