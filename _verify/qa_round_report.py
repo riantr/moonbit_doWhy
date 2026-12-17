@@ -55,6 +55,20 @@ nine reports, and the script writes them under the key `guard_round`.  The
 taint mode of a scan is read from its markdown report, because the JSON
 report of a scan without a finding is the same bytes in every mode.
 
+The round of the dynamic analyzer reads the tree of one release with the
+published dynamic analyzer -- `riantr/LunaFlow` -- and records the counts of
+the scan: the files, the functions and the statements that it reads, the
+findings by scope and by verdict, and the findings of every family.  The
+findings are cut into clusters the way the review of the earlier round cut
+them -- a cluster is the findings of one rule in one file with the same shape
+of message -- and the summary of the review of the round names the clusters
+that were judged anew and the clusters that carry the verdict of the earlier
+review.  The flag `--lunaflow-round` is the directory of the scan, the flags
+`--lunaflow-round-tree` and `--lunaflow-round-version` pin the release the
+scan read and the version of the analyzer that read it, and the flag
+`--lunaflow-triage` names the summary of the review, and the script writes
+them under the key `lunaflow_round`.
+
 Usage:
     python _verify/qa_round_report.py --run <the directory of the reports> \
         --verdicts <the directory of the verdicts> \
@@ -63,7 +77,11 @@ Usage:
         --release <the release whose tree the round read> \
         --lunaflow-version <the version of the dynamic analyser of the round> \
         --guard-run <the directory of the reports of the guard round> \
-        --guard-tree <the release whose tree the guard round read>
+        --guard-tree <the release whose tree the guard round read> \
+        --lunaflow-round <the directory of the scan of the round> \
+        --lunaflow-round-tree <the release whose tree the scan read> \
+        --lunaflow-round-version <the version of the dynamic analyzer> \
+        --lunaflow-triage <the summary of the review of the round>
     python _verify/qa_round_report.py --falsify
 """
 
@@ -313,6 +331,97 @@ def guard_round(run: Path, tree: str) -> dict:
     return measured
 
 
+def message_shape(message: str) -> str:
+    """The shape of a message: the digits are replaced by a hash, and it is cut.
+
+    The shape of the review of the earlier round: two messages of one rule in
+    one file that differ only in their numbers are one cluster.
+    """
+    return re.sub(r"\d+", "#", message)[:110]
+
+
+def lunaflow_round_scan(run: Path) -> dict:
+    """The measurements of the scan of the round of the dynamic analyzer."""
+    summaries = sorted(run.glob("*_summary.json"))
+    if not summaries:
+        raise SystemExit(
+            "the scan of the round of the dynamic analyzer holds no summary: %s"
+            % run
+        )
+    summary = json.loads(read(summaries[0]))
+    findings = sorted(run.glob("*_findings.jsonl"))
+    if not findings:
+        raise SystemExit(
+            "the scan of the round of the dynamic analyzer holds no findings: %s"
+            % run
+        )
+    by_rule = {}
+    clusters = set()
+    for line in read(findings[0]).splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        by_rule[row["rule"]] = by_rule.get(row["rule"], 0) + 1
+        clusters.add((row["rule"], row["file"], message_shape(row["message"])))
+    return {
+        "files": summary["files"],
+        "functions": summary["functions"],
+        "statements": summary["statements"],
+        "unsupported_statements": summary["unsupported_statements"],
+        "unsupported_expressions": summary["unsupported_expressions"],
+        "findings": summary["findings"],
+        "findings_project": summary["findings_project"],
+        "findings_test": summary["findings_test"],
+        "certain": summary["findings_certain"],
+        "unknown": summary["findings_unknown"],
+        "by_rule": by_rule,
+        "clusters": len(clusters),
+    }
+
+
+def lunaflow_round(run: Path, tree: str, version: str, review: Path) -> dict:
+    """The measurements of the round of the dynamic analyzer.
+
+    The round reads the tree of `tree` with the version `version` of the
+    dynamic analyzer, and the review of the round classifies the clusters of
+    its findings.  The summary of the review names the count of the clusters
+    of the scan, the count of the clusters judged anew and the count of the
+    clusters that carry the verdict of the earlier review, and the last two
+    have to add up to the first, so that a summary of another scan cannot be
+    read into this one.
+    """
+    measured = lunaflow_round_scan(run)
+    measured["tree"] = tree
+    measured["version"] = version
+    if not review.exists():
+        raise SystemExit(
+            "the summary of the review of the round of the dynamic analyzer is "
+            "missing: %s" % review
+        )
+    judged = json.loads(read(review))
+    if judged.get("clusters") != measured["clusters"]:
+        raise SystemExit(
+            "the summary of the review names %s clusters and the scan holds %d"
+            % (judged.get("clusters"), measured["clusters"])
+        )
+    if judged.get("reviewed", 0) + judged.get("carried_over", 0) != judged.get(
+        "clusters"
+    ):
+        raise SystemExit(
+            "the summary of the review holds %s reviewed and %s carried over "
+            "clusters, which is not the %s clusters of the scan"
+            % (
+                judged.get("reviewed"),
+                judged.get("carried_over"),
+                judged.get("clusters"),
+            )
+        )
+    measured["reviewed"] = judged["reviewed"]
+    measured["carried_over"] = judged["carried_over"]
+    measured["true_positives"] = judged["true_positives"]
+    return measured
+
+
 def triage(verdicts: Path, measured_on: str) -> dict:
     """The verdict of the review of the findings."""
     clusters = 0
@@ -422,6 +531,75 @@ def falsify() -> int:
                 "the report of the guard analyzer of the round is missing",
                 lambda: guard_round(run, "0.0.0"),
                 "the report of the guard analyzer of the round is missing",
+            )
+        )
+        cases.append(
+            (
+                "the scan of the round of the dynamic analyzer holds no summary",
+                lambda: lunaflow_round(run, "0.0.0", "0.0.0", base / "triage.json"),
+                "the scan of the round of the dynamic analyzer holds no summary",
+            )
+        )
+        round_ = base / "round"
+        round_.mkdir()
+        (round_ / "s_summary.json").write_text(
+            json.dumps(
+                {
+                    "files": 1,
+                    "functions": 1,
+                    "statements": 1,
+                    "unsupported_statements": 0,
+                    "unsupported_expressions": 0,
+                    "findings": 0,
+                    "findings_project": 0,
+                    "findings_test": 0,
+                    "findings_certain": 0,
+                    "findings_unknown": 0,
+                }
+            ),
+            encoding="utf-8",
+        )
+        (round_ / "s_findings.jsonl").write_text("", encoding="utf-8")
+        cases.append(
+            (
+                "the summary of the review of the round of the dynamic analyzer "
+                "is missing",
+                lambda: lunaflow_round(
+                    round_, "0.0.0", "0.0.0", base / "absent_triage.json"
+                ),
+                "the summary of the review of the round of the dynamic analyzer "
+                "is missing",
+            )
+        )
+        (base / "triage_other.json").write_text(
+            json.dumps(
+                {"clusters": 3, "reviewed": 1, "carried_over": 2, "true_positives": 0}
+            ),
+            encoding="utf-8",
+        )
+        cases.append(
+            (
+                "the summary of the review names another count of the clusters",
+                lambda: lunaflow_round(
+                    round_, "0.0.0", "0.0.0", base / "triage_other.json"
+                ),
+                "and the scan holds 0",
+            )
+        )
+        (base / "triage_split.json").write_text(
+            json.dumps(
+                {"clusters": 0, "reviewed": 0, "carried_over": 1, "true_positives": 0}
+            ),
+            encoding="utf-8",
+        )
+        cases.append(
+            (
+                "the summary of the review does not add up to the clusters of "
+                "the scan",
+                lambda: lunaflow_round(
+                    round_, "0.0.0", "0.0.0", base / "triage_split.json"
+                ),
+                "which is not the 0 clusters of the scan",
             )
         )
         verdicts = base / "verdicts"
@@ -561,6 +739,25 @@ def main() -> int:
         help="the release whose tree the round of the guard analyzer read",
     )
     parser.add_argument(
+        "--lunaflow-round",
+        help="the directory of the scan of the round of the dynamic analyzer",
+    )
+    parser.add_argument(
+        "--lunaflow-round-tree",
+        default="",
+        help="the release whose tree the round of the dynamic analyzer read",
+    )
+    parser.add_argument(
+        "--lunaflow-round-version",
+        default="",
+        help="the version of the dynamic analyzer that read the tree of the round",
+    )
+    parser.add_argument(
+        "--lunaflow-triage",
+        default="",
+        help="the summary of the review of the round of the dynamic analyzer",
+    )
+    parser.add_argument(
         "--falsify",
         action="store_true",
         help="prove that every reader of the script refuses a report that it "
@@ -637,6 +834,18 @@ def main() -> int:
     if arguments.guard_run:
         measurements["guard_round"] = guard_round(
             Path(arguments.guard_run), arguments.guard_tree
+        )
+    if arguments.lunaflow_round:
+        if not arguments.lunaflow_triage:
+            raise SystemExit(
+                "the round of the dynamic analyzer needs the summary of its "
+                "review: --lunaflow-triage"
+            )
+        measurements["lunaflow_round"] = lunaflow_round(
+            Path(arguments.lunaflow_round),
+            arguments.lunaflow_round_tree,
+            arguments.lunaflow_round_version,
+            Path(arguments.lunaflow_triage),
         )
     with io.open(ARTEFACT, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(measurements, indent=1, sort_keys=True))

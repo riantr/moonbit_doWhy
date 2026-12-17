@@ -2374,6 +2374,30 @@ README makes, so they are tracked in the repository:
   the family `INFINITE-LOOP` and **4** of them of the family
   `DIVISION-BY-ZERO`, so the two blind spots are gone in that published
   version.
+- **The round of the dynamic analyzer of the registry reads the tree of the
+  release of 0.0.124, and the round of the dynamic analyzer holds no defect
+  of the port.** The version that read the tree is the published version
+  **0.1.50** of the dynamic analyzer. MEASURED with `moonx
+  riantr/LunaFlow@latest --funnel --metrics <the path of the tree>`: the
+  scan reads **229** files, **3643** functions and **26490** statements, and
+  it leaves **15** statements and **18** expressions unmodelled. The scan
+  holds **1520** findings, **1330** of them of the project and **190** of
+  them of the tests, **750** of them certain and **770** of them unknown.
+  The family `INDEX-OOB` holds **548** findings, `TAINT-INDEX` holds **408**,
+  `BUDGET-EXCEEDED` holds **232**, `INTEGER-OVERFLOW` holds **136**,
+  `UNSUPPORTED` holds **111**, `TAINT-INDEX-RANGE` holds **80**,
+  `UNREACHABLE` holds **2**, `INFINITE-LOOP` holds **1**, `NONE-DEREF`
+  holds **1** and `DIVISION-BY-ZERO` holds **1**. The findings are cut into
+  **492** clusters: **96** clusters were judged anew against the source,
+  **396** clusters carry the verdict of the earlier review because they hold
+  the same rule, file and shape of message as a cluster it judged, and **0**
+  of the clusters is a defect of the port. The version **0.1.46** of the
+  dynamic analyzer read the same source with **1331** findings: the family
+  `RANGE-VIOLATION` held **21** findings in that version and holds **0**
+  now, and the family `TAINT-INDEX-RANGE` held **34** findings there and
+  holds **80** now. The collector `_verify/qa_round_report.py` reads the
+  scan of the round and the summary of its review, and it writes them into
+  the artefact `_verify/qa_round.json` under the key `lunaflow_round`.
 - **The guard analyzer reads the tree of the release of 0.0.123, and the
   round of the guard analyzer holds no finding.** The version that read the
   tree is the published version **0.4.15** of the guard analyzer. MEASURED

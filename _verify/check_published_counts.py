@@ -1523,6 +1523,90 @@ def measurements() -> dict[str, int]:
     measured["the parse warnings of the broken file of the guard analyzer"] = guard[
         "broken"
     ]["warnings"]
+
+    # The round of the dynamic analyzer reads the tree of the release with its
+    # published version and holds no defect of the port; the counts of the
+    # scan, the counts of its families and the counts of its review are bound
+    # to the document as well.
+    lr = round_["lunaflow_round"]
+    prior_flow = round_["tool_side_fixes"]["riantr/LunaFlow"]["published"]
+    measured["the release the round of the dynamic analyzer read"] = lr["tree"]
+    measured["the version of the dynamic analyzer of the round"] = lr["version"]
+    measured["the files the dynamic analyzer of the round reads"] = lr["files"]
+    measured["the functions the dynamic analyzer of the round reads"] = lr[
+        "functions"
+    ]
+    measured["the statements the dynamic analyzer of the round reads"] = lr[
+        "statements"
+    ]
+    measured["the statements the dynamic analyzer of the round leaves unmodelled"] = lr[
+        "unsupported_statements"
+    ]
+    measured["the expressions the dynamic analyzer of the round leaves unmodelled"] = lr[
+        "unsupported_expressions"
+    ]
+    measured["the findings of the round of the dynamic analyzer"] = lr["findings"]
+    measured[
+        "the findings of the round of the dynamic analyzer that belong to the project"
+    ] = lr["findings_project"]
+    measured[
+        "the findings of the round of the dynamic analyzer that belong to the tests"
+    ] = lr["findings_test"]
+    measured["the certain findings of the round of the dynamic analyzer"] = lr[
+        "certain"
+    ]
+    measured["the unknown findings of the round of the dynamic analyzer"] = lr[
+        "unknown"
+    ]
+    for family in (
+        "INDEX-OOB",
+        "TAINT-INDEX",
+        "BUDGET-EXCEEDED",
+        "INTEGER-OVERFLOW",
+        "UNSUPPORTED",
+        "TAINT-INDEX-RANGE",
+        "UNREACHABLE",
+        "INFINITE-LOOP",
+        "NONE-DEREF",
+        "DIVISION-BY-ZERO",
+    ):
+        measured[
+            "the findings of the family %s of the round of the dynamic analyzer"
+            % family
+        ] = lr["by_rule"][family]
+    measured[
+        "the clusters the findings of the round of the dynamic analyzer are cut into"
+    ] = lr["clusters"]
+    measured[
+        "the clusters of the round of the dynamic analyzer the review judged anew"
+    ] = lr["reviewed"]
+    measured[
+        "the clusters of the round of the dynamic analyzer that carry the verdict "
+        "of the earlier review"
+    ] = lr["carried_over"]
+    measured["the defects of the port the round of the dynamic analyzer found"] = lr[
+        "true_positives"
+    ]
+    measured[
+        "the version of the dynamic analyzer that read the same source before the "
+        "round"
+    ] = prior_flow["version"]
+    measured[
+        "the findings of the dynamic analyzer that read the same source before the "
+        "round"
+    ] = prior_flow["findings"]
+    measured[
+        "the findings of the family RANGE-VIOLATION before the round of the dynamic "
+        "analyzer"
+    ] = prior_flow["by_rule"]["RANGE-VIOLATION"]
+    measured[
+        "the findings of the family RANGE-VIOLATION of the round of the dynamic "
+        "analyzer"
+    ] = lr["by_rule"].get("RANGE-VIOLATION", 0)
+    measured[
+        "the findings of the family TAINT-INDEX-RANGE before the round of the "
+        "dynamic analyzer"
+    ] = prior_flow["by_rule"]["TAINT-INDEX-RANGE"]
     return measured
 
 
@@ -3054,6 +3138,190 @@ CLAIMS: list[tuple[str, str, str]] = [
         "AGENTS.md",
         "the parse warnings of the broken file of the guard analyzer",
         r"A broken MoonBit file is read with \*\*(\d+)\*\* parse warnings",
+    ),
+
+    (
+        "AGENTS.md",
+        "the release the round of the dynamic analyzer read",
+        r"[Tt]he round of the dynamic analyzer of the registry reads the tree of the "
+        r"release of (0\.0\.\d+), and the round of the dynamic analyzer holds no "
+        r"defect of the port",
+    ),
+    (
+        "AGENTS.md",
+        "the version of the dynamic analyzer of the round",
+        r"the published version \*\*([0-9.]+)\*\* of the dynamic analyzer\.",
+    ),
+    (
+        "AGENTS.md",
+        "the files the dynamic analyzer of the round reads",
+        r"the scan reads \*\*(\d+)\*\* files, \*\*\d+\*\* functions and "
+        r"\*\*\d+\*\* statements",
+    ),
+    (
+        "AGENTS.md",
+        "the functions the dynamic analyzer of the round reads",
+        r"the scan reads \*\*\d+\*\* files, \*\*(\d+)\*\* functions and "
+        r"\*\*\d+\*\* statements",
+    ),
+    (
+        "AGENTS.md",
+        "the statements the dynamic analyzer of the round reads",
+        r"files, \*\*\d+\*\* functions and \*\*(\d+)\*\* statements, and it "
+        r"leaves \*\*\d+\*\* statements",
+    ),
+    (
+        "AGENTS.md",
+        "the statements the dynamic analyzer of the round leaves unmodelled",
+        r"and it leaves \*\*(\d+)\*\* statements and \*\*\d+\*\* expressions "
+        r"unmodelled",
+    ),
+    (
+        "AGENTS.md",
+        "the expressions the dynamic analyzer of the round leaves unmodelled",
+        r"statements and \*\*(\d+)\*\* expressions unmodelled",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the round of the dynamic analyzer",
+        r"The scan holds \*\*(\d+)\*\* findings, \*\*\d+\*\* of them of the "
+        r"project",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the round of the dynamic analyzer that belong to the project",
+        r"\*\*(\d+)\*\* of them of the project and \*\*\d+\*\* of them of the "
+        r"tests",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the round of the dynamic analyzer that belong to the tests",
+        r"of them of the project and \*\*(\d+)\*\* of them of the tests, "
+        r"\*\*\d+\*\* of them certain",
+    ),
+    (
+        "AGENTS.md",
+        "the certain findings of the round of the dynamic analyzer",
+        r"of the tests, \*\*(\d+)\*\* of them certain and \*\*\d+\*\* of them "
+        r"unknown",
+    ),
+    (
+        "AGENTS.md",
+        "the unknown findings of the round of the dynamic analyzer",
+        r"of them certain and \*\*(\d+)\*\* of them unknown",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INDEX-OOB of the round of the dynamic analyzer",
+        r"`INDEX-OOB` holds \*\*(\d+)\*\* findings, `TAINT-INDEX` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX of the round of the dynamic analyzer",
+        r"`TAINT-INDEX` holds \*\*(\d+)\*\*, `BUDGET-EXCEEDED` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family BUDGET-EXCEEDED of the round of the dynamic "
+        "analyzer",
+        r"`BUDGET-EXCEEDED` holds \*\*(\d+)\*\*, `INTEGER-OVERFLOW` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INTEGER-OVERFLOW of the round of the dynamic "
+        "analyzer",
+        r"`INTEGER-OVERFLOW` holds \*\*(\d+)\*\*, `UNSUPPORTED` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family UNSUPPORTED of the round of the dynamic analyzer",
+        r"`UNSUPPORTED` holds \*\*(\d+)\*\*, `TAINT-INDEX-RANGE` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX-RANGE of the round of the dynamic "
+        "analyzer",
+        r"`TAINT-INDEX-RANGE` holds \*\*(\d+)\*\*, `UNREACHABLE` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family UNREACHABLE of the round of the dynamic analyzer",
+        r"`UNREACHABLE` holds \*\*(\d+)\*\*, `INFINITE-LOOP` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family INFINITE-LOOP of the round of the dynamic analyzer",
+        r"`INFINITE-LOOP` holds \*\*(\d+)\*\*, `NONE-DEREF` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family NONE-DEREF of the round of the dynamic analyzer",
+        r"`NONE-DEREF` holds \*\*(\d+)\*\* and `DIVISION-BY-ZERO` holds",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family DIVISION-BY-ZERO of the round of the dynamic "
+        "analyzer",
+        r"`DIVISION-BY-ZERO` holds \*\*(\d+)\*\*\. The findings are cut into",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters the findings of the round of the dynamic analyzer are cut into",
+        r"The findings are cut into \*\*(\d+)\*\* clusters: \*\*\d+\*\* "
+        r"clusters were judged anew",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters of the round of the dynamic analyzer the review judged anew",
+        r"clusters: \*\*(\d+)\*\* clusters were judged anew against the source",
+    ),
+    (
+        "AGENTS.md",
+        "the clusters of the round of the dynamic analyzer that carry the verdict of "
+        "the earlier review",
+        r"against the source, \*\*(\d+)\*\* clusters carry the verdict of the "
+        r"earlier review",
+    ),
+    (
+        "AGENTS.md",
+        "the defects of the port the round of the dynamic analyzer found",
+        r"and \*\*(\d+)\*\* of the clusters is a defect of the port",
+    ),
+    (
+        "AGENTS.md",
+        "the version of the dynamic analyzer that read the same source before the round",
+        r"The version \*\*([0-9.]+)\*\* of the dynamic analyzer read the same source",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the dynamic analyzer that read the same source before the "
+        "round",
+        r"read the same source with \*\*(\d+)\*\* findings: the family "
+        r"`RANGE-VIOLATION` held",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family RANGE-VIOLATION before the round of the dynamic "
+        "analyzer",
+        r"`RANGE-VIOLATION` held \*\*(\d+)\*\* findings in that version",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family RANGE-VIOLATION of the round of the dynamic "
+        "analyzer",
+        r"findings in that version and holds \*\*(\d+)\*\* now",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX-RANGE before the round of the "
+        "dynamic analyzer",
+        r"`TAINT-INDEX-RANGE` held \*\*(\d+)\*\* findings there",
+    ),
+    (
+        "AGENTS.md",
+        "the findings of the family TAINT-INDEX-RANGE of the round of the dynamic "
+        "analyzer",
+        r"findings there and holds \*\*(\d+)\*\* now",
     ),
 ]
 
